@@ -1,17 +1,17 @@
 {
-  "name": "claude-prep-lab",
-  "displayName": "Claude Prep Lab",
-  "version": "1.0.0",
+  "name": "cert-prep-lab",
+  "displayName": "Cert Prep Lab",
+  "version": "1.0.1",
   "author": {
     "name": "dibasbehera",
     "url": "https://github.com/dibasbehera7"
   },
   "repository": "https://github.com/dibasbehera7/claude-prep-lab",
   "homepage": "https://github.com/dibasbehera7/claude-prep-lab",
-  "description": "Maintenance and enhancement skill for the offline Pearson VUE-style Claude Certifications Exam Prep Lab (CCAO-F, CCDV-F, CCAR-P, CCDV-P): question authoring, strict validation, UI updates, scheduling, notifications, and Excel/Word sync.",
+  "description": "Maintenance and enhancement skill for an offline Pearson VUE-style AI certification exam-prep web studio: original scenario question authoring, strict bank validation, scheduling, notifications, and Excel/Word sync.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Add a new v1.1 scenario question set and run strict validation",
+    "Add a new scenario question set and run strict validation",
     "Update exam dates, study plan, or daily notification times",
     "Enhance the Pearson VUE UI or Excel/Word sync exports and verify"
   ]

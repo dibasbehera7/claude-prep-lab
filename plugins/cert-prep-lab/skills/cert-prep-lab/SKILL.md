@@ -1,5 +1,5 @@
 ---
-name: claude-prep-lab
+name: cert-prep-lab
 description: Maintain, extend, validate, and enhance the offline Pearson VUE-style Claude Certifications Exam Prep Lab web app (CCAO-F, CCDV-F, CCAR-P, CCDV-P) at <project-root>. Use when adding or editing question sets/mocks, changing UI/UX, updating exam dates or the 58-day study plan, tuning Excel/Word exports, configuring Windows Task Scheduler/email reminders, or fixing start.bat/server issues.
 ---
 

@@ -32,10 +32,10 @@ Double-click **`start.bat`** (`http://127.0.0.1:8766`, keeping `8765` free for y
 .\scripts\setup_scheduler.ps1
 ```
 
-## Reusable Antigravity Plugin (`plugins/claude-prep-lab`)
-Copy `plugins/claude-prep-lab/` into:
-- **Global:** `~/.gemini/config/plugins/claude-prep-lab/`
-- **Workspace:** `<project-root>/.agents/plugins/claude-prep-lab/`
+## Reusable Antigravity Plugin (`plugins/cert-prep-lab`)
+Copy `plugins/cert-prep-lab/` into:
+- **Global:** `~/.gemini/config/plugins/cert-prep-lab/`
+- **Workspace:** `<project-root>/.agents/plugins/cert-prep-lab/`
 
 Maintainer: [dibasbehera](https://github.com/dibasbehera7) · License: MIT
 
