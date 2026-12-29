@@ -1,0 +1,622 @@
+{
+  "cert": "CCAR-P",
+  "setNumber": 1,
+  "title": "Enterprise Foundations & Multi-Cloud Integration (Morning 1)",
+  "slot": "morning",
+  "day": 1,
+  "difficulty": "beginner",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCAR-P-S01-01",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Integration",
+      "topics": [
+        "Amazon Bedrock",
+        "Multi-cloud parity",
+        "Enterprise networking"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A regulated healthcare insurer is building a claims triage assistant on AWS. Security mandates zero traversal of the public internet, customer-managed KMS encryption keys, IAM-based authentication without static API keys, and drawdown against an existing AWS Enterprise Discount Program (EDP) commitment. Which Claude deployment platform satisfies all four requirements?",
+      "options": [
+        "Anthropic Direct API configured with rotated workspace API keys stored inside AWS Secrets Manager and NAT gateway egress routing",
+        "Microsoft Foundry deployed inside Azure Virtual Network peering with Entra ID managed identities and Azure Key Vault secrets",
+        "Google Cloud Vertex AI accessed through an AWS-to-GCP site-to-site VPN tunnel using federated Workload Identity service tokens",
+        "Amazon Bedrock invoked via VPC PrivateLink endpoints, SigV4 IAM roles, customer-managed KMS encryption, and consolidated AWS billing"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Amazon Bedrock provides native AWS IAM/SigV4 auth, VPC PrivateLink private networking, KMS encryption, HIPAA eligibility, and EDP commitment drawdown.",
+      "missingCheck": "Check whether the enterprise requires private VPC connectivity, IAM-only auth, and existing cloud commit drawdown before picking Direct API.",
+      "optionRationales": [
+        "Incorrect: Direct API traverses the public internet over HTTPS, relies on ANTHROPIC_API_KEY rather than native IAM SigV4, and does not draw down an AWS EDP commitment.",
+        "Incorrect: Microsoft Foundry runs on Azure infrastructure with Entra ID and MACC billing, which conflicts with the insurer's AWS-native networking and EDP requirements.",
+        "Incorrect: Vertex AI introduces cross-cloud VPN overhead, GCP IAM federation complexity, and does not burn down an existing AWS EDP commitment.",
+        "Correct: Amazon Bedrock natively combines VPC PrivateLink, IAM/SigV4 authentication, KMS encryption, HIPAA-eligible controls, and consolidated billing against AWS EDP."
+      ],
+      "keyPoints": [
+        "VPC PrivateLink",
+        "IAM SigV4",
+        "AWS EDP drawdown",
+        "KMS"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-02",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Integration",
+      "topics": [
+        "Enterprise RAG",
+        "Hybrid search",
+        "Citations"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An engineering firm's Claude RAG assistant retrieves internal design specs, but users report frequent misses when searching for exact part numbers like \"BRG-4092-X\" alongside conceptual phrases like \"thermal expansion tolerance.\" Dense vector search alone is currently deployed. What retrieval change most directly solves this problem?",
+      "options": [
+        "Implement hybrid search combining BM25 keyword retrieval with dense vector search and fuse ranked lists using Reciprocal Rank Fusion",
+        "Replace the embedding model with a larger general-purpose model while increasing chunk overlap from 10% to 50% across every document",
+        "Expand the system prompt to instruct Claude to guess likely engineering part codes whenever vector retrieval returns low similarity scores",
+        "Switch exclusively to a BM25 lexical index and disable semantic embeddings so exact alphanumeric codes always match strictly"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Hybrid search pairs lexical matching (exact SKUs, codes, identifiers) with dense semantic retrieval (conceptual intent) via RRF score fusion.",
+      "missingCheck": "Verify whether user queries contain exact alphanumeric identifiers alongside natural-language concepts before tuning embeddings alone.",
+      "optionRationales": [
+        "Correct: Hybrid search merges BM25 exact token matches with dense semantic similarity via Reciprocal Rank Fusion, capturing both part codes and intent.",
+        "Incorrect: Larger dense embeddings and heavier chunk overlap still struggle with rare exact alphanumeric identifiers and increase storage and latency costs.",
+        "Incorrect: Asking the model to guess part numbers encourages hallucination and violates grounding requirements for technical engineering specifications.",
+        "Incorrect: Dropping dense embeddings solves exact part-code lookups but degrades recall on paraphrased or conceptual engineering queries."
+      ],
+      "keyPoints": [
+        "Hybrid search",
+        "BM25 + dense",
+        "Reciprocal Rank Fusion"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-03",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Integration",
+      "topics": [
+        "MCP",
+        "Enterprise integration",
+        "Microsoft Foundry"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A global retailer standardized on Azure is connecting Claude on Microsoft Foundry to an internal inventory ERP and a returns ticketing database using Model Context Protocol (MCP) servers. Which two platform capabilities or design choices align best with this Azure-standardized integration? (Select two.)",
+      "options": [
+        "Attach Azure AI Content Safety filters to inspect incoming user prompts and outbound model responses for policy risks",
+        "Hardcode a shared ANTHROPIC_API_KEY inside every developer laptop's MCP config file to bypass Azure identity management",
+        "Route Azure application traffic through Google Cloud Model Armor before invoking Claude hosted inside Microsoft Foundry",
+        "Use Microsoft Entra ID managed identities for authenticating service calls between hosted orchestrators and internal APIs",
+        "Expose raw SQL write access directly through a single monolithic MCP tool without schema validation or parameter bounds"
+      ],
+      "correctIndices": [
+        0,
+        3
+      ],
+      "concept": "Microsoft Foundry standardizes Azure enterprises on Entra ID authentication, MACC billing, and Azure AI Content Safety guardrails.",
+      "missingCheck": "Confirm that cloud-native identity and guardrail services match the enterprise's chosen hosting platform instead of mixing static keys or cross-cloud filters.",
+      "optionRationales": [
+        "Correct: Azure AI Content Safety is the native guardrail layer for Microsoft Foundry workloads, enforcing policy checks on inputs and outputs.",
+        "Incorrect: Shared static API keys violate least-privilege governance, prevent individual attribution, and bypass Entra ID lifecycle controls.",
+        "Incorrect: Routing Azure traffic through GCP Model Armor adds unnecessary cross-cloud latency and operational complexity when native Content Safety exists.",
+        "Correct: Entra ID managed identities eliminate static credentials and integrate cleanly with Azure RBAC and centralized audit logging.",
+        "Incorrect: Unbounded raw SQL write tools expose the ERP to injection, accidental data corruption, and privilege escalation risks."
+      ],
+      "keyPoints": [
+        "Microsoft Foundry",
+        "Entra ID",
+        "Azure AI Content Safety"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-04",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Workflows vs agents",
+        "Deterministic pipelines",
+        "Reliability"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A finance team processes 8,000 monthly vendor invoices with a fixed three-step procedure: extract header fields into JSON, validate PO numbers against a REST endpoint, and route mismatches to an exception queue. Which architecture offers the highest predictability and lowest cost?",
+      "options": [
+        "A single long-horizon agent running with maximum adaptive thinking effort that plans tool invocations from scratch for every incoming invoice",
+        "An open-ended chat interface where accounts payable analysts paste PDFs manually and approve Claude's free-form narrative summaries",
+        "An autonomous multi-agent swarm where specialist agents negotiate extraction order, database checks, and routing rules dynamically at runtime",
+        "A deterministic prompt-chained workflow with structured JSON extraction, code-level REST validation, and explicit conditional branching"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "When steps are fixed and well-understood, deterministic workflows outperform autonomous agents in reliability, auditability, latency, and cost.",
+      "missingCheck": "Ask whether the task genuinely needs open-ended dynamic planning before paying the variance and cost of autonomous agent loops.",
+      "optionRationales": [
+        "Incorrect: Maximum thinking effort with open-ended planning wastes reasoning tokens on a fixed pipeline that requires no runtime replanning.",
+        "Incorrect: Manual copy-paste chat workflows cannot scale reliably to 8,000 monthly invoices and lack automated validation and auditability.",
+        "Incorrect: Autonomous multi-agent negotiation adds latency, token overhead, and non-deterministic failure modes to a rigidly predictable three-step process.",
+        "Correct: A deterministic workflow uses Claude where language understanding is needed (extraction) and normal code for PO validation and routing."
+      ],
+      "keyPoints": [
+        "Deterministic workflow",
+        "Fixed steps",
+        "Low variance"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-05",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "ADR",
+        "Architecture documentation",
+        "Decision governance"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Before committing a business unit to Amazon Bedrock instead of the Anthropic Direct API, the principal architect wants a concise, version-controlled record capturing why the choice was made, which alternatives were evaluated, and what trade-offs remain. Which artifact best serves this purpose?",
+      "options": [
+        "An incident postmortem report describing root-cause remediation timelines, SLA breach counts, and alert thresholds after production outages",
+        "An Architecture Decision Record (ADR) stored in Git documenting context, considered options, decision drivers, consequences, and revisit criteria",
+        "A prompt engineering cookbook listing XML tag templates, few-shot extraction examples, and recommended temperature defaults for developers",
+        "A sprint retrospective slide deck summarizing team velocity, unresolved Jira blockers, and quarterly feature rollout milestones for leadership"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "ADRs capture durable architectural decisions, alternatives evaluated, explicit trade-offs, consequences, and conditions that trigger re-evaluation.",
+      "missingCheck": "Check that platform-level decisions record rejected alternatives and consequences in version control rather than living only in meeting notes.",
+      "optionRationales": [
+        "Incorrect: Incident postmortems analyze reactive production failures rather than proactive design decisions made prior to implementation.",
+        "Correct: An ADR is the standard lightweight artifact for recording architectural context, evaluated alternatives, rationale, consequences, and review triggers.",
+        "Incorrect: Prompt cookbooks guide day-to-day prompt authoring and do not document enterprise cloud selection criteria or rejected alternatives.",
+        "Incorrect: Sprint retrospectives track delivery process improvements rather than durable technical platform decisions and architectural trade-offs."
+      ],
+      "keyPoints": [
+        "ADR",
+        "Considered options",
+        "Trade-offs",
+        "Consequences"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-06",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Multi-agent topology",
+        "Orchestrator-workers",
+        "Context isolation"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A corporate research platform must answer complex M&A due-diligence questions by analyzing SEC filings, patent registries, and press releases simultaneously before producing one cohesive brief. Which architectural pattern keeps each data source focused while minimizing context bloat?",
+      "options": [
+        "A single monolithic conversation thread appending every raw SEC filing, patent record, and news article sequentially until context fills up",
+        "Peer-to-peer unmoderated agent broadcasting where every worker forwards full raw document payloads to all other workers after each step",
+        "A strict round-robin webhook loop rotating one user query across three identical prompts without combining intermediate source results",
+        "An orchestrator-workers topology where a lead agent delegates isolated source queries to parallel subagents and synthesizes concise findings"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "The orchestrator-workers pattern isolates noisy raw retrieval inside parallel subagents and passes distilled findings back to the synthesizer.",
+      "missingCheck": "Evaluate whether independent research streams can execute in parallel with isolated context windows to improve speed and synthesis accuracy.",
+      "optionRationales": [
+        "Incorrect: Stuffing every raw document into one context window degrades attention, increases token cost, and risks hitting context limits quickly.",
+        "Incorrect: Broadcasting raw payloads across peers multiplies token spend quadratically and recreates context pollution in every worker agent.",
+        "Incorrect: Rotating the same query across identical prompts fails to decompose source-specific work or merge multi-source findings into one brief.",
+        "Correct: Parallel subagents isolate domain retrieval and return compact evidence summaries to the orchestrator for coherent final synthesis."
+      ],
+      "keyPoints": [
+        "Orchestrator-workers",
+        "Parallel subagents",
+        "Context isolation"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-07",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "Offline evaluation",
+        "Golden dataset",
+        "Regression testing"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A software team plans to upgrade their customer-support triage prompt from `claude-haiku-5-5` to a revised prompt structure. Before exposing live customers to the change, what should they establish first to measure accuracy objectively?",
+      "options": [
+        "Ask two product managers to test five informal chat messages in a sandbox playground and approve the change if the tone sounds polite",
+        "Curate a representative golden evaluation dataset with labeled expected intents, edge cases, and automated scoring metrics run offline",
+        "Disable telemetry logging during launch week so lower latency measurements can serve as a proxy for classification accuracy gains",
+        "Deploy the revised prompt to 100% of production traffic for one hour and monitor total API billing spikes on the executive dashboard"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Offline evaluation against a stratified, human-labeled golden dataset establishes objective baselines and catches regressions before production rollout.",
+      "missingCheck": "Always verify prompt or model changes against a reproducible golden dataset rather than anecdotal spot-checks or live traffic guesses.",
+      "optionRationales": [
+        "Incorrect: Five informal ad-hoc checks lack statistical power and miss subtle class regressions, rare intents, and policy edge cases.",
+        "Correct: A curated golden dataset covering normal and edge cases enables repeatable, automated offline comparison against the current baseline.",
+        "Incorrect: Disabling telemetry blinds the team to errors, and raw latency provides no signal about whether classifications are actually correct.",
+        "Incorrect: Pushing unvalidated changes to 100% of live traffic risks customer-facing regressions, and billing changes do not measure triage accuracy."
+      ],
+      "keyPoints": [
+        "Golden dataset",
+        "Offline evaluation",
+        "Regression baseline"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-08",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "Batch API",
+        "Cost optimization",
+        "SLA modeling"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A media analytics company classifies 2 million archived article transcripts every night for downstream trend dashboards. Results are not needed until 7:00 AM the next morning, giving a 9-hour processing window. Which API execution mode delivers the best cost efficiency?",
+      "options": [
+        "The Message Batches API to process transcripts asynchronously within the overnight window and capture the standard 50% batch discount",
+        "Synchronous Messages API calls over provisioned throughput reserved continuously at peak daytime capacity across all regional endpoints",
+        "A dedicated real-time WebSocket proxy retrying concurrent synchronous requests with zero backoff whenever rate limits are encountered",
+        "Streaming Messages API requests with server-sent events enabled so every transcript emits token-by-token updates to an archive table"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "For latency-tolerant bulk workloads with multi-hour SLAs, the Batch API reduces token costs substantially without sacrificing model quality.",
+      "missingCheck": "Check the workload SLA first; asynchronous overnight processing should not pay synchronous real-time pricing or provisioned capacity costs.",
+      "optionRationales": [
+        "Correct: The Batch API fits the 9-hour asynchronous window, simplifies high-volume orchestration, and cuts token costs by 50%.",
+        "Incorrect: Provisioned throughput sized for peak synchronous traffic overpays dramatically for a non-interactive overnight batch job.",
+        "Incorrect: Zero-backoff retries against synchronous rate limits trigger throttling storms and waste compute without offering batch discounts.",
+        "Incorrect: Streaming lowers perceived time-to-first-token for human readers but provides no cost savings or benefit for nightly bulk storage."
+      ],
+      "keyPoints": [
+        "Batch API",
+        "50% discount",
+        "Asynchronous SLA"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-09",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "HITL gates",
+        "Risk tiering",
+        "Approval workflows"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A commercial bank deploys a Claude-powered lending assistant that drafts credit memos, summarizes borrower bank statements, and proposes credit-limit changes. Which human-in-the-loop (HITL) control is most appropriate for credit-limit change proposals?",
+      "options": [
+        "Log the raw model chain-of-thought into an unprotected CSV bucket and audit random entries only after borrower defaults are reported",
+        "Allow Claude to execute approved limit increases automatically in the core ledger while emailing monthly summaries to branch managers",
+        "Require an explicit human underwriter review and approval gate before any proposed credit-limit modification writes to the core ledger",
+        "Display a passive footer disclaimer stating that AI outputs may be inaccurate, while still permitting straight-through database updates"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "High-impact, irreversible financial actions require blocking human-in-the-loop approval gates before executing writes to systems of record.",
+      "missingCheck": "Separate low-risk drafting assistance from high-risk irreversible mutations when defining HITL approval gates.",
+      "optionRationales": [
+        "Incorrect: Unprotected logs violate data security, and reactive post-default audits fail to prevent harmful or non-compliant credit decisions.",
+        "Incorrect: Automated straight-through execution of credit-limit decisions creates severe financial, regulatory, and fair-lending risk before review occurs.",
+        "Correct: A blocking approval gate ensures a qualified underwriter verifies evidence and assumes accountability prior to changing core banking records.",
+        "Incorrect: A disclaimer does not prevent erroneous autonomous ledger modifications or satisfy banking model-risk governance controls."
+      ],
+      "keyPoints": [
+        "HITL approval gate",
+        "Irreversible action",
+        "Accountability"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-10",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "GDPR",
+        "Data residency",
+        "PII minimization"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A European telecom operator is launching a Claude customer-billing assistant serving subscribers across Germany and France. Legal requires strict GDPR alignment and regional data handling. Which two architectural safeguards directly address these requirements? (Select two.)",
+      "options": [
+        "Rely solely on a prompt instruction telling Claude to forget personal data immediately after returning the HTTP response payload",
+        "Replicate full unredacted chat transcripts to a US analytics sandbox to train internal open-weights models without subscriber consent",
+        "Retain every raw prompt indefinitely in plain-text application logs to satisfy potential debugging requests from any internal engineer",
+        "Mask or tokenize direct PII such as full names, IBANs, and phone numbers before sending prompts whenever the task only needs account patterns",
+        "Configure regional inference endpoints and storage so EU subscriber payloads remain inside approved EU geographic boundaries"
+      ],
+      "correctIndices": [
+        3,
+        4
+      ],
+      "concept": "GDPR compliance pairs verifiable regional data residency controls with data minimization (masking/tokenizing unnecessary PII prior to inference).",
+      "missingCheck": "Never substitute prompt instructions for infrastructure-level residency guarantees or PII minimization pipelines.",
+      "optionRationales": [
+        "Incorrect: Prompt instructions cannot enforce technical erasure, prevent logging, or alter underlying storage and regulatory data-transfer boundaries.",
+        "Incorrect: Exporting unredacted EU PII to a non-approved region for secondary training without legal basis violates GDPR purpose limitation and transfer rules.",
+        "Incorrect: Indefinite plain-text retention violates storage limitation principles and creates unnecessary access-control and erasure liabilities.",
+        "Correct: Minimizing and tokenizing unnecessary PII limits exposure scope under GDPR data minimization and reduces breach impact.",
+        "Correct: Pinning inference and data storage to approved EU regions satisfies organizational data residency and cross-border transfer requirements."
+      ],
+      "keyPoints": [
+        "GDPR",
+        "Data residency",
+        "PII minimization"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-11",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Model tiering",
+        "Cost-latency optimization",
+        "Production routing"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An enterprise ticketing platform receives 150,000 support emails daily. Roughly 85% only require language detection, urgency tagging, and department routing, while 15% involve ambiguous multi-product contract disputes needing deep synthesis. Which model-tiering strategy is optimal?",
+      "options": [
+        "Process all contract disputes with `claude-haiku-5-5` using five repeated majority-vote calls to save costs over using a larger tier",
+        "Run `claude-opus-5-6` for initial language detection first, then pass the already-tagged ticket to `claude-haiku-5-5` for final dispute analysis",
+        "Use `claude-haiku-5-5` for high-volume classification and routing, escalating ambiguous contract disputes to `claude-sonnet-5-6` or `claude-opus-5-6`",
+        "Route 100% of incoming emails to `claude-fable-5-2` so both simple tagging and rare contract disputes share identical reasoning capacity"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Tiered model routing reserves fast, low-cost Haiku ($0.10/$0.50 per MTok) for simple high-volume tasks and escalates complex cases to Sonnet/Opus.",
+      "missingCheck": "Check the complexity distribution of incoming traffic so premium models are not spent on trivial classification.",
+      "optionRationales": [
+        "Incorrect: Majority-voting Haiku five times rarely overcomes deep reasoning gaps on complex contract interpretation and adds avoidable orchestration latency.",
+        "Incorrect: Reversing the tier order wastes expensive Opus tokens on trivial tagging while under-powering the hardest legal-adjacent dispute step.",
+        "Correct: Fast Haiku handles the 85% routine triage cheaply, while escalated Sonnet or Opus tiers handle nuanced multi-product contract reasoning.",
+        "Incorrect: Running the premium reasoning tier on 150,000 simple routing requests multiplies latency and spend with negligible accuracy gain."
+      ],
+      "keyPoints": [
+        "claude-haiku-5-5",
+        "Model tiering",
+        "Escalation routing"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-12",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Prompt caching",
+        "Prefix ordering",
+        "Cost optimization"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A legal review app sends the same 18,000-token system policy, tool definitions, and contract playbook on every request, followed by a changing timestamp and the user's clause question. Engineers placed the current UTC timestamp at the very top of the system prompt and see 0% cache hits. What fixes this?",
+      "options": [
+        "Keep the timestamp at the top of the system prompt but append a duplicate copy of the 18,000-token playbook after every user message",
+        "Disable prompt caching entirely and compress the system policy into ambiguous shorthand abbreviations to shrink request token counts",
+        "Move all dynamic values such as timestamps and user-specific queries after the static prefix and place cache breakpoints at the static boundary",
+        "Split the 18,000-token playbook into twenty random micro-requests per turn so each fragment stays small enough for automatic client caching"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Prompt caching relies on exact prefix matching; volatile data placed early in the prompt invalidates the entire downstream cached prefix.",
+      "missingCheck": "Audit prompt layout from token zero outward to verify no timestamp, request ID, or user ID precedes static cacheable instructions.",
+      "optionRationales": [
+        "Incorrect: Duplicating the playbook after the timestamp wastes input tokens while the volatile leading token still breaks prefix cache matching.",
+        "Incorrect: Abbreviating policies degrades instruction precision and forfeits the large latency and cost reductions prompt caching provides.",
+        "Correct: Putting static system instructions, tools, and playbook text first preserves an identical prefix across requests, unlocking cache hits.",
+        "Incorrect: Splitting one coherent playbook into twenty micro-requests breaks cross-rule reasoning and increases round-trip overhead dramatically."
+      ],
+      "keyPoints": [
+        "Prompt caching",
+        "Static prefix ordering",
+        "Cache breakpoint"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-13",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Developer Productivity and Operational Enablement",
+      "topics": [
+        "Claude Code",
+        "CLAUDE.md",
+        "Team rollout"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A platform team is onboarding 40 engineers across a monorepo onto Claude Code. Developers repeatedly ask Claude to follow repository-specific build commands, linting rules, and directory boundaries during every session. What is the cleanest way to standardize this shared context?",
+      "options": [
+        "Maintain a version-controlled `CLAUDE.md` file at the repository root documenting architecture, build/test commands, and conventions for all engineers",
+        "Embed all engineering conventions as hard-coded error strings inside CI failure logs so Claude only discovers rules after builds fail",
+        "Send a weekly Slack message reminding developers to paste the company style guide paragraph manually at the start of every terminal session",
+        "Store individual plain-text notes on each engineer's desktop outside Git so updates never trigger pull-request review conversations"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Checked-in `CLAUDE.md` files give Claude Code consistent, version-controlled repository instructions shared automatically across the engineering team.",
+      "missingCheck": "Check whether coding conventions and build steps live in version-controlled `CLAUDE.md` files instead of ad-hoc Slack snippets.",
+      "optionRationales": [
+        "Correct: A committed `CLAUDE.md` stays synchronized with the codebase via PR reviews and loads automatically for every engineer in the repo.",
+        "Incorrect: Waiting for CI failures turns preventable conventions into slow, expensive fix-retry loops instead of proactive guidance.",
+        "Incorrect: Manual copy-pasting via Slack drifts quickly across 40 developers and wastes time at the start of every coding session.",
+        "Incorrect: Unversioned desktop notes create inconsistent agent behavior across teammates and prevent collaborative maintenance as the repo evolves."
+      ],
+      "keyPoints": [
+        "CLAUDE.md",
+        "Version control",
+        "Monorepo conventions"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-14",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Developer Productivity and Operational Enablement",
+      "topics": [
+        "Claude Code",
+        "Managed governance",
+        "CI/CD enablement"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A VP of Engineering approves a phased enterprise rollout of Claude Code across three pilot squads before scaling org-wide. Which two enablement practices best support safe, measurable adoption during the pilot phase? (Select two.)",
+      "options": [
+        "Skip security and legal reviews during the pilot phase and defer all secret-handling policies until after full company-wide rollout",
+        "Provide approved MCP server allowlists and managed configuration defaults so squads integrate safely without leaking secrets",
+        "Prohibit engineers from sharing effective prompts or workflow patterns so each squad develops completely isolated conventions",
+        "Grant unrestricted production database write credentials to every pilot developer's local terminal agent to accelerate prototyping",
+        "Define baseline developer metrics such as PR cycle time, review defect rate, and task acceptance before expanding beyond pilot squads"
+      ],
+      "correctIndices": [
+        1,
+        4
+      ],
+      "concept": "Successful Claude Code rollouts combine measurable pilot baselines with centrally governed MCP/config guardrails before scaling org-wide.",
+      "missingCheck": "Pair productivity rollout metrics with centralized safety boundaries from day one of a pilot program.",
+      "optionRationales": [
+        "Incorrect: Deferring governance until org-wide launch embeds insecure habits across teams and increases remediation cost sharply.",
+        "Correct: Approved MCP allowlists and managed defaults prevent unauthorized tool connections while giving developers frictionless safe integrations.",
+        "Incorrect: Blocking knowledge sharing prevents teams from compounding wins and fragments engineering standards across the organization.",
+        "Incorrect: Unrestricted production write credentials turn a local agent mistake into a high-severity outage or data-loss event.",
+        "Correct: Establishing quantitative pre-rollout baselines lets leadership verify real productivity and quality gains rather than relying on anecdotes."
+      ],
+      "keyPoints": [
+        "Pilot baselines",
+        "MCP allowlist",
+        "Managed defaults"
+      ]
+    },
+    {
+      "id": "CCAR-P-S01-15",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Stakeholder Communication and Lifecycle Management",
+      "topics": [
+        "Executive communication",
+        "KPI alignment",
+        "Business value"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An architect is presenting a proposed Claude claims-summarization system to a hospital CFO and VP of Operations. Which metric framing is most effective for securing executive sponsorship and ongoing funding?",
+      "options": [
+        "Focus exclusively on tokenizer vocabulary size, cosine similarity scores, and vector index HNSW efConstruction tuning parameters",
+        "Translate technical performance into measurable business outcomes such as handle-time reduction, accuracy SLAs, cost per case, and audit risk",
+        "Promise 100% zero-hallucination autonomous accuracy immediately at launch so executive sponsors avoid budgeting for human review queues",
+        "Present raw p99 JSON payload sizes and gRPC protobuf serialization charts without tying them to staff workflows or operating budgets"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Executive stakeholders evaluate AI investments on business outcomes, risk posture, unit economics, and SLA commitments rather than low-level ML metrics.",
+      "missingCheck": "Translate internal evaluation scores into cost per transaction, cycle time, and compliance risk before briefing non-technical leaders.",
+      "optionRationales": [
+        "Incorrect: Low-level vector and tokenizer tuning parameters do not help a CFO or VP of Operations judge ROI, staffing impact, or risk.",
+        "Correct: Connecting accuracy, handle time, unit cost, and audit controls directly aligns the architecture proposal with executive funding priorities.",
+        "Incorrect: Promising 100% zero-error autonomy is unrealistic, destroys credibility when edge cases occur, and dangerously under-budgets HITL oversight.",
+        "Incorrect: Protocol-level payload charts obscure whether the system actually saves clinician time or satisfies hospital operating-margin targets."
+      ],
+      "keyPoints": [
+        "Business outcomes",
+        "Unit economics",
+        "Risk framing"
+      ]
+    }
+  ]
+}

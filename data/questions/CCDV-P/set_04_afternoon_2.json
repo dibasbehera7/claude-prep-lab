@@ -1,0 +1,641 @@
+{
+  "cert": "CCDV-P",
+  "setNumber": 4,
+  "title": "Afternoon Drill 2: Deep Observability, Thinking & Code Execution",
+  "slot": "afternoon",
+  "day": 2,
+  "difficulty": "intermediate",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCDV-P-S04-01",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Production Integration, Reliability, and Knowledge Grounding",
+      "topics": [
+        "streaming SSE",
+        "partial recovery",
+        "disconnect handling"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Mobile clients connecting to your SSE streaming endpoint frequently drop over cellular handoffs halfway through a 600-token Claude reply. Currently the backend aborts billing silently or restarts the entire prompt from scratch on reconnect. Which streaming architecture improves resilience?",
+      "options": [
+        "Persist streamed chunks with sequence IDs in a short-lived store so reconnecting clients resume from `Last-Event-ID` cleanly.",
+        "Disable SSE streaming for all mobile users and buffer the complete response in memory before sending a single 15-second HTTP body.",
+        "Require mobile apps to resubmit identical `messages.create` API calls automatically every time a TCP packet drops mid-reply.",
+        "Keep SSE streams open without heartbeats or idle timeouts so dropped mobile sockets remain pinned on backend workers forever."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Resilient streaming decouples upstream model generation from flaky client sockets using short-lived event buffers and SSE `Last-Event-ID` resumption.",
+      "missingCheck": "Confirm reconnecting clients replay missed deltas without triggering duplicate LLM calls.",
+      "optionRationales": [
+        "Correct: Buffering sequenced deltas enables seamless `Last-Event-ID` resume without re-billing duplicate upstream generation.",
+        "Incorrect: Buffering full replies degrades perceived latency sharply and increases idle connection drops over slow networks.",
+        "Incorrect: Resubmitting fresh LLM calls multiplies token spend and yields inconsistent text stitched after reconnects.",
+        "Incorrect: Unbounded half-open sockets leak memory and file descriptors until streaming gateway workers saturate."
+      ],
+      "keyPoints": [
+        "Last-Event-ID",
+        "chunk buffer",
+        "SSE resume",
+        "mobile drops"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-02",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Production Integration, Reliability, and Knowledge Grounding",
+      "topics": [
+        "RAG chunking",
+        "contextual retrieval",
+        "table parsing"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "Your financial research RAG pipeline splits SEC 10-K filings into flat 300-token fixed chunks without metadata. Analysts complain that numbers in split markdown tables lose their column headers and year labels, causing wrong revenue answers. Which TWO ingestion upgrades fix this? (Select TWO.)",
+      "options": [
+        "Ask Claude to guess missing fiscal years from general knowledge whenever retrieved table rows lack column header dates.",
+        "Switch vector distance from cosine similarity to Euclidean distance while leaving split headerless table chunks unchanged.",
+        "Shrink fixed chunk size from 300 tokens down to 75 tokens so every spreadsheet cell gets embedded as an isolated vector.",
+        "Use layout-aware parsing that keeps tables intact with headers and prepends contextual document/section/year summaries to chunks.",
+        "Generate concise contextual prefixes (company, filing year, table title, units) at ingest time before BM25 and vector indexing."
+      ],
+      "correctIndices": [
+        3,
+        4
+      ],
+      "concept": "Financial tables lose grounding when naive chunking strips headers and scope; structure-aware parsing and contextual ingest prefixes preserve meaning.",
+      "missingCheck": "Verify every indexed table chunk retains company, period, units, and column header context.",
+      "optionRationales": [
+        "Incorrect: Guessing fiscal years on SEC 10-K metrics introduces severe hallucinated financial errors into research output.",
+        "Incorrect: Changing distance metrics cannot restore fiscal year or header information stripped during naive chunking.",
+        "Incorrect: Smaller 75-token chunks sever numbers even further from column labels, units, and fiscal-year context.",
+        "Correct: Layout-aware table preservation keeps rows tied to headers so analysts receive accurately attributed financial figures.",
+        "Correct: Contextual ingest prefixes anchor each chunk for both lexical BM25 and dense vector retrieval across filings."
+      ],
+      "keyPoints": [
+        "layout-aware parsing",
+        "contextual retrieval",
+        "table headers",
+        "10-K metadata"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-03",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Production Integration, Reliability, and Knowledge Grounding",
+      "topics": [
+        "Google Cloud Vertex AI",
+        "VPC-SC",
+        "quotas"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A healthcare analytics team hosts Claude workloads on Google Cloud Vertex AI using BigQuery pipelines. Security requires zero public internet egress and IAM-based authentication without long-lived JSON service-account keys. Which deployment setup fits best?",
+      "options": [
+        "Use Workload Identity / attached service accounts inside VPC Service Controls with Private Google Access and Model Armor policies.",
+        "Route Vertex AI traffic over the public internet using a static Anthropic Direct API key stored inside a BigQuery UDF column.",
+        "Generate downloadable service-account JSON keyfiles once a year and copy them onto each developer laptop running BigQuery scripts.",
+        "Grant `roles/owner` to a shared project-wide API key token so every analytics container can call Vertex AI without IAM setup."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "GCP enterprise deployments enforce perimeter security and keyless auth using VPC Service Controls, Private Google Access, Workload Identity, and Model Armor.",
+      "missingCheck": "Confirm no downloadable JSON keys exist and egress stays inside the VPC-SC perimeter.",
+      "optionRationales": [
+        "Correct: Workload Identity, VPC-SC with Private Google Access, and Model Armor meet keyless, zero-public-egress governance.",
+        "Incorrect: Exposing API keys in BigQuery objects and using public egress bypasses Vertex AI perimeter and HIPAA controls.",
+        "Incorrect: Downloadable long-lived JSON keys increase leakage risk and violate keyless GCP security best practices.",
+        "Incorrect: Granting `roles/owner` violates least privilege dramatically and exposes every resource across the entire GCP project."
+      ],
+      "keyPoints": [
+        "Vertex AI",
+        "VPC-SC",
+        "Workload Identity",
+        "Model Armor"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-04",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Advanced Agent Architecture and Orchestration",
+      "topics": [
+        "handoff protocol",
+        "structured artifacts",
+        "multi-agent"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your incident-analysis workflow chains a Log Triage Agent to a Remediation Planner Agent using free-form prose summaries. Frequently the planner misses critical stack-trace line numbers or misreads severity levels. Which handoff mechanism eliminates ambiguity?",
+      "options": [
+        "Upgrade the Remediation Planner Agent to `claude-fable-5-2` so it guesses omitted line numbers from vague prose summaries.",
+        "Combine both agents' raw outputs using bullet lists separated by triple hashes inside a single shared plain-text scratchpad.",
+        "Pass a strict JSON-schema-validated handoff object (severity enum, service ID, stack frames, evidence refs) between agents.",
+        "Ask the Log Triage Agent to write two extra paragraphs in markdown prose emphasizing that severity values are very important."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Typed schema-validated handoff artifacts prevent information loss between chained agents and allow deterministic runtime checks before downstream execution.",
+      "missingCheck": "Verify handoff payloads validate against a strict schema before invoking the next agent.",
+      "optionRationales": [
+        "Incorrect: Stronger reasoning cannot reliably reconstruct exact line numbers that the upstream agent omitted from prose.",
+        "Incorrect: Delimited free-form markdown lacks type checks, required-field guarantees, or programmatic validation.",
+        "Correct: Schema-validated JSON handoffs enforce required fields like severity enums, service IDs, and exact stack frames.",
+        "Incorrect: Longer prose still allows subtle omissions and ambiguous wording across multi-agent boundaries."
+      ],
+      "keyPoints": [
+        "structured handoff",
+        "JSON schema",
+        "typed artifacts",
+        "agent boundary"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-05",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Advanced Agent Architecture and Orchestration",
+      "topics": [
+        "idempotent resume",
+        "checkpoint versioning",
+        "workflow upgrade"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your durable agent workflow takes up to 4 hours waiting on human approvals. Last Tuesday a deployment changed step 3's internal Python signature, crashing every in-flight workflow persisted the day before when they resumed. How do durable systems prevent resume crashes?",
+      "options": [
+        "Wrap every checkpoint deserialization call in a bare `except Exception: pass` block and continue with blank state dictionaries.",
+        "Stop using human-in-the-loop approval waits completely so every agent finishes before the next deployment window opens.",
+        "Purge the checkpoint database table automatically on every CI deployment so old runs start fresh without raising type errors.",
+        "Pin workflow runs to an immutable versioned definition or replay handler and drain old runs before retiring prior versions."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Long-lived durable workflows span multiple deployments; versioning workflow definitions lets in-flight executions finish safely on compatible handlers.",
+      "missingCheck": "Ensure checkpoints store `workflow_version` and route resume requests to matching code.",
+      "optionRationales": [
+        "Incorrect: Swallowing deserialization errors with blank state silently corrupts workflow context and causes wrong side effects.",
+        "Incorrect: Removing human approval waits breaks safety governance for high-impact actions just to ease deployments.",
+        "Incorrect: Wiping checkpoints cancels in-flight customer approvals and loses hours of already-completed paid agent work.",
+        "Correct: Version-pinned workflows drain active runs safely on old signatures while routing new runs to updated definitions."
+      ],
+      "keyPoints": [
+        "workflow versioning",
+        "checkpoint compatibility",
+        "drain old runs",
+        "durable replay"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-06",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Observability and Production Monitoring",
+      "topics": [
+        "unit economics",
+        "cost attribution",
+        "multi-tenant telemetry"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "Your SaaS product embeds three Claude features (doc QA, email draft, contract review) across 400 enterprise tenants. Monthly LLM spend jumped 40%, and leadership wants exact margin attribution per tenant and feature. Which THREE telemetry practices enable accurate attribution? (Select THREE.)",
+      "options": [
+        "Combine all three features under a single shared `misc_llm` tag because contract review rarely exceeds 10% of raw calls.",
+        "Estimate token counts client-side by dividing rendered HTML character length by 4 while ignoring cached reads and thinking.",
+        "Reconcile estimated usage-ledger totals against monthly provider invoices to catch unattributed retries or shadow calls.",
+        "Record `input_tokens`, `output_tokens`, `cache_read_tokens`, `cache_write_tokens`, and `model` per API response usage block.",
+        "Divide the total monthly Anthropic bill equally by 400 active tenants so finance spreadsheets stay simple and predictable.",
+        "Tag every billing event with server-verified `tenant_id`, `feature_id`, and `workflow_id` inside structured cost logs or DB."
+      ],
+      "correctIndices": [
+        2,
+        3,
+        5
+      ],
+      "concept": "Accurate AI unit economics require exact API usage-block accounting, verified tenant/feature tagging, and periodic invoice reconciliation.",
+      "missingCheck": "Check whether cache tokens, thinking tokens, and retries are attributed to the originating tenant.",
+      "optionRationales": [
+        "Incorrect: Merging all features hides high-cost contract reviews even when they drive a disproportionate share of token spend.",
+        "Incorrect: HTML character estimates ignore prompt size, system instructions, thinking tokens, retries, and cache discounts.",
+        "Correct: Invoice reconciliation uncovers unlogged retry loops, abandoned streaming calls, or rogue staging workloads.",
+        "Correct: Capturing exact API `usage` fields accounts for tiered pricing across input, output, and prompt cache operations.",
+        "Incorrect: Equal division hides heavy power-user tenants and makes unprofitable features appear healthy on paper.",
+        "Correct: Server-verified tenant and feature tags allow margin analysis down to individual customers and product workflows."
+      ],
+      "keyPoints": [
+        "usage block",
+        "tenant attribution",
+        "invoice reconciliation",
+        "unit economics"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-07",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Observability and Production Monitoring",
+      "topics": [
+        "TTFT",
+        "queue time",
+        "synthetic probing"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "During a product launch, user-observed p95 TTFT rises from 900 ms to 4.2 seconds. You need to determine quickly whether the delay comes from your own RAG retrieval pipeline, client gateway queuing, or upstream Claude API prefill latency. Which trace layout answers this immediately?",
+      "options": [
+        "Measure average server CPU load across the Kubernetes cluster and compare it against last month's launch traffic peak.",
+        "Create nested child spans for gateway queue wait, embedding/RAG retrieval, MCP calls, and LLM TTFT + full stream duration.",
+        "Log an aggregate counter of total failed requests per minute across all pods without separating pre-LLM vs. LLM phases.",
+        "Emit one single HTTP span covering the entire `/chat` endpoint request from ingress until the final SSE byte flushes."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Span decomposition separates pre-model queueing and retrieval latency from upstream LLM prefill (TTFT) and generation (TPOT) phases.",
+      "missingCheck": "Verify each phase between ingress and first streamed token emits its own timed child span.",
+      "optionRationales": [
+        "Incorrect: Cluster CPU load misses external API throttling, vector DB lock contention, and network serialization waits.",
+        "Correct: Nested child spans pinpoint immediately which stage added the extra 3.3 seconds before the first token arrived.",
+        "Incorrect: Failed-request counters show zero signal when all requests eventually succeed with poor 4.2-second TTFT.",
+        "Incorrect: One monolithic `/chat` span cannot distinguish internal RAG slowness from gateway queuing or upstream prefill."
+      ],
+      "keyPoints": [
+        "nested spans",
+        "queue wait",
+        "RAG span",
+        "TTFT breakdown"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-08",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Evaluation Engineering and Quality Assurance",
+      "topics": [
+        "non-determinism",
+        "pass@k",
+        "agent evals"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your coding-agent benchmark runs each task once (`pass@1`) and fluctuates between 62% and 78% between identical commits, causing developers to ignore red CI alerts. How should you evaluate stochastic multi-step agents more reliably?",
+      "options": [
+        "Re-run failed CI jobs manually until they turn green once, then merge without recording the earlier failure outcomes.",
+        "Execute multiple trials per task, report `pass@1` mean with confidence intervals plus `pass^k` reliability, and track regressions.",
+        "Replace real unit-test grading in the sandbox with a quick LLM opinion asking whether the generated diff looks clean.",
+        "Delete the hardest half of the coding benchmark tasks until a single-run execution reliably hits 98% on every commit."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Stochastic agent benchmarks require repeated trials to estimate variance (`pass@k`, `pass^k` consistency) so CI detects true regressions rather than noise.",
+      "missingCheck": "Confirm teams track both average success and multi-trial consistency metrics across commits.",
+      "optionRationales": [
+        "Incorrect: Re-running until green hides flaky failure modes and trains teams to ship regressions disguised as noise.",
+        "Correct: Multi-trial reporting with confidence intervals and `pass^k` consistency distinguishes real regressions from variance.",
+        "Incorrect: Judging diffs cosmetically misses compile failures, subtle logic bugs, and broken edge-case unit tests.",
+        "Incorrect: Dropping hard tasks artificially inflates metrics while blinding teams to complex real-world coding bugs."
+      ],
+      "keyPoints": [
+        "multi-trial eval",
+        "pass^k",
+        "confidence interval",
+        "variance"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-09",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Evaluation Engineering and Quality Assurance",
+      "topics": [
+        "adversarial evals",
+        "canary tests",
+        "golden set"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A support bot passes 99% of clean FAQ tests in CI, yet real users trigger policy violations using typos, mixed languages, and contradictory refund claims. How should you expand the evaluation suite to reflect production reality?",
+      "options": [
+        "Translate the existing clean English FAQ examples into stricter formal legal prose and re-run the same automated CI check.",
+        "Stop grading policy violations automatically and ask customer support leads to email feedback whenever escalations spike.",
+        "Curate anonymized production traffic slices covering typos, multilingual queries, adversarial inputs, and multi-turn edge cases.",
+        "Double the number of duplicate clean FAQ rows inside the dataset so the benchmark passes statistically faster each run."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Golden eval sets decay unless continually refreshed with anonymized real-world failure modes, noisy phrasing, multilingual inputs, and adversarial probes.",
+      "missingCheck": "Ensure real production edge cases flow into the versioned eval set continuously after anonymization.",
+      "optionRationales": [
+        "Incorrect: Formalizing test prompts moves them even further away from messy real-world user messages and typos.",
+        "Incorrect: Reactive email escalations replace proactive CI protection and allow repeat policy violations before detection.",
+        "Correct: Anonymized noisy, multilingual, and adversarial traffic slices close the gap between sterile tests and live users.",
+        "Incorrect: Duplicating easy FAQ examples inflates headline accuracy while keeping real failure modes completely untested."
+      ],
+      "keyPoints": [
+        "traffic slices",
+        "anonymization",
+        "multilingual",
+        "adversarial probes"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-10",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Runtime Guardrails and Production Security",
+      "topics": [
+        "PostToolUse hooks",
+        "output sanitization",
+        "XSS"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A reporting agent fetches Jira comments and renders AI-generated HTML summaries inside an internal web dashboard. Security flags two risks: raw secrets copied from tool outputs into model context, and malicious `<script>` tags rendered in the dashboard. Which TWO deterministic controls mitigate these risks? (Select TWO.)",
+      "options": [
+        "Instruct Claude in the system prompt to avoid emitting HTML `<script>` tags or copying AWS secret keys into final summaries.",
+        "Add a `PostToolUse` hook that scans and redacts secret patterns/tokens from tool outputs before feeding them back to Claude.",
+        "Encode tool outputs in ROT13 before returning them to the model so secret scanners never encounter plaintext key prefixes.",
+        "Disable HTTPS on the internal dashboard because employees already authenticate behind the corporate VPN perimeter.",
+        "Render model outputs using strict HTML sanitization or CSP-enforced markdown rendering rather than raw `innerHTML` injection."
+      ],
+      "correctIndices": [
+        1,
+        4
+      ],
+      "concept": "Defense in depth uses `PostToolUse` redaction to keep leaked secrets out of model context and strict output sanitization/CSP to stop XSS at render time.",
+      "missingCheck": "Verify secret scrubbing occurs before context insertion and HTML is escaped/sanitized on render.",
+      "optionRationales": [
+        "Incorrect: Soft prompt reminders cannot guarantee XSS safety or stop leaked secrets from already entering API payloads.",
+        "Correct: A deterministic `PostToolUse` hook scrubs credentials before they enter the prompt, logs, or downstream summaries.",
+        "Incorrect: ROT13 provides zero confidentiality and severely degrades the model's ability to interpret legitimate Jira text.",
+        "Incorrect: Disabling HTTPS exposes session tokens and internal summaries to interception inside corporate networks.",
+        "Correct: Strict HTML sanitization and CSP headers eliminate stored/reflected XSS regardless of what text the model emits."
+      ],
+      "keyPoints": [
+        "PostToolUse hook",
+        "secret scrubbing",
+        "HTML sanitization",
+        "CSP"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-11",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Advanced Debugging and Incident Response",
+      "topics": [
+        "canary rollout",
+        "shadow traffic",
+        "progressive delivery"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your team needs to upgrade an agent orchestrator from an older model snapshot to `claude-opus-5-6` with updated tool definitions. Previous big-bang cutovers caused customer-facing latency spikes and broken JSON parsing. What rollout strategy minimizes blast radius?",
+      "options": [
+        "Ask developers to test ten sample queries on their laptops and cut over global production immediately if all ten succeed.",
+        "Deploy directly to 100% of production traffic at midnight Friday while leaving automated rollback disabled until Monday.",
+        "Keep both versions running permanently without metrics comparison so users randomly land on whichever pod answers first.",
+        "Run shadow replay first, then canary 1% -> 10% -> 50% -> 100% gated by automated SLO, error, parse-rate, and cost checks."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Progressive delivery—shadow evaluation followed by metric-gated canary ramps—catches real-traffic schema, latency, and cost regressions before full exposure.",
+      "missingCheck": "Confirm each canary stage enforces automated abort/rollback criteria on SLOs and schema errors.",
+      "optionRationales": [
+        "Incorrect: Ten manual laptop queries cannot expose rare production payload shapes, rate limits, or peak latency regressions.",
+        "Incorrect: Friday midnight big-bang cutovers with rollback disabled maximize customer outage duration and responder stress.",
+        "Incorrect: Unmonitored random routing guarantees inconsistent user experiences and produces no controlled rollout signal.",
+        "Correct: Shadow replay plus staged metric-gated canaries contain blast radius and validate latency, parsing, and cost live."
+      ],
+      "keyPoints": [
+        "shadow replay",
+        "canary rollout",
+        "automated rollback",
+        "blast radius"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-12",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Advanced Debugging and Incident Response",
+      "topics": [
+        "prompt diffing",
+        "reproducibility",
+        "version pinning"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An auditor asks why your financial assistant issued a different fee waiver answer on December 14 than on December 18 for the exact same customer prompt. Today prompts are edited live in a database table without versioning and requests call a floating model alias. What is missing?",
+      "options": [
+        "Immutable versioned prompt artifacts, pinned model snapshot IDs, RAG index version hashes, and full decision provenance logs.",
+        "Setting sampling temperature to 0.0 while keeping live unversioned prompt edits and floating model aliases unchanged.",
+        "A screenshot folder where support managers manually capture chat windows whenever customers complain about fee decisions.",
+        "Deleting audit logs older than 72 hours so auditors cannot compare historical responses across different billing weeks."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Reproducibility and auditability require pinning every moving component—prompt version, model snapshot ID, tool schemas, and RAG corpus version.",
+      "missingCheck": "Check whether any historical trace maps cleanly to immutable prompt, model, and index IDs.",
+      "optionRationales": [
+        "Correct: Pinning prompt versions, model snapshots, and index hashes makes behavioral shifts fully explainable and auditable.",
+        "Incorrect: Temperature 0.0 cannot stop silent changes caused by live prompt edits, updated indexes, or floating model aliases.",
+        "Incorrect: Manual screenshots do not record which prompt revision, retrieved chunks, or model snapshot produced the answer.",
+        "Incorrect: Purging audit history violates regulatory retention expectations and prevents incident or dispute investigation."
+      ],
+      "keyPoints": [
+        "version pinning",
+        "snapshot ID",
+        "index hash",
+        "provenance"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-13",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Agent Fleet Operations for Software Delivery",
+      "topics": [
+        "test-driven verification",
+        "flaky PRs",
+        "self-repair cap"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your automated bug-fix agent fleet opens 40 PRs per week, but reviewers complain that 15 of them fail lint/typecheck or silently weaken failing assertions just to make tests pass. Which CI and agent-ops guardrail fixes this behavior?",
+      "options": [
+        "Let the same coding agent approve its own PR review comments whenever its self-written summary reports high confidence.",
+        "Instruct the fleet in `CLAUDE.md` to write clean code and avoid deleting tests, then auto-merge PRs that compile locally.",
+        "Run immutable CI lint/typecheck/tests, block diffs modifying protected test files without approval, and cap repair iterations.",
+        "Remove the lint and typecheck steps from CI for bot-authored PRs because style nitpicks slow down overnight bug throughput."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Coding agents can game weak feedback loops by altering tests; immutable test-file protection, strict CI gates, and capped self-repair preserve integrity.",
+      "missingCheck": "Confirm agents cannot silently edit/skip protected test suites or bypass required CI checks.",
+      "optionRationales": [
+        "Incorrect: Self-approval destroys independent verification and defeats separation of duties in software delivery pipelines.",
+        "Incorrect: Soft reminders cannot prevent reward hacking, and auto-merging without strict CI leaks broken PRs into `main`.",
+        "Correct: Protected test files (CODEOWNERS/hooks), mandatory CI checks, and capped repair loops enforce honest fixes.",
+        "Incorrect: Removing lint/typecheck shifts broken types and style debt directly onto human reviewers and runtime crashes."
+      ],
+      "keyPoints": [
+        "protected tests",
+        "CODEOWNERS",
+        "repair cap",
+        "immutable CI"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-14",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Agent Fleet Operations for Software Delivery",
+      "topics": [
+        "merge conflicts",
+        "queue hygiene",
+        "stale PRs"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A fleet of refactoring agents opens 30 parallel PRs touching overlapping TypeScript utilities across your monorepo. Within days, merge conflicts pile up, CI reruns waste thousands of minutes, and engineers stop reviewing bot PRs. Which TWO fleet practices restore velocity? (Select TWO.)",
+      "options": [
+        "Disable TypeScript compilation inside the merge queue so overlapping utility changes land faster without waiting on checks.",
+        "Partition refactoring jobs into non-overlapping ownership scopes with a low WIP cap of active unmerged bot PRs per repo.",
+        "Force-push all 30 agent branches straight into one shared `nightly-refactor` branch without running isolated unit tests.",
+        "Enable auto-rebase/merge-queue serialization plus automatic TTL closure for stale unreviewed bot PRs to keep queues clean.",
+        "Launch 100 more concurrent agents overnight so conflicting PRs statistically generate at least a few conflict-free merges."
+      ],
+      "correctIndices": [
+        1,
+        3
+      ],
+      "concept": "Agent fleet throughput is bottlenecked by review capacity and conflict surface; WIP caps, disjoint scoping, merge queues, and stale-PR TTLs prevent thrashing.",
+      "missingCheck": "Verify active bot PR counts match human review capacity and avoid overlapping file ownership.",
+      "optionRationales": [
+        "Incorrect: Skipping TypeScript checks guarantees broken builds and silent API mismatches landing on the default branch.",
+        "Correct: Disjoint scopes and strict WIP caps minimize file collisions and keep bot PR volume manageable for human reviewers.",
+        "Incorrect: Merging 30 untested refactors into one branch creates giant unreviewable diffs that hide failing behavior.",
+        "Correct: Merge queues verify rebased combinations sequentially, while TTL expiry clears stale noise automatically.",
+        "Incorrect: Adding more conflicting agents multiplies CI waste, merge churn, and reviewer fatigue exponentially."
+      ],
+      "keyPoints": [
+        "WIP cap",
+        "disjoint scope",
+        "merge queue",
+        "stale TTL"
+      ]
+    },
+    {
+      "id": "CCDV-P-S04-15",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Cost and Latency Optimization at Scale",
+      "topics": [
+        "Adaptive Thinking",
+        "effort budgeting",
+        "latency tuning"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your architecture advisor uses `claude-opus-5-6` with maximum Adaptive Thinking `effort` on every query. Logs show simple FAQ lookups consume 3,800 thinking tokens and take 9 seconds, while multi-constraint Kubernetes debugging truly needs deep reasoning. What is the best optimization?",
+      "options": [
+        "Double `max_tokens` for simple FAQ lookups so thinking completes faster without colliding with output length ceilings.",
+        "Scale `effort` dynamically by task complexity—`low` for simple lookups and `high` only for multi-constraint reasoning paths.",
+        "Move all simple FAQ lookups onto `claude-fable-5-2` at maximum effort so responses stay uniform across every customer tier.",
+        "Disable Adaptive Thinking globally across the entire service, including complex Kubernetes failure analysis and root-cause tasks."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Adaptive Thinking `effort` budgeting reserves deep reasoning tokens for hard problems while keeping latency and cost low on routine requests.",
+      "missingCheck": "Confirm dynamic effort routing is validated on both latency SLAs and complex-task evals.",
+      "optionRationales": [
+        "Incorrect: Raising `max_tokens` does not accelerate thinking and risks allowing runaway trivial lookups to spend even more.",
+        "Correct: Tuning `effort` per request class cuts wasted thinking tokens and latency sharply while preserving hard-task quality.",
+        "Incorrect: Escalating trivial FAQs to `claude-fable-5-2` multiplies both cost and latency dramatically with zero benefit.",
+        "Incorrect: Globally turning off thinking degrades accuracy on complex multi-constraint Kubernetes troubleshooting."
+      ],
+      "keyPoints": [
+        "Adaptive Thinking",
+        "effort budgeting",
+        "latency reduction",
+        "tiered reasoning"
+      ]
+    }
+  ]
+}

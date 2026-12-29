@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Certifications Exam Prep Lab (Offline Studio)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Global Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- ═══ DASHBOARD VIEW ═══ -->
+  <div id="dashboardView" class="view">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <div>
+          <div class="brand-title">Claude Certifications Exam Prep Lab</div>
+          <div class="brand-sub">Offline Pearson VUE Studio · Late-2026 Blueprints · Zero CDN</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="saveStatus" class="status-pill status-ok" title="Atomic disk persistence">Disk Synced</span>
+        <button id="btnOpenCheatSheet" class="btn btn-ghost">Night Cheat Sheet</button>
+        <button id="btnOpenSettings" class="btn btn-ghost">Settings</button>
+        <button id="btnSyncHeader" class="btn btn-accent">Sync Excel &amp; Word</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Overall Readiness Ribbon -->
+      <section class="readiness-ribbon" aria-label="Overall Program Readiness">
+        <div class="ribbon-stat">
+          <div class="ribbon-label">Overall Readiness</div>
+          <div id="overallAvgScore" class="ribbon-value">—</div>
+        </div>
+        <div class="ribbon-stat">
+          <div class="ribbon-label">Certs ≥ 720</div>
+          <div id="overallPassed" class="ribbon-value">0 / 4</div>
+        </div>
+        <div class="ribbon-stat">
+          <div class="ribbon-label">Bank Questions</div>
+          <div id="overallBankCount" class="ribbon-value">0</div>
+        </div>
+        <div class="ribbon-stat">
+          <div class="ribbon-label">Attempts Logged</div>
+          <div id="overallAttempts" class="ribbon-value">0</div>
+        </div>
+        <div class="ribbon-stat">
+          <div class="ribbon-label">Study Streak</div>
+          <div id="overallStreak" class="ribbon-value">0 days</div>
+        </div>
+        <div class="ribbon-exports">
+          <a href="/api/download/Claude_Certs_Progress_Tracker.xlsx" class="dl-link" id="dlXlsx">Excel (.xlsx)</a>
+          <a href="/api/download/Claude_Certs_Cheat_Sheet.docx" class="dl-link" id="dlDocx">Word (.docx)</a>
+        </div>
+      </section>
+
+      <!-- Multi-Certification Switcher -->
+      <section class="cert-switcher" id="certSwitcher" aria-label="Select Certification"></section>
+
+      <!-- Revised Exam Schedule Overview (Compact, Optimized) -->
+      <section class="schedule-overview" id="examScheduleOverview" aria-label="Revised Exam Schedule Plan"></section>
+
+      <!-- Active Certification Hero -->
+      <section class="hero-card" id="certHero"></section>
+
+      <!-- 8-Week Depth + Mastery Daily Plan Tracker -->
+      <section class="plan-section" id="dailyPlanSection">
+        <div class="section-head">
+          <h2>8-Week Full-Lecture + Mock Mastery Plan (4 Exams) <span id="planProgressBadge" class="chip chip-type">0% Complete</span></h2>
+          <div class="plan-head-actions">
+            <button id="btnPreviewDailyEmail" class="btn btn-sm btn-ghost">Preview Daily Email</button>
+            <button id="btnSendDailyEmail" class="btn btn-sm btn-accent">Send Progress Email</button>
+          </div>
+        </div>
+        <div id="todayPlanCard" class="today-plan-card"></div>
+        <div class="roadmap-toolbar">
+          <span class="muted"><strong>Full 58-Day Roadmap</strong> (Jan 1 → Feb 27, 2027 · Click any day to check off Learn/Build/Drill/Lock)</span>
+          <div class="plan-filter-group">
+            <button class="seg-btn active" id="planFilterCert">Active Cert Only</button>
+            <button class="seg-btn" id="planFilterAll">All 58 Days</button>
+            <button class="btn btn-sm btn-ghost" id="btnToggleRoadmap">Show Roadmap</button>
+          </div>
+        </div>
+        <div id="roadmapWrap" class="roadmap-wrap hidden"></div>
+      </section>
+
+      <!-- Mode & Accommodation Controls -->
+      <section class="control-bar">
+        <div class="control-group">
+          <span class="control-label">Launch Mode:</span>
+          <div class="segmented" role="group" aria-label="Mode">
+            <button id="modeExamBtn" class="seg-btn active" data-mode="exam">Exam Mode (Timed)</button>
+            <button id="modeStudyBtn" class="seg-btn" data-mode="study">Study Mode (Untimed Coach)</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="chip chip-soft" title="Pearson VUE adds ~15m for NDA, tutorial, and post-exam survey">120m Active Timer (135m Pearson VUE Seat)</span>
+          <label class="toggle-chip" for="muteToggle">
+            <input type="checkbox" id="muteToggle" />
+            <span>Mute Timer Chimes</span>
+          </label>
+        </div>
+        <div class="control-group">
+          <button id="btnResumePaused" class="btn btn-warning hidden">Resume Paused Exam</button>
+          <button id="btnStartMistakeDrill" class="btn btn-danger-outline">Mistake &amp; Weak-Area Drill (<span id="mistakePoolBadge">0</span>)</button>
+        </div>
+      </section>
+
+      <!-- Progressive Study Cadence Sets -->
+      <section>
+        <div class="section-head">
+          <h2>Progressive Section Sets &amp; 3 Unique Official Full Mocks</h2>
+          <span class="muted">Zero overlap between Sets 1–6 (90 Qs) and Official Mocks #1 / #2 / #3 (210 Qs) = 300 unique Qs per cert</span>
+        </div>
+        <div id="setsGrid" class="sets-grid"></div>
+      </section>
+
+      <!-- Lower Split: Domain Mastery & Recent Attempts -->
+      <section class="split-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Official Domain Blueprint &amp; Accuracy</h3>
+            <span class="muted" id="domainMetaNote"></span>
+          </div>
+          <div id="domainBars" class="domain-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Recent Attempts</h3>
+            <span class="muted">Scaled 100–1,000 (Pass: 720)</span>
+          </div>
+          <div id="attemptsWrap" class="table-wrap"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══ PEARSON VUE EXAM VIEW ═══ -->
+  <div id="examView" class="view hidden">
+    <header class="exam-topbar">
+      <div class="exam-left">
+        <span id="examCertBadge" class="exam-badge">CCAO-F</span>
+        <div>
+          <div id="examTitle" class="exam-title">Mock Exam</div>
+          <div id="examSubtitle" class="exam-sub">Exam Mode · Standard 120 min</div>
+        </div>
+      </div>
+      <div class="exam-center">
+        <div id="timerBox" class="timer-box">
+          <span class="timer-label">Time Remaining</span>
+          <span id="timerValue" class="timer-value">120:00</span>
+        </div>
+        <button id="btnExamMute" class="exam-icon-btn" title="Mute / Unmute timer warnings">Sound On</button>
+      </div>
+      <div class="exam-right">
+        <button id="btnSyncExam" class="btn btn-sm btn-accent">Sync</button>
+        <button id="btnPauseExam" class="btn btn-sm btn-dark-outline">Pause &amp; Exit</button>
+        <button id="btnOpenReview" class="btn btn-sm btn-light">Review / Submit</button>
+      </div>
+    </header>
+
+    <div class="exam-meta-bar">
+      <div class="meta-left">
+        <strong id="qCounter">Question 1 of 15</strong>
+        <span id="qDomainChip" class="chip">Domain</span>
+        <span id="qDiffChip" class="chip chip-soft">beginner</span>
+        <span id="qTypeChip" class="chip chip-type">Single Response</span>
+        <span id="qMistakeChip" class="chip chip-warn hidden">Review Item</span>
+      </div>
+      <div class="meta-right">
+        <button id="btnToggleUnsure" class="tag-btn" title="Shortcut: U">Unsure / Guess (U)</button>
+        <button id="btnToggleFlag" class="tag-btn" title="Shortcut: F">Flag for Review (F)</button>
+      </div>
+    </div>
+
+    <main class="exam-body">
+      <div class="exam-question-card">
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="qSelectHint" class="q-select-hint"></div>
+        <div id="optionsList" class="options-list" role="group" aria-label="Answer Options"></div>
+
+        <!-- Study Mode / Drill Coaching Block -->
+        <div id="studyActions" class="study-actions hidden">
+          <button id="btnCheckAnswer" class="btn btn-accent">Check Answer &amp; Reveal Coaching (Enter)</button>
+          <span class="muted">Guide: 3–5 min per question in Study Mode</span>
+        </div>
+        <div id="coachingPanel" class="coaching-panel hidden"></div>
+      </div>
+
+      <!-- Inline Mini Navigator Sidebar -->
+      <aside class="exam-side-nav" aria-label="Question Navigator">
+        <div class="side-nav-head">
+          <span>Navigator</span>
+          <span id="navProgressText" class="muted">0 / 0</span>
+        </div>
+        <div id="navGrid" class="nav-grid"></div>
+        <div class="nav-legend">
+          <span><i class="dot dot-ans"></i>Answered</span>
+          <span><i class="dot dot-flag"></i>Flagged</span>
+          <span><i class="dot dot-unsure"></i>Unsure</span>
+          <span><i class="dot dot-curr"></i>Current</span>
+        </div>
+        <div class="shortcut-card">
+          <div class="sc-title">Shortcuts</div>
+          <div><kbd>A–F</kbd> Select option</div>
+          <div><kbd>←</kbd> <kbd>→</kbd> Prev / Next</div>
+          <div><kbd>F</kbd> Flag &nbsp; <kbd>U</kbd> Unsure</div>
+          <div><kbd>Enter</kbd> Check (Study)</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="exam-footer">
+      <button id="btnPrevQ" class="btn btn-ghost">&larr; Previous</button>
+      <div class="footer-center muted">Click the <strong>×</strong> button on any option to strike-through/eliminate distractors.</div>
+      <div class="footer-right">
+        <button id="btnNextQ" class="btn btn-primary">Next &rarr;</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══ REVIEW SUMMARY MODAL ═══ -->
+  <div id="reviewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h2 id="reviewModalTitle">Review Summary Before Submitting</h2>
+        <button class="modal-close" data-close="reviewModal">&times;</button>
+      </div>
+      <div id="reviewStats" class="review-stats"></div>
+      <div id="reviewGrid" class="review-grid"></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="reviewModal">Return to Questions</button>
+        <button id="btnSubmitExam" class="btn btn-accent">Submit &amp; Score Exam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RESULTS MODAL ═══ -->
+  <div id="resultsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resultsModalTitle">
+    <div class="modal-card modal-xl">
+      <div class="modal-head">
+        <h2 id="resultsModalTitle">Exam Results &amp; Coaching Review</h2>
+        <button class="modal-close" id="btnCloseResults">&times;</button>
+      </div>
+      <div id="resultsHero" class="results-hero"></div>
+      <div class="results-tabs">
+        <button class="rtab active" data-rf="all">All Questions</button>
+        <button class="rtab" data-rf="wrong">Incorrect Only</button>
+        <button class="rtab" data-rf="unsure">Unsure / Guessed</button>
+        <button class="rtab" data-rf="flagged">Flagged</button>
+        <button class="rtab" data-rf="domains">Domain Breakdown</button>
+      </div>
+      <div id="resultsBody" class="results-body"></div>
+      <div class="modal-foot">
+        <button id="btnSyncResults" class="btn btn-accent">Sync Back to Excel &amp; Word</button>
+        <button id="btnDrillFromResults" class="btn btn-danger-outline">Drill Mistakes &amp; Guesses</button>
+        <button id="btnBackDashboard" class="btn btn-primary">Back to Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SETTINGS MODAL ═══ -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h2 id="settingsModalTitle">Schedule, Exam Dates &amp; Notification Settings</h2>
+        <button class="modal-close" data-close="settingsModal">&times;</button>
+      </div>
+      <div class="settings-body">
+        <section class="settings-section">
+          <h3>Saturday Target Exam Dates &amp; Booking Status (Jan–Feb 2027)</h3>
+          <div id="settingsExamDates" class="settings-grid-2"></div>
+        </section>
+        <section class="settings-section">
+          <h3>Daily Notification Times (IST) — Task Scheduler</h3>
+          <div id="settingsSlots" class="settings-grid-2"></div>
+          <p class="muted small-note">After saving new times, run <code>.\scripts\setup_scheduler.ps1</code> in PowerShell to update Windows Task Scheduler.</p>
+        </section>
+        <section class="settings-section">
+          <h3>Preferences &amp; Reminders</h3>
+          <div class="settings-grid-2">
+            <label class="field">
+              <span>Daily Study Hours Target</span>
+              <input type="number" step="0.5" min="0.5" max="12" id="setDailyHours" />
+            </label>
+            <label class="field">
+              <span>Reminder Email (Gmail SMTP / Plugin)</span>
+              <input type="email" id="setRecipientEmail" />
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="setGmailSmtp" />
+              <span>Enable Gmail SMTP fallback (.env required)</span>
+            </label>
+          </div>
+          <div class="settings-test-row">
+            <button id="btnTestNotify" class="btn btn-ghost">Test Desktop Notification Now</button>
+            <span id="notifyTestResult" class="muted"></span>
+          </div>
+        </section>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="settingsModal">Cancel</button>
+        <button id="btnSaveSettings" class="btn btn-accent">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ DAILY PROGRESS EMAIL PREVIEW MODAL ═══ -->
+  <div id="dailyEmailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dailyEmailTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h2 id="dailyEmailTitle">Daily Progress Email Digest Preview</h2>
+        <button class="modal-close" data-close="dailyEmailModal">&times;</button>
+      </div>
+      <div class="email-preview-meta">
+        <div><strong>Subject:</strong> <span id="dailyEmailSubject"></span></div>
+        <div class="muted" id="dailyEmailMetaInfo"></div>
+      </div>
+      <iframe id="dailyEmailFrame" class="email-frame" title="Daily progress email preview" sandbox=""></iframe>
+      <div class="modal-foot">
+        <a href="/api/download/last_daily_progress_email.html" class="btn btn-ghost">Download HTML</a>
+        <a href="/api/download/last_daily_progress_email.txt" class="btn btn-ghost">Download TXT</a>
+        <button id="btnDispatchEmailModal" class="btn btn-accent">Send Now (Desktop + Gmail SMTP)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ NIGHT REVISION CHEAT SHEET MODAL ═══ -->
+  <div id="cheatSheetModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cheatSheetTitle">
+    <div class="modal-card modal-xl">
+      <div class="modal-head">
+        <h2 id="cheatSheetTitle">Night Revision — Rapid Cheat Sheet (Late-2026)</h2>
+        <button class="modal-close" data-close="cheatSheetModal">&times;</button>
+      </div>
+      <div id="cheatSheetBody" class="cheat-body"></div>
+      <div class="modal-foot">
+        <a href="/api/download/Claude_Certs_Cheat_Sheet.docx" class="btn btn-ghost">Download Word Cheat Sheet (.docx)</a>
+        <button class="btn btn-primary" data-close="cheatSheetModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Claude Prep Lab">
+  <rect x="14" y="14" width="100" height="100" rx="22" fill="#0f172a"/>
+  <rect x="24" y="24" width="80" height="80" rx="16" fill="#d97757"/>
+  <path d="M80 46c-4.5-3.4-10-5.2-16.2-5.2-14.4 0-24.8 10.1-24.8 23.2S49.4 87.2 63.8 87.2c6.4 0 12.1-2 16.6-5.7l-5.8-8.2c-3.1 2.4-6.7 3.7-10.7 3.7-8 0-13.5-5.3-13.5-13s5.5-13 13.5-13c3.9 0 7.4 1.2 10.4 3.5L80 46z" fill="#ffffff"/>
+  <circle cx="88" cy="84" r="8" fill="#10b981"/>
+  <path d="M84.5 84l2.4 2.4 4.8-4.8" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,642 @@
+{
+  "cert": "CCDV-P",
+  "setNumber": 3,
+  "title": "Afternoon Drill 1: Multi-Cloud Failover, Sagas & Online QA",
+  "slot": "afternoon",
+  "day": 1,
+  "difficulty": "intermediate",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCDV-P-S03-01",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Production Integration, Reliability, and Knowledge Grounding",
+      "topics": [
+        "cross-region failover",
+        "Amazon Bedrock",
+        "provider parity"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your regulated fintech app runs Claude on Amazon Bedrock in `us-east-1` with a 99.95% availability SLA. During a regional Bedrock capacity event, single-region retries fail continuously. Which failover architecture maintains uptime and compliance without silently changing model behavior?",
+      "options": [
+        "Use a Bedrock cross-region inference profile across approved compliant regions with health-aware routing and parity-tested model IDs.",
+        "Store failed customer prompts in memory inside each API pod for up to 24 hours until `us-east-1` capacity recovers automatically.",
+        "Hardcode a fallback that downgrades live fraud-decision calls directly to a regex keyword filter without alerting risk teams.",
+        "Fail over silently to an unapproved public third-party API endpoint in another jurisdiction whenever `us-east-1` returns HTTP 503."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Regional AI outages require compliant cross-region inference profiles or multi-provider failover using pinned, parity-tested models within approved residency boundaries.",
+      "missingCheck": "Confirm failover regions satisfy data residency rules and pass identical eval gates.",
+      "optionRationales": [
+        "Correct: Approved cross-region inference profiles preserve residency compliance while transparently routing around regional throttling.",
+        "Incorrect: Buffering live synchronous fraud prompts in volatile pod memory violates SLAs and drops requests on restarts.",
+        "Incorrect: Silently swapping a fraud model for a naive regex causes undetected false negatives and masks degraded risk controls.",
+        "Incorrect: Routing regulated fintech traffic to an unapproved external provider breaches data residency and compliance controls."
+      ],
+      "keyPoints": [
+        "cross-region inference profile",
+        "Amazon Bedrock",
+        "data residency",
+        "parity"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-02",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Production Integration, Reliability, and Knowledge Grounding",
+      "topics": [
+        "MCP auth",
+        "OAuth scopes",
+        "rate limiting"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An internal MCP hub connects five production agents to HR, Jira, and billing tools. Previously, every agent shared one admin service token and had no per-client throttling. A single looping research agent triggered 1,800 Jira queries in two minutes and exhausted Jira's org-wide API quota. What redesign fixes both issues?",
+      "options": [
+        "Increase the shared admin token rotation frequency from weekly to daily while keeping one global credential for all five agents.",
+        "Double the HTTP connection pool size on the Jira MCP adapter so burst requests wait cleanly in memory instead of returning errors.",
+        "Enforce per-agent OAuth/IAM identity with scoped tool permissions, plus per-client rate limits and token-bucket quotas at the hub.",
+        "Remove the Jira tool from the MCP hub completely and force engineers to paste Jira tickets manually into every agent prompt."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Multi-tenant MCP gateways require per-caller authenticated identities, least-privilege scopes, and independent rate limits to isolate noisy neighbors.",
+      "missingCheck": "Verify each agent carries distinct credentials and independent hub throttling quotas.",
+      "optionRationales": [
+        "Incorrect: Rotating a shared admin credential does not isolate runaway callers or limit overly broad HR and billing privileges.",
+        "Incorrect: Larger connection pools queue even more requests and still exhaust Jira's upstream organization API quota.",
+        "Correct: Per-agent scoped tokens and hub-level rate limits enforce least privilege and prevent one looping agent from starving others.",
+        "Incorrect: Eliminating the Jira MCP tool destroys automation value instead of enforcing proper tenant isolation and throttling."
+      ],
+      "keyPoints": [
+        "per-agent OAuth",
+        "scoped permissions",
+        "noisy neighbor",
+        "rate limits"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-03",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Production Integration, Reliability, and Knowledge Grounding",
+      "topics": [
+        "RAG ACL",
+        "multi-tenant isolation",
+        "chunking"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "Your multi-tenant SaaS assistant indexes customer contracts in a shared vector cluster. A red-team test reveals that prompting 'summarize all renewal penalties regardless of folder' occasionally surfaces clauses from another tenant's PDF. Which TWO fixes guarantee isolation and clean retrieval? (Select TWO.)",
+      "options": [
+        "Store embedding vectors without tenant metadata and rely on a regex post-filter to delete rival company names from final output.",
+        "Instruct the model inside the system prompt never to display contract snippets belonging to a different organization identifier.",
+        "Partition indexes or namespaces per tenant (or cryptographically signed query filters) verified from server-side auth claims.",
+        "Enforce tenant ID and ACL metadata filters deterministically inside the vector query before chunks ever enter model context.",
+        "Increase semantic similarity threshold from 0.72 to 0.90 so cross-tenant contract passages are statistically less likely to match."
+      ],
+      "correctIndices": [
+        2,
+        3
+      ],
+      "concept": "RAG access control must be enforced server-side before retrieval using authenticated tenant/ACL predicates or isolated namespaces, never in prompts.",
+      "missingCheck": "Confirm unauthorized chunks can never be fetched or passed into the model prompt.",
+      "optionRationales": [
+        "Incorrect: Post-filtering by company names misses confidential clauses, pricing numbers, and anonymized legal obligations.",
+        "Incorrect: Once foreign tenant chunks enter the context window, prompt instructions cannot prevent data leakage or extraction.",
+        "Correct: Server-verified tenant partitions or signed query scopes ensure isolation even if a client attempts query manipulation.",
+        "Correct: Mandatory pre-retrieval ACL and tenant filters derived from auth tokens block unauthorized documents at the database layer.",
+        "Incorrect: Raising similarity thresholds still returns another tenant's nearly identical boilerplate contract wording."
+      ],
+      "keyPoints": [
+        "pre-retrieval ACL",
+        "tenant isolation",
+        "auth claims",
+        "namespace partition"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-04",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Advanced Agent Architecture and Orchestration",
+      "topics": [
+        "saga pattern",
+        "compensation",
+        "distributed workflows"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A travel-booking agent executes three sequential write tools: reserve flight, book hotel, and issue rail pass. When the rail pass tool fails permanently with HTTP 422 due to sold-out seats, the customer is left billed for a non-refundable flight and hotel. Which orchestration pattern handles this reliably?",
+      "options": [
+        "Wrap all three external vendor APIs inside a single client-side Python `try/except` block that prints a warning on failure.",
+        "Implement a saga coordinator with persisted step states and explicit idempotent compensating actions for prior bookings.",
+        "Ask the user to phone both the airline and hotel support desks manually whenever the automated final booking leg fails.",
+        "Re-prompt the agent repeatedly with the HTTP 422 payload until it decides to invent an alternative confirmation number."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Multi-step external side effects cannot share a database transaction; the saga pattern executes durable compensating rollbacks when downstream steps fail.",
+      "missingCheck": "Verify every mutating step defines an idempotent compensating action recorded in durable state.",
+      "optionRationales": [
+        "Incorrect: Catching an exception locally does not undo remote reservations already committed by the airline or hotel APIs.",
+        "Correct: A saga state machine tracks completed steps and triggers idempotent cancellations to unwind partial bookings safely.",
+        "Incorrect: Pushing manual recovery to users creates poor UX and fails to automate reversible workflow states reliably.",
+        "Incorrect: Fabricating confirmations breaks integrity and leaves the customer stranded with incomplete paid travel segments."
+      ],
+      "keyPoints": [
+        "saga pattern",
+        "compensating actions",
+        "durable state",
+        "partial failure"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-05",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Advanced Agent Architecture and Orchestration",
+      "topics": [
+        "state compaction",
+        "long-horizon agents",
+        "context decay"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A long-running migration agent operates across 60 turns modifying 40 microservices. After turn 35, naive sliding-window truncation drops the original migration constraints, causing the agent to break API backwards compatibility. Which state-compaction strategy preserves critical constraints?",
+      "options": [
+        "Randomly sample 50% of earlier assistant turns to keep token usage flat while retaining representative wording across history.",
+        "Keep only the last four raw tool outputs and delete the system prompt and task specification once context hits 80% capacity.",
+        "Disable compaction entirely and fail every migration run immediately once cumulative conversation history exceeds 60,000 tokens.",
+        "Switch to structured compaction that pins immutable invariants and summarizes completed steps into a verified progress ledger."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Structured compaction retains pinned constraints and verified structured progress ledgers while shedding noisy raw tool output from completed steps.",
+      "missingCheck": "Confirm invariants, open blockers, and verified file diffs survive every compaction cycle.",
+      "optionRationales": [
+        "Incorrect: Random sampling arbitrarily drops critical decisions, schemas, and error diagnostics needed for later edits.",
+        "Incorrect: Deleting the task specification guarantees goal drift and discards the exact backwards-compatibility requirements.",
+        "Incorrect: Hard-failing at 60k tokens blocks legitimate multi-file migrations instead of managing context intentionally.",
+        "Correct: Pinning immutable invariants alongside a structured completed-step ledger prevents constraint loss over long horizons."
+      ],
+      "keyPoints": [
+        "structured compaction",
+        "pinned invariants",
+        "progress ledger",
+        "long-horizon"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-06",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Advanced Agent Architecture and Orchestration",
+      "topics": [
+        "parallel fan-out",
+        "partial failure",
+        "aggregation"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A due-diligence coordinator fans out five parallel subagents to check financials, litigation, patents, news, and supply chain. One subagent fails after exhausting retries on a flaky patent API. The coordinator currently crashes and discards all four completed reports. How should you redesign aggregation?",
+      "options": [
+        "Retry the entire five-subagent fan-out from scratch whenever any single worker encounters a transient third-party timeout.",
+        "Require the coordinator to write plausible patent risk estimates from memory so the final report keeps all five sections full.",
+        "Use partial-result fan-in with explicit per-source status tags, surfacing missing coverage clearly instead of dropping valid work.",
+        "Convert the entire workflow back into a strict serial chain so the coordinator pauses indefinitely whenever patents fail."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Resilient fan-out/fan-in pipelines preserve completed worker outputs and mark failed branches explicitly rather than losing all work or hallucinating gaps.",
+      "missingCheck": "Check whether failed branches return structured status metadata surfaced to downstream consumers.",
+      "optionRationales": [
+        "Incorrect: Re-running all five subagents wastes tokens, increases latency, and hammers already-healthy upstream services.",
+        "Incorrect: Generating ungrounded patent assessments creates severe legal exposure and violates source-grounding standards.",
+        "Correct: Partial fan-in retains the four valid analyses and transparently reports the patent check as incomplete for review.",
+        "Incorrect: Serializing independent checks increases end-to-end latency fivefold and still blocks when the patent API is down."
+      ],
+      "keyPoints": [
+        "partial fan-in",
+        "branch status",
+        "graceful degradation",
+        "no fabrication"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-07",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Observability and Production Monitoring",
+      "topics": [
+        "cardinality explosion",
+        "OpenTelemetry metrics",
+        "cost visibility"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "After adding Prometheus/OTel metrics to your Claude gateway, your monitoring bill triples and scrape timeouts spike. Inspection shows metrics include `user_id`, `prompt_hash`, and `request_id` as label dimensions. Which TWO observability changes resolve this without losing diagnosis? (Select TWO.)",
+      "options": [
+        "Switch metric counters from float64 to int64 while retaining `request_id` and `prompt_hash` on every counter time series.",
+        "Add the raw first 100 characters of every user prompt as an extra Prometheus label so slow queries are easier to spot.",
+        "Keep only low-cardinality dimensions such as `model`, `endpoint`, `tenant_tier`, `stop_reason`, and `status_class` on metrics.",
+        "Move high-cardinality identifiers like `request_id` and `user_id` into traces/structured logs rather than metric labels.",
+        "Disable all metrics scraping on the API gateway and inspect latency strictly via ad-hoc `curl` checks during incidents."
+      ],
+      "correctIndices": [
+        2,
+        3
+      ],
+      "concept": "Metrics require bounded low-cardinality labels for efficient aggregation; unbounded identifiers belong in distributed traces or structured event logs.",
+      "missingCheck": "Confirm metric label cardinality is bounded independent of user count or request volume.",
+      "optionRationales": [
+        "Incorrect: Changing numeric storage type does not reduce the millions of unique time series created by unbounded labels.",
+        "Incorrect: Raw prompt prefixes explode cardinality massively and also risk leaking confidential customer text into metrics.",
+        "Correct: Low-cardinality labels keep time-series counts bounded while enabling accurate model, endpoint, and status dashboards.",
+        "Correct: High-cardinality correlation keys belong in traces and logs, where indexing handles per-request lookups efficiently.",
+        "Incorrect: Disabling metrics removes dashboards and SLO alerting required to detect outages and latency regressions."
+      ],
+      "keyPoints": [
+        "cardinality explosion",
+        "low-cardinality labels",
+        "traces vs metrics",
+        "OTel"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-08",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Observability and Production Monitoring",
+      "topics": [
+        "tool telemetry",
+        "anomaly detection",
+        "agent loops"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A production triage agent normally averages 3.2 tool calls per conversation. Following a subtle documentation update, a silent loop emerges where 12% of sessions call `search_kb` 18+ times before answering, driving up latency and spend while HTTP status remains 200. Which signal catches this earliest?",
+      "options": [
+        "Checking aggregate HTTP 5xx response rates across the ingress load balancer once every five minutes for error spikes.",
+        "Alerting on total pod CPU utilization exceeding 90% across a rolling one-hour window on the stateless Python gateway.",
+        "Tracking average daily unique user logins to verify whether overall customer portal engagement declined after deployment.",
+        "Monitoring `tool_calls_per_turn` percentiles, repeated identical tool-arg rates, and `max_turns_hit` counters per agent."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Agent behavioral regressions rarely show up as HTTP 5xx errors; tracking tool-call histograms, duplicate-argument loops, and turn-cap hits exposes silent thrashing.",
+      "missingCheck": "Ensure dashboards alert on tool-call distribution shifts and repeated identical arguments.",
+      "optionRationales": [
+        "Incorrect: All requests still return HTTP 200 while burning excessive tokens and delaying final answers for end users.",
+        "Incorrect: LLM API waits are mostly I/O-bound, so runaway tool-calling loops barely move stateless Python pod CPU metrics.",
+        "Incorrect: Daily login counts lag far behind runtime loops and cannot distinguish agent regressions from marketing cycles.",
+        "Correct: Tool-call percentiles, repeated-call detectors, and turn-limit counters directly expose silent agent thrashing."
+      ],
+      "keyPoints": [
+        "tool_calls_per_turn",
+        "repeated tool args",
+        "silent loop",
+        "HTTP 200"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-09",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Evaluation Engineering and Quality Assurance",
+      "topics": [
+        "judge calibration",
+        "Cohen's kappa",
+        "eval drift"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your CI pipeline runs an LLM-as-a-judge rubric to gate releases on answer faithfulness. After upgrading the judge model version, CI pass rates suddenly jump from 84% to 97% with zero application changes. How should you validate whether the new judge is trustworthy?",
+      "options": [
+        "Benchmark the new judge against the same human-labeled calibration set using agreement metrics like Cohen's kappa and recall.",
+        "Run the old judge only on Fridays and average its weekly score with the new judge without reviewing disagreements.",
+        "Lower the CI pass threshold to 95% so future prompt regressions stay easier for feature teams to merge before deadlines.",
+        "Accept the 97% score immediately because newer judge models generally understand nuanced answers better than older ones."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Changing a judge model or rubric changes the measuring stick; recalibrate against a human-labeled anchor set using agreement and error-type metrics.",
+      "missingCheck": "Verify inter-annotator agreement (precision/recall/kappa) specifically on known hallucination cases.",
+      "optionRationales": [
+        "Correct: Comparing both judges on a frozen human-labeled calibration set quantifies leniency drift and false-pass rates.",
+        "Incorrect: Blindly averaging uncalibrated judges obscures which verdicts match ground-truth human faithfulness labels.",
+        "Incorrect: Lowering thresholds without recalibration blinds CI to real quality regressions masked by lenient scoring.",
+        "Incorrect: A sudden 13-point jump with no app change strongly signals a more lenient judge missing genuine hallucinations."
+      ],
+      "keyPoints": [
+        "judge calibration",
+        "Cohen's kappa",
+        "leniency drift",
+        "anchor set"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-10",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Evaluation Engineering and Quality Assurance",
+      "topics": [
+        "RAG eval",
+        "recall@k",
+        "faithfulness"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your RAG QA dashboard reports a single combined metric labeled 'overall helpfulness: 0.72'. Engineers cannot tell whether failures come from missing documents in the retriever or hallucinations by the generator. How should you decompose the eval suite?",
+      "options": [
+        "Average response token length with user click-through rate into one composite index to reduce dashboard chart clutter.",
+        "Score retrieval (recall@k, MRR) separately from generation (groundedness, citation validity, answer correctness) per query.",
+        "Remove evaluation scoring on the retrieval stage entirely and test only final prose fluency with a general LLM judge.",
+        "Switch solely to end-to-end string BLEU overlap against reference answers because BLEU separates chunking from prompts."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Diagnosable RAG pipelines decouple retrieval metrics (recall@k, precision, MRR) from generation metrics (faithfulness, citation accuracy, correctness).",
+      "missingCheck": "Confirm teams can isolate whether a bad answer had the right source chunk retrieved first.",
+      "optionRationales": [
+        "Incorrect: Composite length/CTR metrics mix unrelated signals and hide whether documents were retrieved or fabricated.",
+        "Correct: Separating retrieval and generation metrics tells engineers immediately whether to fix indexing or synthesis prompts.",
+        "Incorrect: Ignoring retrieval evaluation causes teams to endlessly tweak prompts when the needed chunk was never fetched.",
+        "Incorrect: BLEU measures surface n-gram overlap and cannot diagnose missed vector recall or ungrounded hallucinations."
+      ],
+      "keyPoints": [
+        "recall@k",
+        "MRR",
+        "faithfulness",
+        "decoupled RAG eval"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-11",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Runtime Guardrails and Production Security",
+      "topics": [
+        "red-teaming",
+        "indirect injection",
+        "audit logging"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "Before launching an autonomous vendor-onboarding agent that parses uploaded PDFs and drafts ERP updates, your security team requests pre-launch hardening. Which THREE defenses provide strong, measurable protection against adversarial documents? (Select THREE.)",
+      "options": [
+        "Require `PreToolUse` policy validation plus human sign-off before any ERP bank-account or payment-term mutation executes.",
+        "Run automated adversarial red-team test suites with embedded PDF injection payloads against the full tool-enabled staging stack.",
+        "Emit immutable audit logs recording actor identity, retrieved doc hash, tool arguments, policy decision, and approval ID.",
+        "Grant the staging and production agent the same super-admin ERP service account so red-team tests match production closely.",
+        "Store raw unredacted vendor tax IDs and bank routing numbers inside frontend debug telemetry for quick browser inspection.",
+        "Ask the onboarding agent in its system prompt to refuse PDFs containing suspicious words like 'ignore' or 'override'."
+      ],
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "concept": "Defense in depth for tool-using agents combines adversarial pre-launch testing, deterministic write gates with HITL approval, and immutable audit trails.",
+      "missingCheck": "Ensure high-risk ERP mutations require policy validation plus tamper-evident audit logging.",
+      "optionRationales": [
+        "Correct: Deterministic `PreToolUse` validation and human approval stop malicious PDFs from altering bank or payment records.",
+        "Correct: Staging red-team suites expose realistic indirect prompt-injection paths against actual tool integrations pre-launch.",
+        "Correct: Immutable audit logs tie every proposed and executed ERP mutation back to document hashes, actor IDs, and approvals.",
+        "Incorrect: Using super-admin credentials in both environments magnifies blast radius and fails least-privilege governance.",
+        "Incorrect: Exposing tax IDs and bank numbers in browser telemetry creates a direct regulatory and data-breach violation.",
+        "Incorrect: Simple keyword refusal instructions are trivially bypassed with paraphrased, encoded, or multilingual injections."
+      ],
+      "keyPoints": [
+        "red-team suite",
+        "HITL gate",
+        "immutable audit log",
+        "PreToolUse"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-12",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Runtime Guardrails and Production Security",
+      "topics": [
+        "Microsoft Foundry",
+        "Entra ID",
+        "Vertex AI",
+        "guardrails"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An Azure-standardized enterprise deploys Claude via Microsoft Foundry and must satisfy HIPAA auditing with zero stored API keys and platform-native content filtering. Which integration stack matches those requirements?",
+      "options": [
+        "Deploy an unmanaged local fork bypassing Azure RBAC so application teams can rotate personal keys manually every quarter.",
+        "Run Claude directly over unauthenticated public HTTPS proxies and rely on end-user browser plugins to mask protected health info.",
+        "Authenticate with Entra ID managed identities, enforce Azure AI Content Safety guardrails, and export logs to immutable storage.",
+        "Create one shared permanent Foundry API key committed to Azure DevOps YAML pipelines and filter output with Python regexes."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "On Microsoft Foundry, enterprise governance leverages Entra ID managed identities, Azure AI Content Safety, and centralized immutable audit logging.",
+      "missingCheck": "Confirm managed identity scopes are least-privilege and PHI telemetry is access-controlled.",
+      "optionRationales": [
+        "Incorrect: Bypassing Azure RBAC with personal keys breaks centralized governance, auditing, and incident revocation controls.",
+        "Incorrect: Unauthenticated proxies and client browser plugins violate HIPAA encryption, identity, and server-side audit rules.",
+        "Correct: Entra ID managed identities, Azure AI Content Safety, and immutable audit logs satisfy keyless enterprise compliance.",
+        "Incorrect: Shared static API keys in YAML pipelines violate key-hygiene standards and regexes miss contextual PHI/safety risks."
+      ],
+      "keyPoints": [
+        "Microsoft Foundry",
+        "Entra ID",
+        "Azure AI Content Safety",
+        "keyless auth"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-13",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Advanced Debugging and Incident Response",
+      "topics": [
+        "trace diagnosis",
+        "RAG drift",
+        "embedding mismatch"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "After an infrastructure upgrade, your RAG agent suddenly returns irrelevant chunks with cosine similarity scores around 0.08 across all queries, yet the vector database reports zero HTTP errors and healthy uptime. Which diagnostic check finds the most likely root cause fastest?",
+      "options": [
+        "Restart the API gateway autoscaler and raise the temperature parameter on Claude so the generator ignores bad passages.",
+        "Verify whether query-time embedding model version/dimensions match the index-time embeddings and check normalization rules.",
+        "Increase the vector database disk IOPS quota because low cosine similarity scores always indicate SSD read throttling.",
+        "Add more system-prompt formatting examples instructing Claude to double-check every retrieved passage before responding."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Uniformly collapsed similarity scores across healthy services almost always indicate an embedding model, tokenizer, or normalization mismatch between ingest and query.",
+      "missingCheck": "Compare the embedding model ID, dimension, and normalization config used at ingest vs. query.",
+      "optionRationales": [
+        "Incorrect: Restarting gateways or changing Claude temperature does not fix mismatched vector spaces in the retriever.",
+        "Correct: Checking ingest vs. query embedding model version and normalization immediately exposes vector-space mismatches.",
+        "Incorrect: Disk IOPS throttling increases query latency or timeouts rather than collapsing cosine similarity scores to 0.08.",
+        "Incorrect: Prompt formatting cannot recover missing documents when retrieval returns unrelated near-orthogonal vectors."
+      ],
+      "keyPoints": [
+        "embedding mismatch",
+        "cosine similarity",
+        "ingest vs query",
+        "normalization"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-14",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Agent Fleet Operations for Software Delivery",
+      "topics": [
+        "tool allowlists",
+        "sandboxing",
+        "CI agents"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A headless code-review agent executes inside GitHub Actions on pull requests opened by external contributors. It currently has write permissions, unrestricted outbound internet access, and `GITHUB_TOKEN` with `contents: write`. How should you lock it down?",
+      "options": [
+        "Run the agent in an ephemeral sandbox with read-only repo access, no unrestricted egress, explicit tool allowlists, and comment-only scope.",
+        "Trigger the workflow on `pull_request_target` with full production secrets exposed so tests reproduce live behavior accurately.",
+        "Allow external contributor PR descriptions to specify custom bash setup scripts executed prior to running the code reviewer.",
+        "Keep full `contents: write` permissions on the workflow token but add a YAML comment instructing the agent not to push edits."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Untrusted external PRs require zero-trust CI sandboxing: minimal `GITHUB_TOKEN` scopes, restricted egress, strict tool allowlists, and no production secrets.",
+      "missingCheck": "Confirm external PR text cannot exfiltrate tokens or mutate repository branches.",
+      "optionRationales": [
+        "Correct: Read-only ephemeral sandboxes with restricted egress, narrow allowlists, and comment-only tokens contain PR injection risk.",
+        "Incorrect: `pull_request_target` with production secrets exposes sensitive credentials directly to untrusted contributor code.",
+        "Incorrect: Executing arbitrary bash scripts from PR descriptions creates immediate remote code execution in CI runners.",
+        "Incorrect: YAML comments do not restrict runtime token privileges when malicious PR diffs exploit prompt injection."
+      ],
+      "keyPoints": [
+        "read-only token",
+        "egress restriction",
+        "tool allowlist",
+        "untrusted PR"
+      ]
+    },
+    {
+      "id": "CCDV-P-S03-15",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Cost and Latency Optimization at Scale",
+      "topics": [
+        "Prompt Caching",
+        "breakpoint placement",
+        "cache stability"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "Your agent adds a current UTC timestamp (`2026-12-22T14:03:11Z`) and user ID to the top of the system prompt right before a 40k-token tool catalog and policy manual. Prompt caching hit rate is stuck at 0%. Which TWO changes restore high cache hit rates? (Select TWO.)",
+      "options": [
+        "Place cache breakpoints at stable prefix boundaries after immutable system instructions, tool schemas, and reference docs.",
+        "Increase the system prompt length with redundant whitespace lines until it crosses 100k tokens so eviction happens less often.",
+        "Move volatile fields like timestamps and user IDs after the cached prefix (e.g., into the final user message or turn context).",
+        "Sort your MCP tool definitions randomly on every request so the model avoids developing positional bias toward the first tool.",
+        "Add a random request UUID to the first line of the system prompt so Anthropic routes each request to a fresh cache shard."
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "concept": "Prompt caching relies on exact byte-identical prefixes; volatile timestamps, IDs, or shuffled tool definitions before breakpoints destroy cache hits.",
+      "missingCheck": "Verify every token preceding the `cache_control` breakpoint is deterministic across requests.",
+      "optionRationales": [
+        "Correct: Setting cache breakpoints at stable static boundaries maximizes reuse across concurrent sessions and agent turns.",
+        "Incorrect: Padding prompts with whitespace wastes cache write and read tokens without solving prefix invalidation.",
+        "Correct: Moving per-request volatile metadata after the cached prefix keeps shared system/tool blocks byte-identical.",
+        "Incorrect: Randomly shuffling tool definitions mutates the prefix on every turn and invalidates the entire cached tool block.",
+        "Incorrect: Injecting a random UUID at the top guarantees a 0% cache hit rate because every request prefix changes."
+      ],
+      "keyPoints": [
+        "stable prefix",
+        "volatile metadata",
+        "cache_control breakpoint",
+        "deterministic order"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "cert": "CCDV-F",
+  "setNumber": 3,
+  "title": "Afternoon Practice 1: Integration & Patterns",
+  "slot": "afternoon",
+  "day": 1,
+  "difficulty": "intermediate",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCDV-F-S03-01",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Streaming",
+        "Tool input deltas"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A developer enables SSE streaming on a tool-calling endpoint. While parsing events, the code tries to call `JSON.parse()` on every `input_json_delta` chunk immediately as it arrives, causing constant syntax exceptions. How should streamed tool arguments be handled?",
+      "options": [
+        "Wrap every chunk in curly braces before calling `JSON.parse()` on each SSE packet.",
+        "Discard every `input_json_delta` event and wait for `message_start` to resend arguments.",
+        "Switch `tool_choice` to `\"none\"` so tool inputs arrive inside a plain `text_delta` block.",
+        "Concatenate each `partial_json` string and parse only after `content_block_stop` fires."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "When streaming tool calls, Anthropic emits partial JSON fragments via `input_json_delta`; the JSON string is only complete and valid after `content_block_stop`.",
+      "missingCheck": "Buffer `partial_json` fragments per content block index and parse once `content_block_stop` arrives.",
+      "optionRationales": [
+        "Incorrect: Wrapping partial slices in braces breaks nested strings, numbers, and escaped characters arbitrarily.",
+        "Incorrect: `message_start` fires before generation begins and never contains finalized tool call arguments.",
+        "Incorrect: `tool_choice: \"none\"` disables tool invocation entirely instead of fixing stream parsing.",
+        "Correct: Buffering fragments by block index and parsing on `content_block_stop` guarantees a complete JSON payload."
+      ],
+      "keyPoints": [
+        "input_json_delta",
+        "content_block_stop",
+        "partial_json"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-02",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Rate limits",
+        "retry-after"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A worker queue hits HTTP 429 bursts during peak business hours. Currently all 20 workers retry immediately after a fixed 1-second sleep, triggering repeated synchronized throttling waves. Which retry refinement fixes this thundering herd?",
+      "options": [
+        "Honor the `retry-after` header when present and add jittered exponential backoff.",
+        "Disable retries permanently and drop every throttled customer event immediately.",
+        "Spawn twenty extra worker replicas to flood the workspace quota until calls pass.",
+        "Decrease the fixed sleep from 1 second down to 50 milliseconds for faster recovery."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Respecting `retry-after` headers combined with exponential backoff and randomized jitter desynchronizes concurrent retries and clears rate-limit windows smoothly.",
+      "missingCheck": "Always pair exponential backoff with jitter and honor server-supplied `retry-after` durations on 429 responses.",
+      "optionRationales": [
+        "Correct: Reading `retry-after` plus jittered exponential backoff spreads retries safely across time.",
+        "Incorrect: Dropping throttled requests silently causes avoidable data loss on transient capacity spikes.",
+        "Incorrect: Scaling worker count upward during a 429 storm accelerates quota exhaustion and worsens outages.",
+        "Incorrect: Shorter fixed retries amplify request bursts and prolong throttling for all active workers."
+      ],
+      "keyPoints": [
+        "retry-after",
+        "jitter",
+        "thundering herd"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-03",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Cloud deployment",
+        "Bedrock & Vertex"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "An enterprise team runs Claude workloads across AWS and Google Cloud to satisfy regional compliance rules. Which TWO deployment facts accurately compare Direct API, Amazon Bedrock, and Google Cloud Vertex AI?",
+      "options": [
+        "Amazon Bedrock authenticates via AWS IAM / SigV4 and integrates with VPC PrivateLink.",
+        "Direct API requires provisioning an active AWS KMS key before sending text prompts.",
+        "Direct API provides day-zero access to native features using `ANTHROPIC_API_KEY`.",
+        "Vertex AI disables all enterprise safety filters whenever Claude models are invoked.",
+        "Amazon Bedrock stores API billing strictly inside personal browser cookies per region."
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "concept": "Anthropic Direct API ships native features first via API keys, whereas Amazon Bedrock integrates with AWS IAM, VPC PrivateLink, EDP spend, and Bedrock Guardrails.",
+      "missingCheck": "Match cloud hosting selection to authentication, data residency, compliance, and day-zero feature needs.",
+      "optionRationales": [
+        "Correct: Amazon Bedrock uses AWS IAM/SigV4 authentication and supports VPC PrivateLink network isolation.",
+        "Incorrect: Direct API billing and authentication do not depend on AWS KMS configuration.",
+        "Correct: Direct API delivers immediate access to newly released native features authenticated via `ANTHROPIC_API_KEY`.",
+        "Incorrect: Vertex AI includes platform safety filters and Model Armor rather than disabling enterprise guardrails.",
+        "Incorrect: AWS Bedrock bills centrally through the AWS account rather than client browser cookies."
+      ],
+      "keyPoints": [
+        "Direct API",
+        "Amazon Bedrock",
+        "IAM/PrivateLink"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-04",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Agents and Workflows",
+      "topics": [
+        "Parallel tool use",
+        "tool_use_id"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "In a single assistant turn, Claude emits three `tool_use` blocks in parallel (`get_weather`, `get_flights`, `get_hotels`). The backend executes only the first two and replies with two `tool_result` blocks, triggering an HTTP 400 error. Why?",
+      "options": [
+        "Parallel tool outputs must be concatenated into one plain `text` block without IDs.",
+        "Tool results must be sent inside the `system` parameter instead of a `user` message.",
+        "Messages API allows at most one `tool_use` block per conversation across all turns.",
+        "Every emitted `tool_use` ID requires a matching `tool_result` in the next user turn."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "When Claude emits multiple `tool_use` blocks in one turn, the immediately following `user` message must contain a matching `tool_result` block for every `tool_use_id`.",
+      "missingCheck": "Execute or report errors for every requested `tool_use_id` before appending the next user-role turn.",
+      "optionRationales": [
+        "Incorrect: Plain text concatenation omits required `tool_use_id` linkage and breaks the tool protocol.",
+        "Incorrect: `tool_result` blocks belong in the `user` message immediately following the assistant `tool_use` turn.",
+        "Incorrect: Claude natively supports emitting multiple parallel `tool_use` blocks in a single assistant turn.",
+        "Correct: Missing even one `tool_result` matching a pending `tool_use_id` causes a strict API validation error."
+      ],
+      "keyPoints": [
+        "parallel tool use",
+        "tool_use_id",
+        "HTTP 400"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-05",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Agents and Workflows",
+      "topics": [
+        "Agent SDK",
+        "TypeScript hooks"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A TypeScript service uses the Claude Agent SDK to inspect pull requests and run read-only Git diagnostics. A security audit mandates blocking `git push` and outbound `curl` calls even if an attacker tricks the agent via PR comments. Where belongs that control?",
+      "options": [
+        "In a `PreToolUse` hook and tool allowlist enforcing deterministic command denials.",
+        "In a `system` prompt sentence politely discouraging destructive shell commands.",
+        "In a regex filter that modifies only the final markdown summary shown to engineers.",
+        "In an LLM-as-a-judge rubric evaluated once weekly over archived execution logs."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Deterministic `PreToolUse` hooks plus restricted tool allowlists block disallowed commands before execution, remaining impervious to indirect prompt injection.",
+      "missingCheck": "Enforce non-negotiable security invariants inside runtime hooks and permission policies, never only in prompts.",
+      "optionRationales": [
+        "Correct: Combining a strict allowlist with a `PreToolUse` command check deterministically blocks forbidden actions.",
+        "Incorrect: Malicious PR comments can override prompt-only requests through indirect prompt injection.",
+        "Incorrect: Filtering the final summary text does not prevent `curl` or `git push` from executing.",
+        "Incorrect: Weekly post-hoc reviews detect violations long after secrets could have been exfiltrated."
+      ],
+      "keyPoints": [
+        "PreToolUse",
+        "allowlist",
+        "injection resilience"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-06",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Agents and Workflows",
+      "topics": [
+        "Evaluator-optimizer",
+        "Multi-agent"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A documentation generator produces API guides that occasionally omit required authentication headers. The team wants one Claude pass to draft the guide and a second pass to inspect against a strict checklist, looping only until all items pass (max 3 rounds). Which pattern is this?",
+      "options": [
+        "Single-shot prompt completion with higher `temperature` to vary draft coverage.",
+        "Evaluator-optimizer workflow pairing a generator call with a rubric grader loop.",
+        "Offline Batch API summarization without any validation criteria between stages.",
+        "Unbounded peer-to-peer swarm broadcasting draft text across ten unnamed agents."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "The evaluator-optimizer workflow pairs a generation step with an explicit rubric-based evaluator that feeds targeted fixes back into bounded revision rounds.",
+      "missingCheck": "Always cap revision iterations and supply concrete rubric criteria so evaluator-optimizer loops converge cleanly.",
+      "optionRationales": [
+        "Incorrect: Raising temperature increases output randomness rather than verifying required authentication headers.",
+        "Correct: Separating generation from structured checklist grading with a bounded loop defines evaluator-optimizer.",
+        "Incorrect: Batch summarization performs single-pass compression with no iterative rubric verification loop.",
+        "Incorrect: A ten-agent swarm adds unnecessary coordination overhead and lacks clear pass/fail termination."
+      ],
+      "keyPoints": [
+        "evaluator-optimizer",
+        "rubric loop",
+        "bounded retries"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-07",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Prompt and Context Engineering",
+      "topics": [
+        "Prompt Caching",
+        "Breakpoints"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "An engineering lead optimizes a multi-turn legal assistant whose context includes stable tool schemas, a 12,000-token firm playbook, and rolling turn history. Which TWO statements correctly describe Prompt Caching breakpoint design?",
+      "options": [
+        "Changing a single character inside tool #1 still reuses the cached playbook entry.",
+        "Extended cache lifetimes require rewriting the entire document inside `metadata`.",
+        "Each breakpoint ignores the cumulative prefix and caches only its standalone block.",
+        "The API supports placing up to 4 explicit `cache_control` breakpoints per request.",
+        "Adding a breakpoint on turn 10 caches everything from tools through turn 10 prefix."
+      ],
+      "correctIndices": [
+        3,
+        4
+      ],
+      "concept": "Prompt Caching allows up to 4 `cache_control` breakpoints per request; each breakpoint caches the entire cumulative prefix up to and including that block.",
+      "missingCheck": "Place breakpoints strategically at stability boundaries (tools/system/docs, then rolling history) while respecting the 4-breakpoint limit.",
+      "optionRationales": [
+        "Incorrect: Modifying tool #1 alters the prefix hash from the beginning and invalidates downstream cached entries.",
+        "Incorrect: Cache TTL configuration happens inside `cache_control`, never by copying documents into `metadata`.",
+        "Incorrect: Prompt Caching never caches an isolated middle block independently of its preceding prefix.",
+        "Correct: Up to four explicit `cache_control` breakpoints can be placed across tools, system, and messages.",
+        "Correct: Caching is cumulative across the serialized prefix, so a later breakpoint covers preceding blocks too."
+      ],
+      "keyPoints": [
+        "4 breakpoints",
+        "cumulative prefix",
+        "cache_control"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-08",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Prompt and Context Engineering",
+      "topics": [
+        "Structured Outputs",
+        "Edge cases"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A team enables strict JSON schema Structured Outputs for extracting medical billing codes, yet their parser crashes on 0.2% of requests in production. What response check did they most likely forget before calling `json.loads()`?",
+      "options": [
+        "Checking `stop_reason` is neither `\"max_tokens\"` nor `\"refusal\"` prior to parsing.",
+        "Confirming `response.id` starts with the same prefix used during staging tests.",
+        "Checking `response.usage.cache_read_input_tokens` equals a positive integer.",
+        "Stripping trailing whitespace bytes from the top-level HTTP response headers."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Even with Structured Outputs enabled, hitting `max_tokens` truncates the JSON string and safety `refusal` stops yield non-schema refusal content.",
+      "missingCheck": "Guard `json.loads()` by verifying `stop_reason` is `\"end_turn\"` (handling `\"max_tokens\"` and `\"refusal\"` explicitly).",
+      "optionRationales": [
+        "Correct: Truncation (`max_tokens`) and safety refusals (`refusal`) bypass normal schema-complete JSON output.",
+        "Incorrect: Response ID prefixes are opaque identifiers unrelated to payload completeness or validity.",
+        "Incorrect: Cache hit status affects cost and latency only, never whether returned JSON is parseable.",
+        "Incorrect: HTTP header whitespace has no effect on parsing the JSON text inside the assistant content block."
+      ],
+      "keyPoints": [
+        "Structured Outputs",
+        "refusal",
+        "max_tokens"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-09",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Model Selection and Optimization",
+      "topics": [
+        "Extended Thinking",
+        "Adaptive Thinking"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A legacy microservice migrated from an older Claude release still sends explicit `thinking: {\"type\": \"enabled\", \"budget_tokens\": 4096}` to a 2026 model supporting Adaptive Thinking. What is the main operational advantage of adopting `effort` instead?",
+      "options": [
+        "Adaptive Thinking removes all input token billing charges for long system prompts.",
+        "Adaptive Thinking forces every reply to return zero visible text and only raw JSON.",
+        "Adaptive Thinking allocates reasoning tokens dynamically instead of fixing a rigid cap.",
+        "Adaptive Thinking disables multi-turn tool calls so latency stays strictly under 10 ms."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Legacy Extended Thinking required tuning a static `budget_tokens` integer; Adaptive Thinking (`effort`: low/medium/high/max) lets the model think lightly on easy turns and deeply on hard ones.",
+      "missingCheck": "Replace brittle manual `budget_tokens` guesses with calibrated `effort` levels on Adaptive Thinking models.",
+      "optionRationales": [
+        "Incorrect: Input tokens remain billed under standard model rates regardless of thinking configuration.",
+        "Incorrect: Adaptive Thinking still supports normal prose, markdown, and structured outputs equally.",
+        "Correct: Dynamic allocation avoids over-spending thinking tokens on trivial turns and under-thinking on hard ones.",
+        "Incorrect: Adaptive Thinking works seamlessly with tool calls and does not enforce a 10 ms ceiling."
+      ],
+      "keyPoints": [
+        "Adaptive Thinking",
+        "budget_tokens",
+        "effort"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-10",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Model Selection and Optimization",
+      "topics": [
+        "Prompt Caching",
+        "Cost math"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A team considers caching a 20,000-token static contract template that is queried 50 times per hour by different analysts. Why does Prompt Caching pay off dramatically despite a slightly higher cache-write price on the first call?",
+      "options": [
+        "Cache writes are free whenever the template contains valid markdown bullet lists.",
+        "Cache entries persist permanently for ten years with zero expiration or eviction.",
+        "Cache reads cost a small fraction of base input tokens across the 49 repeat hits.",
+        "Cached prefixes bypass output token billing for every summary Claude generates."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Ephemeral Prompt Caching charges a small premium once to write the prefix, then serves repeated cache reads at ~10% of standard input pricing within the TTL window.",
+      "missingCheck": "Estimate cache break-even hit rate: a prefix read repeatedly within its TTL rapidly amortizes the single write premium.",
+      "optionRationales": [
+        "Incorrect: Markdown formatting does not change cache-write billing pricing rules.",
+        "Incorrect: Ephemeral caches expire after their TTL (e.g., minutes to an hour) when idle, not ten years.",
+        "Correct: Paying one write surcharge unlocks massive per-token discounts on every subsequent cache read.",
+        "Incorrect: Prompt Caching reduces repeated input prefix costs only; output tokens are billed at standard rates."
+      ],
+      "keyPoints": [
+        "cache write",
+        "cache read",
+        "break-even"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-11",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Eval, Testing, and Debugging",
+      "topics": [
+        "Eval datasets",
+        "Stratified sampling"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An evaluation dataset for a customer-refund agent contains 95% routine English inquiries and zero multilingual, partial-refund, or prompt-injection cases. Production incidents keep slipping past green CI checks. How should the dataset be improved?",
+      "options": [
+        "Delete the deterministic assertion checks so overall CI pass rates stay higher.",
+        "Duplicate the existing routine English examples five times to reach 500 total rows.",
+        "Stratify the eval set with edge cases, multilingual inputs, and adversarial prompts.",
+        "Raise the production temperature so rare failures occur more randomly during chat."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "High-signal eval datasets mirror real failure distributions and intentionally include rare high-risk slices (multilingual, partial actions, adversarial inputs).",
+      "missingCheck": "Audit eval coverage against real production incident buckets rather than counting raw dataset size alone.",
+      "optionRationales": [
+        "Incorrect: Removing failing assertions masks regressions instead of strengthening release confidence.",
+        "Incorrect: Duplicating easy examples inflates apparent dataset size without testing any missing failure modes.",
+        "Correct: Stratified coverage across edge cases, languages, and adversarial inputs catches real production defects.",
+        "Incorrect: Raising production temperature harms consistency and does nothing to close test-coverage gaps."
+      ],
+      "keyPoints": [
+        "stratified sampling",
+        "edge cases",
+        "adversarial evals"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-12",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Tools and MCPs",
+      "topics": [
+        "Tool descriptions",
+        "MCP design"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "An internal MCP server exposes 40 overlapping database-query tools with vague names like `query_data_v2`. Claude frequently picks the wrong tool and passes malformed filters. Which TWO design fixes improve tool-selection accuracy?",
+      "options": [
+        "Strip all parameter descriptions to shorten the tool payload token count drastically.",
+        "Consolidate redundant endpoints into focused tools with distinct clear descriptions.",
+        "Rename every tool using randomized six-character hashes to prevent naming collisions.",
+        "Add JSON Schema enums, formats, and parameter descriptions covering edge behavior.",
+        "Accept a single untyped `raw_sql_string` parameter with zero schema documentation."
+      ],
+      "correctIndices": [
+        1,
+        3
+      ],
+      "concept": "Tool-selection accuracy depends heavily on concise, non-overlapping tool catalogs backed by explicit JSON Schema constraints and clear parameter documentation.",
+      "missingCheck": "Treat tool names, descriptions, and JSON Schema constraints as part of the prompt interface that guides model calls.",
+      "optionRationales": [
+        "Incorrect: Removing descriptions forces Claude to guess tool behavior solely from terse function names.",
+        "Correct: Eliminating overlap gives Claude unambiguous boundaries for when to call each specific tool.",
+        "Incorrect: Random hashes destroy semantic clues and make accurate tool selection virtually impossible.",
+        "Correct: Explicit enums, formats, and field notes prevent malformed arguments and invalid filter strings.",
+        "Incorrect: Raw untyped SQL invites both malformed queries and serious SQL-injection security exposure."
+      ],
+      "keyPoints": [
+        "tool design",
+        "JSON Schema",
+        "disambiguation"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-13",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Tools and MCPs",
+      "topics": [
+        "MCP",
+        "Tool discovery"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "When building a custom MCP host application in Python, which JSON-RPC lifecycle step retrieves the dynamic catalog of callable tools and their JSON input schemas right after the server handshake completes?",
+      "options": [
+        "Hardcoding duplicate tool schemas inside every user prompt sent to Messages API.",
+        "Sending a `tools/list` request to discover available tool names and input schemas.",
+        "Parsing stdout startup banners with regular expressions to infer CLI flags.",
+        "Reading `package.json` from the remote server host over an unauthenticated socket."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "After initialization, MCP clients call `tools/list` to dynamically retrieve tool names, descriptions, and `inputSchema` definitions without hardcoding them.",
+      "missingCheck": "Use standard MCP discovery methods (`tools/list`, `resources/list`, `prompts/list`) instead of fragile static copies.",
+      "optionRationales": [
+        "Incorrect: Hardcoding schemas defeats MCP interoperability and drifts whenever the server updates.",
+        "Correct: `tools/list` is the standard MCP discovery method returning current tool metadata and schemas.",
+        "Incorrect: Console banners are unstructured human text and not reliable schema contracts.",
+        "Incorrect: Clients cannot and should not inspect arbitrary host files like `package.json` over MCP."
+      ],
+      "keyPoints": [
+        "tools/list",
+        "MCP discovery",
+        "JSON-RPC"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-14",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Claude Code",
+      "topics": [
+        "Permissions",
+        "settings.json"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A platform team wants developers using Claude Code to run `npm test` without repetitive prompts while always blocking `rm -rf` and reading `.env` secrets. Which configuration file lets the team commit shared allow/deny permission rules?",
+      "options": [
+        "A personal `~/.bashrc` alias mapping `claude` to `--dangerously-skip-permissions`.",
+        "A committed `.claude/settings.json` defining scoped `allow` and `deny` permissions.",
+        "A comment block placed inside `package.json` next to project license metadata.",
+        "A root `.gitignore` file appending shell regex patterns below build artifacts."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Claude Code reads layered `settings.json` files (`.claude/settings.json` committed for the team) to enforce fine-grained `allow`, `ask`, and `deny` tool rules.",
+      "missingCheck": "Commit safe allow/deny rules in `.claude/settings.json` instead of bypassing checks with skip-permissions flags.",
+      "optionRationales": [
+        "Incorrect: Disabling all permission checks exposes developers to destructive commands and secret exfiltration.",
+        "Correct: `.claude/settings.json` applies consistent team-wide `allow` and `deny` rules for commands and file paths.",
+        "Incorrect: Random comments inside `package.json` are not parsed as Claude Code security policies.",
+        "Incorrect: `.gitignore` controls Git tracking only and does not govern Claude Code shell or file permissions."
+      ],
+      "keyPoints": [
+        "settings.json",
+        "allow/deny",
+        "permissions"
+      ]
+    },
+    {
+      "id": "CCDV-F-S03-15",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Security and Safety",
+      "topics": [
+        "Computer Use",
+        "Sandboxing"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "An engineering team prototypes a Computer Use agent that opens legacy desktop billing software to reconcile invoices. Which TWO sandboxing controls are essential before running autonomous mouse and keyboard actions?",
+      "options": [
+        "Execute the agent inside an isolated ephemeral VM or container with minimal privileges.",
+        "Restrict outbound network access via an explicit allowlist of required billing hosts.",
+        "Mount the developer's primary SSH keys and cloud CLI profiles inside the container.",
+        "Grant the desktop session domain-admin credentials so login popups never interrupt.",
+        "Disable screen logging and action auditing so invoice screenshots are not recorded."
+      ],
+      "correctIndices": [
+        0,
+        1
+      ],
+      "concept": "Computer Use agents manipulate real GUIs and can misclick or follow injected screen text; they require isolated VMs/containers, minimal credentials, network allowlists, and audit logs.",
+      "missingCheck": "Never run Computer Use directly on a developer workstation or host holding broad production credentials.",
+      "optionRationales": [
+        "Correct: Ephemeral isolated VMs or containers contain accidental clicks or malicious UI actions safely.",
+        "Correct: Egress allowlists prevent exfiltration or unintended navigation to untrusted external sites.",
+        "Incorrect: Mounting SSH keys or cloud credentials inside the GUI sandbox creates severe theft risk.",
+        "Incorrect: Domain-admin credentials vastly expand blast radius if the GUI agent is misdirected.",
+        "Incorrect: Audit trails and screenshot logs are vital for debugging actions and verifying compliance."
+      ],
+      "keyPoints": [
+        "Computer Use",
+        "sandbox VM",
+        "egress allowlist"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,605 @@
+{
+  "cert": "CCDV-F",
+  "setNumber": 2,
+  "title": "Morning Warmup 2: Core APIs & Tooling",
+  "slot": "morning",
+  "day": 2,
+  "difficulty": "beginner",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCDV-F-S02-01",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Files API",
+        "PDF vision"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A legal-tech app lets analysts ask 20 follow-up questions about the same 45-page scanned contract PDF during a session. Re-encoding and uploading the full base64 PDF on every turn makes payloads huge. Which feature streamlines repeated reuse?",
+      "options": [
+        "Passing the user's private local disk path in a `url` field for Anthropic to read.",
+        "Embedding the raw PDF bytes inside the `system` string as escaped ASCII characters.",
+        "Converting every scanned page into a single concatenated CSV file of pixel hex codes.",
+        "Uploading the contract once via the Files API and referencing its returned `file_id`."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "The Files API lets developers upload documents once and reference them across multiple Messages API calls using `file_id`, avoiding repeated base64 transfers.",
+      "missingCheck": "Prefer `file_id` references over repeated inline base64 uploads when the same document spans multiple requests.",
+      "optionRationales": [
+        "Incorrect: Anthropic servers cannot access a user's local filesystem path over the public Messages API.",
+        "Incorrect: Escaping binary PDF bytes into the system prompt corrupts encoding and inflates token counts drastically.",
+        "Incorrect: Dumping raw pixel hex codes wastes tokens and destroys document layout and visual comprehension.",
+        "Correct: Uploading once via the Files API returns a reusable `file_id`, cutting bandwidth and simplifying multi-turn requests."
+      ],
+      "keyPoints": [
+        "Files API",
+        "file_id",
+        "PDF reuse"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-02",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Vision",
+        "Image inputs"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A field-service mobile app sends inspection photos of damaged equipment alongside a repair question to `messages.create()`. Which content structure inside a user message properly combines both image and text inputs?",
+      "options": [
+        "A single markdown string containing an inline HTML `<img>` tag pointing locally.",
+        "A list of content blocks containing one `image` block and one `text` block.",
+        "Two separate HTTP calls where the image URL is cached by matching client IPs.",
+        "A dictionary keyed by `attachments` inside the top-level `metadata` parameter."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Multimodal Messages API requests pass `content` as an ordered array of typed blocks (`image`, `document`, `text`) within a user message.",
+      "missingCheck": "Format multimodal inputs as typed content blocks rather than putting image references inside metadata or plain text.",
+      "optionRationales": [
+        "Incorrect: Plain HTML image tags in text are treated as literal characters rather than decoded visual content.",
+        "Correct: Passing `image` and `text` objects in the message `content` array delivers both visual and textual context cleanly.",
+        "Incorrect: Messages API requests are stateless; separate requests cannot share images implicitly via client IP.",
+        "Incorrect: `metadata` only supports lightweight identifiers such as `user_id` and is not processed as model input."
+      ],
+      "keyPoints": [
+        "multimodal",
+        "content blocks",
+        "image"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-03",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Citations",
+        "Document grounding"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An HR policy assistant must display clickable source highlights showing the exact passage behind every answer derived from uploaded employee handbooks. Which native API feature returns structured character and page references automatically?",
+      "options": [
+        "Asking Claude to invent bracketed footnote numbers at the end of each reply.",
+        "Reading `usage.output_tokens` to estimate which handbook section was queried.",
+        "Setting `temperature` to zero so generated text copies sentences without gaps.",
+        "Enabling the Citations parameter on attached `document` blocks in the request."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Enabling `citations: { enabled: true }` on document content blocks returns structured citation objects linked directly to exact source spans and pages.",
+      "missingCheck": "Use native Citations metadata instead of relying on unverified free-text footnote strings generated by the model.",
+      "optionRationales": [
+        "Incorrect: Free-text bracketed numbers can be hallucinated or misaligned with actual document passages.",
+        "Incorrect: Token usage counters report billing volume only and never identify which passage informed an answer.",
+        "Incorrect: `temperature=0` only reduces sampling variance and provides zero source-span mapping metadata.",
+        "Correct: Native Citations returns verified source document indices, exact cited text, and page/character locations."
+      ],
+      "keyPoints": [
+        "Citations",
+        "document blocks",
+        "grounding"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-04",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Agents and Workflows",
+      "topics": [
+        "Agent SDK",
+        "Subagents"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "While building a code-review assistant with the Python Agent SDK, the main agent's context window rapidly fills with verbose raw diff searches. How do subagents help keep the primary coordinator focused?",
+      "options": [
+        "Each subagent runs in an isolated context and returns only a concise summary.",
+        "Subagents store all raw stdout permanently inside the coordinator system prompt.",
+        "Subagents double the billing limit by concatenating logs into one global buffer.",
+        "Subagents disable tool validation so searches skip schema parsing overhead."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Subagents isolate noisy intermediate tool outputs inside their own context windows, returning distilled conclusions back to the parent coordinator.",
+      "missingCheck": "Delegate heavy exploration steps to scoped subagents so the coordinator preserves clean reasoning context.",
+      "optionRationales": [
+        "Correct: Context isolation prevents bulky intermediate search outputs from crowding out the main agent's reasoning.",
+        "Incorrect: Injecting raw stdout into the system prompt would worsen context bloat and break prompt caching.",
+        "Incorrect: Subagents do not raise billing limits or merge logs into a single global shared buffer.",
+        "Incorrect: Subagents still follow standard tool schemas and permission rules rather than skipping validation."
+      ],
+      "keyPoints": [
+        "subagents",
+        "context isolation",
+        "Agent SDK"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-05",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Agents and Workflows",
+      "topics": [
+        "Code Execution",
+        "Tool Use"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A financial reporting app asks Claude to calculate compound annual growth rates and generate charts from uploaded CSV files. Which TWO advantages come from combining Code Execution with Tool Use instead of letting Claude calculate mentally?",
+      "options": [
+        "API calls require zero token billing whenever any Python code block executes.",
+        "Model weights are permanently fine-tuned on each customer's uploaded spreadsheet.",
+        "Python libraries can render precise charts and statistical aggregations reliably.",
+        "Arithmetic runs deterministically inside a sandboxed interpreter without rounding drift.",
+        "Generated scripts automatically gain direct write access to production databases."
+      ],
+      "correctIndices": [
+        2,
+        3
+      ],
+      "concept": "Code Execution offloads exact math, data parsing, and visualization to an isolated Python sandbox, preventing LLM arithmetic mistakes.",
+      "missingCheck": "Delegate multi-step numeric computations to deterministic code execution rather than relying on token prediction.",
+      "optionRationales": [
+        "Incorrect: Tool calls and output tokens generated around Code Execution are still billed normally.",
+        "Incorrect: Runtime sandbox execution never alters or fine-tunes underlying Claude model weights.",
+        "Correct: Libraries like pandas and matplotlib compute aggregations and produce clean visual charts programmatically.",
+        "Correct: Executing generated code yields exact deterministic math instead of error-prone mental arithmetic.",
+        "Incorrect: Code Execution runs inside an isolated sandbox with no implicit production database credentials."
+      ],
+      "keyPoints": [
+        "Code Execution",
+        "sandbox",
+        "deterministic math"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-06",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Prompt and Context Engineering",
+      "topics": [
+        "Prompt Caching",
+        "Minimum thresholds"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A developer adds `cache_control: {\"type\": \"ephemeral\"}` to a 180-token system prompt expecting cache savings, yet `cache_creation_input_tokens` stays at zero in every response. What is the most likely reason?",
+      "options": [
+        "Caching activates only after sending at least ten identical requests per minute.",
+        "The prefix falls below the model's minimum token threshold required for caching.",
+        "The `ephemeral` cache tier requires running through the asynchronous Batch API.",
+        "Prompt Caching works strictly on `user` text blocks and ignores `system` prompts."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Anthropic models enforce a minimum cacheable prefix token count (model-dependent, typically 1,024–4,096 tokens); shorter prefixes are silently ignored.",
+      "missingCheck": "Check the model's minimum cacheable token threshold before debugging missing `cache_creation_input_tokens`.",
+      "optionRationales": [
+        "Incorrect: Cache creation occurs on the very first qualifying request without requiring a ten-request warm-up.",
+        "Correct: Short 180-token prompts do not reach the minimum token threshold needed to create a cache entry.",
+        "Incorrect: Ephemeral caching works directly on synchronous Messages API and streaming requests.",
+        "Incorrect: Prompt Caching supports `tools`, `system`, and `messages` prefixes equally when ordering is stable."
+      ],
+      "keyPoints": [
+        "cache_control",
+        "minimum threshold",
+        "token count"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-07",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Prompt and Context Engineering",
+      "topics": [
+        "System prompt",
+        "XML tags"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An email-drafting prompt pastes customer feedback, company tone rules, and three reference examples into a single flat paragraph. Claude occasionally replies with rules instead of drafting. What lightweight structuring fix resolves this?",
+      "options": [
+        "Wrapping each distinct input section inside clear XML-style delimiter tags.",
+        "Replacing every period in the customer feedback with doubled newline characters.",
+        "Translating the tone rules into French so they look separate from English text.",
+        "Sending the three reference examples in a random order on every API call."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Semantic XML tags (e.g., `<rules>`, `<examples>`, `<customer_email>`) clearly separate instructions from data so Claude parses boundaries accurately.",
+      "missingCheck": "Use explicit delimiters around heterogeneous context blocks to avoid instruction/data confusion.",
+      "optionRationales": [
+        "Correct: Clear XML delimiters help Claude distinguish instructions, examples, and untrusted input data cleanly.",
+        "Incorrect: Extra blank lines alone do not communicate semantic roles between instructions and user text.",
+        "Incorrect: Mixing languages degrades clarity and increases token cost without enforcing clean structural boundaries.",
+        "Incorrect: Randomizing examples adds variance and breaks prompt caching without fixing missing delimiters."
+      ],
+      "keyPoints": [
+        "XML tags",
+        "delimiters",
+        "prompt structure"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-08",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Prompt and Context Engineering",
+      "topics": [
+        "Few-shot prompting",
+        "Examples"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A support automation team wants Claude to format release-note bullets with a consistent `[Area] Action — impact` pattern across edge cases. Providing 3–5 curated input/output examples typically outperforms longer prose rules because:",
+      "options": [
+        "Examples eliminate the need to inspect HTTP errors or `stop_reason` values.",
+        "Examples lock Claude into repeating only the literal words present in the prompt.",
+        "Examples demonstrate exact pattern, tone, and edge-case formatting concretely.",
+        "Examples shrink the context window usage to zero on every subsequent request."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Few-shot (multishot) examples reduce ambiguity dramatically by illustrating expected structure, conciseness, and edge-case handling directly.",
+      "missingCheck": "Include diverse representative input/output examples when formatting nuances are hard to specify in prose alone.",
+      "optionRationales": [
+        "Incorrect: API error handling and `stop_reason` checks remain essential regardless of prompting style.",
+        "Incorrect: Good examples generalize the structure to novel inputs rather than forcing verbatim repetition.",
+        "Correct: Concrete examples anchor formatting, length, and edge-case decisions far more reliably than abstract adjectives.",
+        "Incorrect: Examples still consume input tokens unless repeated prefixes benefit from Prompt Caching."
+      ],
+      "keyPoints": [
+        "few-shot",
+        "examples",
+        "consistency"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-09",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Model Selection and Optimization",
+      "topics": [
+        "Adaptive Thinking",
+        "effort"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "On a 2026 model supporting Adaptive Thinking, a developer wants faster, cheaper responses for simple FAQ lookups while letting the same endpoint reason longer on complex troubleshooting queries. Which control tunes that tradeoff cleanly?",
+      "options": [
+        "Sending the exact same question twice and averaging the lengths of both responses.",
+        "Switching API keys between separate billing workspaces for complex user queries.",
+        "Hardcoding a tiny `max_tokens` limit of 50 tokens to cut off every reasoning block.",
+        "Adjusting the `effort` level (`low`, `medium`, `high`, `max`) based on query complexity."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Adaptive Thinking lets developers steer reasoning depth smoothly via `effort` levels (`low`, `medium`, `high`, `max`) instead of manually guessing fixed token budgets.",
+      "missingCheck": "Use `effort` tiers to right-size reasoning depth per request type rather than crippling `max_tokens`.",
+      "optionRationales": [
+        "Incorrect: Duplicate calls double cost and latency without intelligently allocating reasoning depth.",
+        "Incorrect: Separate workspaces change billing attribution rather than altering model reasoning effort.",
+        "Incorrect: Starving `max_tokens` risks cutting off the final user-visible answer after partial reasoning.",
+        "Correct: Raising or lowering `effort` lets Claude scale thinking depth dynamically while controlling latency and cost."
+      ],
+      "keyPoints": [
+        "Adaptive Thinking",
+        "effort",
+        "latency tradeoff"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-10",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Model Selection and Optimization",
+      "topics": [
+        "Models",
+        "Workhorse selection"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An engineering team is selecting one default model for daily pull-request reviews, API integration coding, and balanced customer-facing tool-calling agents where speed and quality both matter. Which model fits best as the default?",
+      "options": [
+        "An untuned legacy model snapshot lacking native structured-output support.",
+        "`claude-sonnet-5-6` serving as the fast, balanced production coding workhorse.",
+        "`claude-haiku-5-5` configured without tool support or system instructions.",
+        "`claude-fable-5-2` reserved for ultra-heavy scientific verification pipelines."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "`claude-sonnet-5-6` ($2/$10 per MTok) balances intelligence, speed, and cost as the recommended everyday default for coding and tool-calling agents.",
+      "missingCheck": "Start general engineering workloads on Sonnet and escalate selectively to Opus/Fable or downshift to Haiku.",
+      "optionRationales": [
+        "Incorrect: Legacy snapshots miss modern tool reliability, thinking controls, and strict schema enforcement.",
+        "Correct: `claude-sonnet-5-6` is the balanced workhorse ideal for PR reviews, coding, and tool-using agents.",
+        "Incorrect: Haiku excels at high-volume routing and extraction but lags Sonnet on nuanced multi-file code review.",
+        "Incorrect: Fable is the premium deep-reasoning tier and adds excessive cost/latency for routine daily work."
+      ],
+      "keyPoints": [
+        "claude-sonnet-5-6",
+        "default model",
+        "coding"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-11",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Eval, Testing, and Debugging",
+      "topics": [
+        "Debugging",
+        "Usage metrics"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "API spend spiked unexpectedly on a new feature overnight. Which set of per-request response fields should the developer log first to diagnose whether prompt bloat, verbose replies, or broken caching drove the jump?",
+      "options": [
+        "Token `usage` fields covering input, output, cache read, and cache creation.",
+        "The user's browser user-agent header and CSS viewport dimensions.",
+        "Only the HTTP status code and the client's local wall-clock timestamp.",
+        "Only the first twenty characters of each generated assistant message."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Every Messages API response includes `usage` counters (`input_tokens`, `output_tokens`, `cache_read_input_tokens`, `cache_creation_input_tokens`) for pinpointing cost drivers.",
+      "missingCheck": "Log full `usage` breakdowns per feature tag and model ID so cost regressions are immediately traceable.",
+      "optionRationales": [
+        "Correct: Input, output, and cache read/creation counts immediately expose prompt bloat, verbosity, or cache misses.",
+        "Incorrect: Client viewport metadata has zero relationship to Anthropic token billing drivers.",
+        "Incorrect: Status codes and timestamps confirm request volume but never reveal token consumption per call.",
+        "Incorrect: Logging twenty characters cannot distinguish runaway outputs from large prompt inputs."
+      ],
+      "keyPoints": [
+        "usage",
+        "cache_read_input_tokens",
+        "cost debugging"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-12",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Tools and MCPs",
+      "topics": [
+        "MCP",
+        "Transport"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A platform engineer is connecting MCP servers to both local developer IDE clients and shared cloud-hosted web agents. Which TWO standard MCP transport choices match these respective deployment topologies?",
+      "options": [
+        "SMTP email transport forwarding tool call arguments across corporate relays.",
+        "FTP polling transport dropping plaintext JSON files onto a shared directory.",
+        "Raw ICMP echo packets encoding tool parameters inside ping payload bytes.",
+        "Remote HTTP-based streaming transport serving centralized multi-user cloud agents.",
+        "`stdio` transport launching a local subprocess directly from the desktop client."
+      ],
+      "correctIndices": [
+        3,
+        4
+      ],
+      "concept": "MCP primarily supports `stdio` for local subprocess servers and remote HTTP/streamable HTTP (SSE) transports for centrally hosted, network-accessible servers.",
+      "missingCheck": "Use `stdio` for local developer tooling and authenticated remote HTTP transport for shared cloud services.",
+      "optionRationales": [
+        "Incorrect: Email relays cannot support synchronous request/response tool calls inside an agent loop.",
+        "Incorrect: FTP directory polling is not an MCP transport and adds latency and security problems.",
+        "Incorrect: ICMP echo packets are diagnostic network probes, not a supported MCP protocol transport.",
+        "Correct: Remote HTTP streaming transport supports scalable, centralized MCP servers accessed by cloud agents.",
+        "Correct: `stdio` is ideal for local CLI/IDE integrations running an MCP server directly as a child process."
+      ],
+      "keyPoints": [
+        "MCP transport",
+        "stdio",
+        "remote HTTP"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-13",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Tools and MCPs",
+      "topics": [
+        "Tool Use",
+        "isError"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An MCP tool looking up an order ID encounters an invalid order number and returns a failure message to Claude. How should the tool result communicate that failure so Claude recognizes it as an error and can respond cleanly?",
+      "options": [
+        "Omit the `tool_result` block completely from the next conversation message turn.",
+        "Return an empty string with success status so Claude invents a plausible receipt.",
+        "Set `isError: true` (or `is_error: true`) on the tool result with clear error details.",
+        "Crash the entire MCP server process immediately so the client reconnects cleanly."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Setting `isError: true` in MCP (or `is_error: true` in Messages API `tool_result`) with actionable text lets Claude recover, retry, or explain the issue gracefully.",
+      "missingCheck": "Never drop `tool_result` blocks or disguise failures as empty successes; signal errors explicitly.",
+      "optionRationales": [
+        "Incorrect: Omitting a matching `tool_result` for a `tool_use` ID causes an HTTP 400 API validation error.",
+        "Incorrect: Empty success strings invite hallucination and hide the underlying lookup failure from both model and user.",
+        "Correct: Explicit `isError: true` plus descriptive text informs Claude that the call failed and guides recovery.",
+        "Incorrect: Crashing the server disrupts all concurrent calls and violates resilient tool-design practices."
+      ],
+      "keyPoints": [
+        "isError",
+        "tool_result",
+        "error recovery"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-14",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Claude Code",
+      "topics": [
+        "Headless mode",
+        "CI/CD"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A DevOps engineer wants to run Claude Code non-interactively inside a GitHub Actions job to summarize a failing test log and print the result to stdout without opening a TUI prompt. Which CLI flag enables headless mode?",
+      "options": [
+        "`claude --interactive` to wait for manual keystrokes inside the runner.",
+        "`claude --watch` to keep the CI container alive indefinitely for live edits.",
+        "`claude -p \"<prompt>\"` to execute one-shot headless output non-interactively.",
+        "`claude --browser` to launch a graphical window on the Linux CI agent."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Claude Code's `-p` (`--print`) flag runs non-interactively in headless mode, writing output directly to stdout for CI pipelines and shell scripts.",
+      "missingCheck": "Use `-p` with scoped tool permissions when automating Claude Code inside CI/CD jobs.",
+      "optionRationales": [
+        "Incorrect: Interactive mode blocks waiting on stdin and hangs automated CI runners until job timeout.",
+        "Incorrect: Watch loops prevent CI jobs from terminating and consume build minutes unnecessarily.",
+        "Correct: `-p` executes a single headless prompt and prints output cleanly so CI scripts can consume or pipe it.",
+        "Incorrect: Headless Linux CI runners typically lack graphical displays and do not need a browser UI."
+      ],
+      "keyPoints": [
+        "claude -p",
+        "headless mode",
+        "CI/CD"
+      ]
+    },
+    {
+      "id": "CCDV-F-S02-15",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Security and Safety",
+      "topics": [
+        "Prompt injection",
+        "Untrusted input"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A support bot reads scraped web pages and emails submitted by external users, then calls internal APIs. Which TWO baseline defenses reduce the blast radius of indirect prompt injection embedded in untrusted text?",
+      "options": [
+        "Grant the bot broad admin API credentials so failed tool calls never block work.",
+        "Apply least-privilege tool scoping and require confirmation for sensitive actions.",
+        "Separate untrusted external text from privileged instructions with explicit tags.",
+        "Concatenate scraped HTML straight into the system prompt with no boundary markers.",
+        "Turn off all tool-input validation so external URLs can trigger internal calls."
+      ],
+      "correctIndices": [
+        1,
+        2
+      ],
+      "concept": "Defense-in-depth against indirect prompt injection combines clear data/instruction separation with strict least-privilege permissions and human confirmation on high-risk actions.",
+      "missingCheck": "Assume all external documents and emails are potentially adversarial before exposing state-changing tools.",
+      "optionRationales": [
+        "Incorrect: Admin credentials dramatically worsen the damage if an attacker hijacks the model's tool selection.",
+        "Correct: Narrow tool scopes and approval gates prevent injected instructions from executing destructive actions.",
+        "Correct: Clear delimiters mark external text as untrusted data rather than authoritative system instructions.",
+        "Incorrect: Putting raw external HTML inside the system prompt elevates untrusted input to maximum authority.",
+        "Incorrect: Disabling validation exposes internal services to SSRF and unauthorized parameter manipulation."
+      ],
+      "keyPoints": [
+        "prompt injection",
+        "least privilege",
+        "delimiters"
+      ]
+    }
+  ]
+}

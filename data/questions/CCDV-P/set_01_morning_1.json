@@ -1,0 +1,638 @@
+{
+  "cert": "CCDV-P",
+  "setNumber": 1,
+  "title": "Morning Drill 1: Production Fundamentals & Reliability",
+  "slot": "morning",
+  "day": 1,
+  "difficulty": "beginner",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCDV-P-S01-01",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Production Integration, Reliability, and Knowledge Grounding",
+      "topics": [
+        "retry policy",
+        "exponential backoff",
+        "rate limits"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your checkout assistant calls the Anthropic Messages API synchronously during traffic spikes. Logs show bursts of HTTP 429 and 529 errors followed by synchronized client retry storms that extend each outage by four minutes. Which retry configuration is the best production baseline?",
+      "options": [
+        "Retry immediately up to five times with a fixed 200 ms pause so transient API errors recover before users notice latency.",
+        "Use exponential backoff with full jitter, cap total retry attempts and wall-clock delay, and honor the Retry-After header.",
+        "Cache the previous user response in Redis and return it whenever an upstream request encounters HTTP 429 or 529 errors.",
+        "Disable retries on HTTP 429 responses and switch traffic to a larger model tier whenever the default endpoint throttles."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Retryable rate-limit and overload errors require exponential backoff with jitter, bounded attempts, and Retry-After compliance to avoid thundering herds.",
+      "missingCheck": "Check whether Retry-After is parsed and whether jitter decorrelates concurrent client retries.",
+      "optionRationales": [
+        "Incorrect: Fixed short retries synchronize failing clients and amplify load during overload events.",
+        "Correct: Exponential backoff with full jitter spreads retries while honoring Retry-After and enforcing strict latency budgets.",
+        "Incorrect: Returning another turn's cached response corrupts conversation state and exposes incorrect checkout information.",
+        "Incorrect: Larger models often share stricter throughput limits and increase cost without solving retry synchronization."
+      ],
+      "keyPoints": [
+        "HTTP 429/529",
+        "full jitter",
+        "Retry-After",
+        "retry storms"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-02",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Production Integration, Reliability, and Knowledge Grounding",
+      "topics": [
+        "idempotency keys",
+        "tool retries",
+        "side effects"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A billing support agent invokes a `create_refund` MCP tool that occasionally times out at 10 seconds after the payment gateway has already processed the refund. The agent retries the call automatically, causing duplicate customer refunds. What is the primary fix?",
+      "options": [
+        "Raise the MCP client read timeout from 10 seconds to 180 seconds so responses almost never expire during gateway slowdowns.",
+        "Run a nightly batch SQL script to detect duplicate refunds and email the operations team a spreadsheet for manual reversals.",
+        "Instruct the model in the system prompt never to invoke `create_refund` more than once for the same customer conversation.",
+        "Generate a deterministic idempotency key per refund intent and enforce uniqueness atomically on the payment tool backend."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "External write tools invoked by agents must enforce backend idempotency keys because network timeouts leave execution status ambiguous.",
+      "missingCheck": "Verify whether the idempotency key is persisted atomically before executing the side effect.",
+      "optionRationales": [
+        "Incorrect: Longer timeouts reduce some failures but do not eliminate network drops and stall worker threads during outages.",
+        "Incorrect: Nightly reconciliation detects damage after the fact instead of preventing duplicate financial charges at runtime.",
+        "Incorrect: Prompt instructions cannot prevent duplicate execution after ambiguous network timeouts or client retries.",
+        "Correct: Deterministic idempotency keys enforced atomically by the backend guarantee at-most-once refund execution across retries."
+      ],
+      "keyPoints": [
+        "idempotency key",
+        "atomic uniqueness",
+        "timeout ambiguity",
+        "write tools"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-03",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Production Integration, Reliability, and Knowledge Grounding",
+      "topics": [
+        "RAG freshness",
+        "metadata filtering",
+        "grounding"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your enterprise policy assistant uses a vector database that is re-indexed once every Sunday night. After HR updated parental leave benefits on Tuesday, employees received outdated guidance for five days despite accurate citations to old PDF chunks. Which change addresses the root cause?",
+      "options": [
+        "Append a reminder to the system prompt telling Claude to verify whether retrieved policy chunks might be older than one week.",
+        "Switch to incremental event-driven ingestion with document version metadata and soft-delete tombstones for superseded files.",
+        "Lower the sampling temperature to 0.0 so the model produces more deterministic answers from the existing weekly index.",
+        "Raise the retriever `top_k` setting from 6 to 20 so newer chunks eventually displace older policy fragments in context."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "RAG grounding fails silently when stale documents remain active in the index; freshness requires incremental indexing and version supersession.",
+      "missingCheck": "Confirm superseded document versions are filtered out or tombstoned immediately on update.",
+      "optionRationales": [
+        "Incorrect: Without access to current files or ingestion dates, the model cannot reliably infer updated policy terms.",
+        "Correct: Incremental ingestion with version metadata and tombstones ensures updated policies replace old chunks immediately.",
+        "Incorrect: Temperature 0.0 makes generation deterministic but still grounds answers in the stale policy corpus.",
+        "Incorrect: Increasing `top_k` cannot retrieve Tuesday updates that have not been ingested until Sunday night."
+      ],
+      "keyPoints": [
+        "incremental ingestion",
+        "version metadata",
+        "tombstones",
+        "RAG freshness"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-04",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Advanced Agent Architecture and Orchestration",
+      "topics": [
+        "durable execution",
+        "checkpoints",
+        "loop bounds"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A multi-step claims-processing agent runs inside a stateless Kubernetes pod that restarts unpredictably during autoscaling events. When restarted, workflows lose progress and occasionally loop forever on malformed PDFs. Which TWO engineering controls should you implement? (Select TWO.)",
+      "options": [
+        "Enforce hard runtime budgets for maximum loop turns, token spend, and wall-clock duration with graceful exit handling.",
+        "Persist step checkpoints with tool inputs and outputs to durable storage after each state transition so runs resume cleanly.",
+        "Store the entire intermediate agent state exclusively in pod-local `/tmp` files so restarts recover faster without network I/O.",
+        "Set the prompt to politely remind the agent to stop after ten failed attempts when parsing unreadable claim attachments.",
+        "Increase the Kubernetes liveness probe grace period to 30 minutes so autoscaling waits for long-running agents to finish."
+      ],
+      "correctIndices": [
+        0,
+        1
+      ],
+      "concept": "Stateless workers require externalized durable checkpoints for crash recovery and deterministic execution budgets to halt runaway loops.",
+      "missingCheck": "Check whether state survives pod termination and whether loop termination is enforced in code.",
+      "optionRationales": [
+        "Correct: Hard code-enforced turn, token, and wall-clock budgets reliably terminate stuck runs regardless of model behavior.",
+        "Correct: External durable checkpoints record completed transitions so restarted pods resume without re-running prior steps.",
+        "Incorrect: Pod-local `/tmp` storage is ephemeral and vanishes when a Kubernetes pod terminates or reschedules.",
+        "Incorrect: Soft prompt reminders fail when malformed inputs repeatedly steer the model into retrying the same broken step.",
+        "Incorrect: Extending probe grace periods hides deadlocks and does not protect state against spot evictions or OOM kills."
+      ],
+      "keyPoints": [
+        "durable checkpoints",
+        "hard budgets",
+        "pod restarts",
+        "stateless workers"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-05",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Advanced Agent Architecture and Orchestration",
+      "topics": [
+        "coordinator pattern",
+        "subagent isolation",
+        "context hygiene"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A research orchestrator delegates log searches to three specialist subagents and passes each subagent the full 120k-token parent transcript plus every raw tool payload. Accuracy degrades and token usage triples. Which architectural change directly resolves this issue?",
+      "options": [
+        "Merge all three subagents back into one coordinator loop so no messages are copied between separate agent contexts.",
+        "Give each subagent an isolated scoped context with only the task brief and require compact structured summaries back.",
+        "Compress the parent transcript by dropping the oldest user instructions while keeping every raw tool output untouched.",
+        "Route all three subagents to `claude-fable-5-2` because larger reasoning tiers ignore irrelevant conversational history."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Subagent isolation prevents context bloat by giving workers minimal task-specific inputs and returning concise structured artifacts to the coordinator.",
+      "missingCheck": "Verify whether raw tool payloads leak back into the coordinator context window.",
+      "optionRationales": [
+        "Incorrect: Merging everything into one loop still accumulates all raw log payloads and worsens attention dilution.",
+        "Correct: Scoped isolated contexts plus compact structured summaries keep both worker and coordinator windows focused and cheap.",
+        "Incorrect: Dropping original user instructions causes goal drift while leaving noisy raw payloads inside the prompt.",
+        "Incorrect: Escalating to a premium reasoning model multiplies cost without fixing polluted context architecture."
+      ],
+      "keyPoints": [
+        "context isolation",
+        "structured summaries",
+        "subagent scoping",
+        "token bloat"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-06",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Advanced Agent Architecture and Orchestration",
+      "topics": [
+        "stop_reason",
+        "max_tokens",
+        "agent loop"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your Python agent loop inspects `response.content` for `tool_use` blocks and executes them, while ignoring `response.stop_reason`. When an unusually long SQL query hits `max_tokens`, the app executes a truncated JSON payload and crashes with a schema exception. What should the loop do?",
+      "options": [
+        "Branch explicitly on `stop_reason` so tools only run on `tool_use` and `max_tokens` triggers recovery or chunked retries.",
+        "Treat `max_tokens` identical to `end_turn` and immediately return the partial assistant text directly to the end user.",
+        "Always catch `JSONDecodeError`, replace missing braces automatically with regexes, and execute the repaired SQL query.",
+        "Set `max_tokens` to the model maximum on every call regardless of task size so truncation can never happen in production."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Production agent loops must dispatch deterministically on `stop_reason`, handling `end_turn`, `tool_use`, `max_tokens`, and refusal states separately.",
+      "missingCheck": "Check whether `max_tokens` halts tool execution instead of parsing incomplete JSON.",
+      "optionRationales": [
+        "Correct: Checking `stop_reason` ensures only complete `tool_use` outputs run and routes `max_tokens` to safe recovery logic.",
+        "Incorrect: Returning truncated output silently as a completed answer misleads users and masks broken tool calls.",
+        "Incorrect: Guessing missing braces on truncated SQL risks executing destructive or semantically altered queries.",
+        "Incorrect: Maximizing `max_tokens` increases worst-case latency and cost without handling legitimately capped outputs."
+      ],
+      "keyPoints": [
+        "stop_reason",
+        "tool_use",
+        "max_tokens",
+        "truncation safety"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-07",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Observability and Production Monitoring",
+      "topics": [
+        "OpenTelemetry",
+        "distributed tracing",
+        "TTFT"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Support engineers report that a streaming chat endpoint feels sluggish during peak hours, yet total HTTP 5xx error rate is 0.0% and average total latency looks normal. Which instrumentation addition best exposes the streaming responsiveness bottleneck?",
+      "options": [
+        "Emit OpenTelemetry spans capturing p50/p95/p99 TTFT, TPOT, model ID, input/output tokens, and downstream tool durations.",
+        "Log the full raw prompt and completion text to stdout at INFO level so engineers can read slow conversations manually.",
+        "Increase the health-check polling frequency from once per minute to every two seconds across all API gateway nodes.",
+        "Alert solely when mean request duration exceeds 30 seconds across a rolling 24-hour aggregation window in the dashboard."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Streaming LLM performance requires percentile latency metrics separated into TTFT, TPOT, and tool spans rather than coarse averages.",
+      "missingCheck": "Verify whether p95/p99 TTFT and TPOT are tracked separately from aggregate latency.",
+      "optionRationales": [
+        "Correct: OpenTelemetry spans with percentile TTFT, TPOT, token counts, and tool latency pinpoint where streaming stalls occur.",
+        "Incorrect: Logging raw prompts risks leaking PII, inflates storage cost, and still lacks structured latency percentiles.",
+        "Incorrect: Gateway health checks do not measure inference queuing, prompt prefill, or token generation cadence.",
+        "Incorrect: A 24-hour mean masks sharp peak-hour p95/p99 latency spikes and streaming time-to-first-token regressions."
+      ],
+      "keyPoints": [
+        "OpenTelemetry",
+        "TTFT",
+        "TPOT",
+        "percentiles"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-08",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Observability and Production Monitoring",
+      "topics": [
+        "trace redaction",
+        "PII protection",
+        "telemetry"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A security audit discovers customer credit card numbers, SSNs, and bearer tokens stored in plaintext inside OpenTelemetry span attributes for your production support agent. Which telemetry design fixes this while preserving debugging value?",
+      "options": [
+        "Redact or drop raw payloads in the SDK/collector, emit hashes or token counts and tool names, and restrict full-trace access.",
+        "Base64-encode every prompt attribute before exporting spans to the observability backend so strings are not human-readable.",
+        "Turn off all OpenTelemetry tracing permanently in production so sensitive user payloads can never appear in collector logs.",
+        "Add a note in the developer onboarding README reminding engineers not to inspect customer span attributes during incidents."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Observability pipelines must enforce structured payload redaction before export, keeping non-sensitive metadata for triage and latency analysis.",
+      "missingCheck": "Ensure sensitive fields are stripped or masked before leaving the application or collector.",
+      "optionRationales": [
+        "Correct: Collector-level redaction keeps structural metrics, hashes, and error codes while preventing PII and secrets leakage.",
+        "Incorrect: Base64 encoding is trivially reversible and provides no compliance or confidentiality protection for secrets.",
+        "Incorrect: Disabling all tracing blinds production operations during outages, latency regressions, and tool failures.",
+        "Incorrect: README reminders do not prevent plaintext PII from being persisted and indexed in telemetry storage."
+      ],
+      "keyPoints": [
+        "span redaction",
+        "collector scrubbing",
+        "PII",
+        "structural metadata"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-09",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Evaluation Engineering and Quality Assurance",
+      "topics": [
+        "golden dataset",
+        "CI gates",
+        "regression testing"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "Your team updates system prompts and upgrades from an older model snapshot to `claude-sonnet-5-6` every sprint. Twice this quarter, prompt edits fixed one edge case while quietly breaking invoice date extraction in production. Which TWO QA practices prevent repeat regressions? (Select TWO.)",
+      "options": [
+        "Combine deterministic assertions for structured fields like invoice dates with rubric-based checks for open-ended prose.",
+        "Allow engineers to skip evaluation checks whenever a pull request changes fewer than ten lines in the prompt markdown file.",
+        "Review three ad-hoc chat examples manually in the playground and deploy immediately if the phrasing looks more polished.",
+        "Evaluate prompt changes strictly against synthetic examples generated exclusively by the exact same modified prompt draft.",
+        "Maintain a versioned golden evaluation dataset covering core paths and past bugs, and run it automatically as a CI gate."
+      ],
+      "correctIndices": [
+        0,
+        4
+      ],
+      "concept": "Reliable prompt and model rollouts pair versioned golden datasets in CI with deterministic field assertions and rubric-based quality checks.",
+      "missingCheck": "Verify whether automated evals block merges on regression of previously fixed production bugs.",
+      "optionRationales": [
+        "Correct: Deterministic assertions precisely validate dates and schemas while rubrics cover nuanced prose requirements.",
+        "Incorrect: Small prompt edits can dramatically shift extraction behavior, so line count is a poor proxy for regression risk.",
+        "Incorrect: Manual spot checks of three prompts miss regressions across broader extraction formats and historical edge cases.",
+        "Incorrect: Self-generated test cases reinforce the prompt's own blind spots and hide real production data variations.",
+        "Correct: Versioned golden datasets executed in CI catch silent regressions before prompt or model updates reach production."
+      ],
+      "keyPoints": [
+        "golden dataset",
+        "CI gate",
+        "deterministic assertions",
+        "regression"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-10",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Evaluation Engineering and Quality Assurance",
+      "topics": [
+        "LLM-as-a-judge",
+        "verbosity bias",
+        "rubric calibration"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "When comparing two candidate prompts with an automated LLM-as-a-judge script, the judge consistently favors Prompt B even though human reviewers find Prompt B padded with unnecessary disclaimers and less accurate. Which judge issue is most likely occurring?",
+      "options": [
+        "Temperature instability because the judge was executed at temperature 0.0 instead of temperature 1.0 during scoring runs.",
+        "Prompt caching drift caused by reusing the same static system rubric across both candidate prompt evaluation batches.",
+        "Verbosity bias where the judge rewards longer responses because the rubric lacks concise accuracy criteria and calibration.",
+        "Context window saturation caused by storing the evaluation rubric inside the user message instead of the system field."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "LLM judges exhibit verbosity and position biases that must be mitigated with crisp rubrics, pairwise position swapping, and human-label calibration.",
+      "missingCheck": "Check whether judge verdicts correlate with a human-labeled validation set.",
+      "optionRationales": [
+        "Incorrect: Lower temperature reduces variance; raising temperature to 1.0 adds noise rather than removing systematic bias.",
+        "Incorrect: Prompt caching is lossless for identical prefixes and does not alter judge scoring preferences toward verbosity.",
+        "Correct: Without explicit accuracy-weighted rubrics and human calibration, judges often equate length with thoroughness.",
+        "Incorrect: Placing a concise rubric in the user message does not systematically cause preference for padded wrong answers."
+      ],
+      "keyPoints": [
+        "verbosity bias",
+        "LLM-as-a-judge",
+        "calibration",
+        "rubrics"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-11",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Runtime Guardrails and Production Security",
+      "topics": [
+        "PreToolUse hooks",
+        "hard enforcement",
+        "command safety"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A production maintenance agent has shell execution access for reading logs and checking pod status. You must guarantee it can never execute `kubectl delete` or modify `/etc/` files even if tricked by a malicious log line. Which control offers hard enforcement?",
+      "options": [
+        "Ask the agent to output a short safety reflection paragraph before running each shell command inside the user-facing chat.",
+        "Add a bold warning to `CLAUDE.md` instructing the agent never to run destructive Kubernetes commands or edit `/etc/` files.",
+        "Deploy a deterministic `PreToolUse` hook and least-privilege RBAC credentials that block disallowed commands before execution.",
+        "Configure a `PostToolUse` hook that checks the exit status after every shell command completes and appends a warning message."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Security boundaries require deterministic pre-execution enforcement (`PreToolUse` hooks plus least-privilege IAM/RBAC) rather than soft prompt instructions.",
+      "missingCheck": "Confirm disallowed actions are blocked deterministically before side effects occur.",
+      "optionRationales": [
+        "Incorrect: Self-reflection relies on model compliance and remains bypassable by adversarial inputs in untrusted tool data.",
+        "Incorrect: Prompt warnings and `CLAUDE.md` guidelines can be overridden by indirect prompt injection embedded in logs.",
+        "Correct: Deterministic `PreToolUse` hooks paired with read-only RBAC enforce policy at the execution boundary.",
+        "Incorrect: `PostToolUse` runs only after the command executes, which is too late to prevent destructive deletes or edits."
+      ],
+      "keyPoints": [
+        "PreToolUse hook",
+        "RBAC",
+        "least privilege",
+        "hard enforcement"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-12",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Runtime Guardrails and Production Security",
+      "topics": [
+        "secrets management",
+        "IAM",
+        "short-lived tokens"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your team deploys a Claude-backed service across Amazon Bedrock and internal APIs. Currently, long-lived static API keys are committed in a shared `.env` file baked into the Docker image. Which secrets pattern meets production security standards?",
+      "options": [
+        "Move the static API keys from `.env` into Dockerfile `ENV` instructions so they are hidden from the git repository history.",
+        "Encrypt the `.env` file with a hardcoded passphrase inside application startup code so image scanners cannot flag raw strings.",
+        "Rotate the shared static keys once a year during the annual penetration test and keep them inside a private container registry.",
+        "Use workload identity with short-lived IAM/STS credentials and pull external API secrets at runtime from a secrets manager."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Production workloads should avoid static embedded credentials in favor of short-lived IAM/OIDC workload identities and runtime secret injection.",
+      "missingCheck": "Verify no credentials exist inside source repos, Docker layers, or long-lived static configs.",
+      "optionRationales": [
+        "Incorrect: Dockerfile `ENV` values remain readable in image metadata and layer history to anyone who pulls the image.",
+        "Incorrect: Hardcoded decryption passphrases provide obscurity only and expose the same keys inside the container runtime.",
+        "Incorrect: Annual rotation leaves leaked image credentials exploitable for up to twelve months across shared registries.",
+        "Correct: Short-lived IAM/STS workload tokens and runtime secrets managers eliminate static secrets baked into artifacts."
+      ],
+      "keyPoints": [
+        "short-lived credentials",
+        "IAM/STS",
+        "secrets manager",
+        "no static keys"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-13",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Advanced Debugging and Incident Response",
+      "topics": [
+        "incident triage",
+        "kill switch",
+        "rollback"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "After deploying a new system prompt and tool schema version at 14:05 UTC, your customer-facing agent begins rejecting valid refund tickets and error rates jump from 0.4% to 18%. Which THREE immediate incident-response steps follow production best practices? (Select THREE.)",
+      "options": [
+        "Engage the feature-flag kill switch to route affected refund writes to a safe fallback queue or human review workflow.",
+        "Roll back the prompt artifact and tool configuration to the last known-good versioned release immediately to restore service.",
+        "Delete the broken release's OpenTelemetry traces right away so dashboards return cleanly to the normal green baseline.",
+        "Ask on-call engineers to paste customer refund records into a public chat channel so more teammates can inspect failures.",
+        "Spend the next two hours interactively editing the live prompt in production until the refund failure rate drops below 1%.",
+        "Preserve sample failing trace IDs, tool input/output schemas, and error payloads for root-cause analysis after mitigation."
+      ],
+      "correctIndices": [
+        0,
+        1,
+        5
+      ],
+      "concept": "Incident response prioritizes fast mitigation via versioned rollback and kill switches while preserving diagnostic telemetry for post-incident debugging.",
+      "missingCheck": "Confirm rollback precedes deep debugging and failing trace evidence is retained safely.",
+      "optionRationales": [
+        "Correct: A kill switch safely shifts write-heavy refund traffic to a fallback queue while engineers diagnose the defect.",
+        "Correct: Fast rollback to a known-good versioned prompt and tool release stops user impact immediately.",
+        "Incorrect: Deleting telemetry destroys root-cause evidence and conceals ongoing production error rates from responders.",
+        "Incorrect: Sharing customer records in public channels violates data protection controls and creates a secondary security incident.",
+        "Incorrect: Live trial-and-error edits prolong customer impact and introduce unreviewed changes during an active outage.",
+        "Correct: Retaining failing trace IDs and redacted schema snapshots enables accurate post-mitigation debugging and regression tests."
+      ],
+      "keyPoints": [
+        "rollback",
+        "kill switch",
+        "preserve traces",
+        "mitigate first"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-14",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Agent Fleet Operations for Software Delivery",
+      "topics": [
+        "git worktrees",
+        "container isolation",
+        "coding agents"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Four headless coding agents run concurrently against the same monorepo directory on a shared build host. Agents frequently overwrite each other's uncommitted edits, switch branches mid-test, and leave failing builds. What is the cleanest isolation fix?",
+      "options": [
+        "Tell each coding agent in its prompt to only edit files prefixed with its assigned ticket ID and avoid running `git checkout`.",
+        "Increase the shared host's CPU and RAM limits so parallel `git checkout` and build commands complete with fewer conflicts.",
+        "Run each agent inside its own isolated git worktree or ephemeral container with separate filesystem and test environment state.",
+        "Have all four agents write changes directly to `main` using `--force` pushes so no local branch switching is ever required."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Concurrent coding agents require filesystem and branch isolation via separate git worktrees or ephemeral containers to prevent cross-agent corruption.",
+      "missingCheck": "Verify each worker has an independent working directory, index, and branch state.",
+      "optionRationales": [
+        "Incorrect: Prompt rules cannot prevent shared git HEAD changes, lockfile collisions, or overlapping dependency edits.",
+        "Incorrect: Adding hardware speeds up commands but leaves shared working-tree mutations and branch collisions unchanged.",
+        "Correct: Per-agent git worktrees or ephemeral containers eliminate shared-workspace race conditions and cross-contamination.",
+        "Incorrect: Force-pushing directly to `main` destroys commit history and bypasses automated CI checks and human code review."
+      ],
+      "keyPoints": [
+        "git worktrees",
+        "ephemeral containers",
+        "parallel isolation",
+        "monorepo"
+      ]
+    },
+    {
+      "id": "CCDV-P-S01-15",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Cost and Latency Optimization at Scale",
+      "topics": [
+        "model routing",
+        "claude-haiku-5-5",
+        "cost optimization"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your support platform routes every incoming ticket—including simple intent tagging, language detection, and JSON routing—to `claude-opus-5-6` ($4/$20 per MTok). Monthly API spend is far above budget and median classification latency is 2.4 seconds. What is the highest-impact first optimization?",
+      "options": [
+        "Disable streaming on all classification calls so the HTTP response payload arrives in a single buffer without SSE overhead.",
+        "Keep all tickets on `claude-opus-5-6` but add a sentence telling the model to think briefly so output tokens drop slightly.",
+        "Switch simple tagging jobs to `claude-fable-5-2` because deeper reasoning improves consistency on single-label routing tasks.",
+        "Route high-volume classification and extraction tasks to `claude-haiku-5-5` ($0.10/$0.50 per MTok) after golden-set verification."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Tiered model routing matches task complexity to model class, capturing order-of-magnitude cost and latency savings on simple tasks with eval verification.",
+      "missingCheck": "Confirm `claude-haiku-5-5` meets accuracy thresholds on a representative golden eval before full rollout.",
+      "optionRationales": [
+        "Incorrect: Disabling SSE removes small framing overhead but does not reduce model compute cost or classification latency.",
+        "Incorrect: Trimming a few output tokens keeps expensive Opus input pricing and high prefill latency on trivial tasks.",
+        "Incorrect: `claude-fable-5-2` is the premium deep-reasoning tier, making trivial routing slower and significantly more expensive.",
+        "Correct: Moving simple classification to `claude-haiku-5-5` cuts token cost dramatically and lowers latency once verified."
+      ],
+      "keyPoints": [
+        "model tiering",
+        "claude-haiku-5-5",
+        "classification",
+        "eval verification"
+      ]
+    }
+  ]
+}

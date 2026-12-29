@@ -1,0 +1,641 @@
+{
+  "cert": "CCAO-F",
+  "setNumber": 6,
+  "title": "Deep Synthesis: Day 2 Evening",
+  "slot": "evening",
+  "day": 2,
+  "difficulty": "advanced",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCAO-F-S06-01",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Baseline drift",
+        "Regression checks",
+        "Prompt changes"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A SaaS onboarding team edits its shared Project instructions to shorten welcome emails. The emails look crisper, yet three weeks later reps notice Claude stopped mentioning the mandatory security-setup deadline inside kickoff notes. What quality habit prevents silent regressions after prompt edits?",
+      "options": [
+        "Roll out instruction edits directly on Friday evenings so fewer customers receive kickoff notes during initial deployment.",
+        "Stop updating Project instructions altogether after day one so teams never risk altering any wording in existing templates.",
+        "Re-test updated instructions against a small fixed benchmark set of real scenarios covering required items before rolling changes out.",
+        "Only review email tone on the single example prompt that motivated the edit and skip testing older kickoff requirements."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Even minor instruction tweaks can quietly break older requirements (regression). Re-testing against a compact saved checklist of real test cases confirms improvements hold without dropping mandatory details.",
+      "missingCheck": "Trap: Testing a prompt change only on the one case you wanted to fix while ignoring side effects on other critical scenarios.",
+      "optionRationales": [
+        "Incorrect: Changing deployment day reduces visibility instead of preventing dropped requirements.",
+        "Incorrect: Freezing instructions forever blocks valid improvement; lightweight regression checks make updates safe.",
+        "Correct: A fixed mini-benchmark verifies that shortening emails preserves mandatory elements like security-setup deadlines.",
+        "Incorrect: Testing only one motivating example is exactly how silent regressions slip into live workflows."
+      ],
+      "keyPoints": [
+        "regression check",
+        "benchmark cases",
+        "instruction edit",
+        "prevent drift"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-02",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Numeric plausibility",
+        "Sanity bounds",
+        "Pricing analysis"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A category manager pastes messy supplier discount schedules into Claude to estimate annual savings across 14 SKUs. Claude reports $4.8M in savings even though total annual category spend is only $3.9M. What fast evaluation check catches absurd outputs immediately?",
+      "options": [
+        "Ask Claude to reformat the savings table in two decimal places so executive sponsors see sharper numeric precision.",
+        "Copy the $4.8M figure into an email to procurement directors labeled 'preliminary target' to anchor upcoming supplier talks.",
+        "Check outputs against basic sanity bounds and independent total spend ceilings before presenting figures downstream.",
+        "Lower the font size inside the savings slide footnote so finance partners read the percentage headline before checking totals."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Sanity-bounding—comparing reported savings, growth rates, or counts against known ceilings like total spend—catches unit mismatches (e.g., percentage vs. dollars or multiplied discounts) in seconds.",
+      "missingCheck": "Trap: Forwarding polished financial outputs without checking basic magnitude bounds against total addressable spend.",
+      "optionRationales": [
+        "Incorrect: Extra decimal places add false precision to an impossible savings figure.",
+        "Incorrect: Sharing impossible numbers as negotiation anchors destroys commercial credibility.",
+        "Correct: Comparing $4.8M savings against $3.9M total spend instantly flags a calculation or unit error before escalation.",
+        "Incorrect: Visual formatting choices hide analytical mistakes rather than catching them."
+      ],
+      "keyPoints": [
+        "sanity check",
+        "magnitude bounds",
+        "total spend ceiling",
+        "spot absurd math"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-03",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Blind review",
+        "Inter-rater reliability",
+        "Evaluation design"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A healthcare quality team wants to judge fairly whether Claude-drafted patient discharge summaries are clearer and safer than human-only drafts. Which two evaluation design choices minimize evaluator bias? (Select two.)",
+      "options": [
+        "Inform clinical reviewers upfront which drafts came from Claude so they can grade those summaries using softer standards.",
+        "Have two independent clinicians score an overlapping sample and resolve rating disagreements to calibrate rubric consistency.",
+        "Blind reviewers to which summaries were AI-assisted versus human-written when scoring accuracy and clarity against the rubric.",
+        "Ask the software vendor's sales representative to select the three prettiest AI-drafted summaries for final executive review.",
+        "Score summaries solely by reading speed in seconds without checking whether medication instructions remained accurate."
+      ],
+      "correctIndices": [
+        1,
+        2
+      ],
+      "concept": "Sound pilot evaluations use blind scoring against a clear rubric and overlapping double-review to measure inter-rater agreement—preventing favoritism, skepticism bias, or cherry-picked demos.",
+      "missingCheck": "Trap: Letting reviewers know draft origin or cherry-picking best examples skews evaluation results away from real-world quality.",
+      "optionRationales": [
+        "Incorrect: Using different grading standards invalidates fair comparison between workflows.",
+        "Correct: Calibrating independent scorers on overlapping samples ensures reliable, consistent rubric application.",
+        "Correct: Blind review prevents preconceptions about AI from skewing accuracy and clarity ratings.",
+        "Incorrect: Cherry-picked vendor demos hide edge-case errors that matter in clinical safety.",
+        "Incorrect: Reading speed alone ignores medication accuracy, the highest-stakes clinical criterion."
+      ],
+      "keyPoints": [
+        "blind review",
+        "inter-rater calibration",
+        "pilot rigor",
+        "avoid cherry-picking"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-04",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Automation boundaries",
+        "Decision ownership",
+        "Financial risk"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An insurance underwriting team asks where Claude adds the highest defensible value without shifting fiduciary decision ownership away from licensed underwriters. Which workflow boundary is best?",
+      "options": [
+        "Use Claude to assemble structured risk briefs flagging missing docs and policy anomalies while underwriters retain binding approval.",
+        "Permit Claude to reject marginal small-business applicants automatically whenever loss runs exceed two pages in PDF length.",
+        "Let Claude issue final binding coverage approvals and premium quotes overnight without notifying licensed underwriters.",
+        "Restrict Claude from reading any uploaded broker submissions and use it strictly for drafting internal holiday party menus."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "In regulated, fiduciary domains like underwriting, AI belongs in evidence assembly, anomaly flagging, and structured prep—while licensed professionals keep full authority over binding accept/decline and pricing decisions.",
+      "missingCheck": "Trap: Delegating legally binding approval or rejection authority—or shrinking adoption to trivial tasks instead of high-value prep.",
+      "optionRationales": [
+        "Correct: Structured risk briefs accelerate preparation while keeping binding decisions squarely with licensed underwriters.",
+        "Incorrect: Auto-rejecting submissions based on PDF length is arbitrary, unfair, and legally indefensible.",
+        "Incorrect: Autonomous binding coverage commits carrier capital without licensed underwriting accountability.",
+        "Incorrect: Avoiding submission prep forfeits substantial analyst productivity available safely with human sign-off."
+      ],
+      "keyPoints": [
+        "decision ownership",
+        "evidence prep",
+        "regulated underwriting",
+        "human authority"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-05",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Connector scope",
+        "Cross-department adoption",
+        "Change control"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "After a successful Finance pilot, three other departments request Connectors linking Claude to HRIS payroll tables, engineering bug trackers, and legal matter folders at once. What rollout approach manages risk best?",
+      "options": [
+        "Approve the HRIS payroll Connector first with full company visibility since HR requested access loudest during leadership planning.",
+        "Enable every requested Connector organization-wide with broad read/write rights on the same afternoon to delight department heads.",
+        "Phase Connectors one at a time starting with lowest-risk read-only scopes, completing data-classification and access checks before each launch.",
+        "Deny all future Connector requests indefinitely across the enterprise because coordinating IT reviews takes planning effort."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Expanding Connectors requires phased, risk-based rollout: prioritize lower-sensitivity, read-only integrations first, verify permission boundaries and audit readiness at each step, and tackle sensitive HR/legal systems only with formal controls.",
+      "missingCheck": "Trap: Turning on high-sensitivity Connectors all at once without staged security validation or read-only scoping.",
+      "optionRationales": [
+        "Incorrect: HRIS payroll carries the highest sensitivity and should never be opened broadly without strict scoping.",
+        "Incorrect: Broad simultaneous write access dramatically increases misconfiguration and data-exposure blast radius.",
+        "Correct: Phased read-only rollouts validated by data-classification reviews scale Connectors safely across departments.",
+        "Incorrect: Blanket denial sacrifices approved, low-risk productivity gains such as non-sensitive wiki lookups."
+      ],
+      "keyPoints": [
+        "phased Connector rollout",
+        "risk-based prioritization",
+        "read-only first",
+        "classification check"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-06",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Over-reliance",
+        "Skill erosion",
+        "Team oversight"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "Six months after adopting Claude for RFP drafting, junior analysts admit they rarely read full source policies anymore and rubber-stamp polished outputs. Which two workflow practices counter automation complacency and protect team judgment? (Select two.)",
+      "options": [
+        "Require analysts to attach highlighted source excerpts beside key compliance claims so verification becomes a visible workflow step.",
+        "Disable source-link formatting inside drafts to encourage analysts to trust smooth prose without distracting citation jumps.",
+        "Shorten RFP review deadlines by half immediately so teams move past verification steps faster under realistic pitch pressure.",
+        "Keep periodic unassisted calibration exercises and targeted coaching so analysts maintain core domain judgment independently.",
+        "Remove manager spot-checks entirely so junior analysts build confidence by taking full unreviewed responsibility early."
+      ],
+      "correctIndices": [
+        0,
+        3
+      ],
+      "concept": "Automation complacency happens when smooth AI drafts lull reviewers into passive rubber-stamping. Visible evidence-verification steps and periodic skill-calibration exercises keep human judgment sharp.",
+      "missingCheck": "Trap: Removing verification cues or tightening deadlines worsens rubber-stamping instead of preserving genuine human oversight.",
+      "optionRationales": [
+        "Correct: Making source excerpts a required visible artifact turns active verification into an everyday habit.",
+        "Incorrect: Hiding citations encourages blind trust and removes the easiest anchor for quick verification.",
+        "Incorrect: Halving review time creates pressure that rewards rubber-stamping over careful checking.",
+        "Correct: Periodic calibration exercises keep domain expertise active rather than letting critical skills atrophy.",
+        "Incorrect: Removing oversight amplifies unchecked errors before junior analysts develop sound judgment."
+      ],
+      "keyPoints": [
+        "automation complacency",
+        "visible verification",
+        "calibration exercises",
+        "active oversight"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-07",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Stakeholder disclosure",
+        "Executive ethics",
+        "Governance policy"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A public-sector consultancy prepares a grant-impact report funded by a state agency whose RFP explicitly requires disclosure of any generative AI tools used in analysis or drafting, alongside verification records. A partner suggests skipping the disclosure because 'a human edited the final text.' What should the engagement lead do?",
+      "options": [
+        "Include an accurate disclosure describing how Claude was used, paired with human verification records, per the contract terms.",
+        "Delete the project's internal review notes so the state agency cannot tell which paragraphs started from AI-assisted outlines.",
+        "Swap the word 'AI' for 'automated spreadsheet software' inside the final compliance certificate to keep phrasing vague.",
+        "Omit the disclosure silently because light copy-editing always cancels contractual reporting rules for public-sector engagements."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Explicit contractual disclosure rules must be honored truthfully. Human editing improves quality and accountability, yet it does not erase an RFP obligation to disclose AI assistance and document verification.",
+      "missingCheck": "Trap: Rationalizing away explicit client/government disclosure clauses by claiming human editing removes the duty to report AI use.",
+      "optionRationales": [
+        "Correct: Accurate disclosure plus documented verification satisfies contractual obligations transparently and builds trust.",
+        "Incorrect: Deleting verification records destroys compliance evidence and undermines audit integrity.",
+        "Incorrect: Misrepresenting generative AI as spreadsheet automation constitutes deceptive reporting.",
+        "Incorrect: Editing does not waive a clear contractual disclosure clause; omission risks contract breach and debarment."
+      ],
+      "keyPoints": [
+        "contractual disclosure",
+        "public sector",
+        "verification records",
+        "ethical transparency"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-08",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Re-identification risk",
+        "Pseudonymization",
+        "Health & HR data"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "An HR analyst strips employee names from a 12-person regional leadership survey before uploading it to Claude, leaving exact role title, hire year, office floor, and direct-report count visible. Which three statements accurately evaluate the privacy risk? (Select three.)",
+      "options": [
+        "Restricting sharing to approved enterprise workspaces with need-to-know permissions further reduces exposure of sensitive survey data.",
+        "As long as full legal names are absent, sharing exact role titles and hire dates in any external venue creates zero privacy risk.",
+        "Removing names alone does not prevent re-identification when rare combinations of role, tenure, and floor pinpoint individuals.",
+        "Posting the role-level comments publicly on an intranet bulletin board is safe because names were stripped beforehand.",
+        "In a small 12-person group, indirect identifiers should be generalized or aggregated before analysis to protect confidentiality.",
+        "Adding a short line asking Claude 'do not guess who wrote this' mathematically guarantees anonymity for every survey respondent."
+      ],
+      "correctIndices": [
+        0,
+        2,
+        4
+      ],
+      "concept": "True anonymization protects against re-identification via quasi-identifiers (rare job title + hire year + location), especially inside tiny cohorts. Generalize or aggregate traits and restrict workspace access.",
+      "missingCheck": "Trap: Confusing name removal with true anonymization inside small teams where indirect attributes uniquely identify people.",
+      "optionRationales": [
+        "Correct: Need-to-know enterprise access controls add essential protection alongside de-identification.",
+        "Incorrect: Indirect identifiers can still expose individual employees in a 12-person leadership group.",
+        "Correct: Unique combinations of title, tenure, and floor act as quasi-identifiers that easily reveal individuals.",
+        "Incorrect: Posting uniquely identifiable remarks publicly invites internal retaliation and breaches survey trust.",
+        "Correct: Generalizing or aggregating small-cohort attributes protects confidentiality during theme synthesis.",
+        "Incorrect: A prompt line does not mathematically anonymize identifiable source rows."
+      ],
+      "keyPoints": [
+        "re-identification risk",
+        "quasi-identifiers",
+        "small cohort",
+        "aggregate data"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-09",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Structured triage",
+        "Edge-case rules",
+        "Ambiguity handling"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A telecom retention team uses Claude to classify customer cancellation transcripts into four buckets: Price, Coverage, Billing Error, or Competitor Offer. Many callers complain about both a billing mistake AND a rival discount. What prompt design prevents arbitrary mislabeling?",
+      "options": [
+        "Require every caller to state only one complaint inside future phone calls before reps run the monthly retention summary.",
+        "Specify tie-breaking rules—or allow a primary plus secondary tag and a 'Mixed/Unclear' category for ambiguous transcripts.",
+        "Ask Claude to drop ambiguous transcripts silently from the weekly report so pie charts look clean for leadership reviews.",
+        "Allow Claude to pick whichever bucket appears alphabetically first so ties always resolve identically without extra rules."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Real-world text rarely fits neat mutually exclusive boxes. Defining explicit tie-breaking logic, primary/secondary tagging, and an 'Unclear' escape hatch keeps analytics accurate and transparent.",
+      "missingCheck": "Trap: Forcing multi-cause customer complaints into a single bucket with no tie-break rule or secondary tag distorts retention metrics.",
+      "optionRationales": [
+        "Incorrect: Restricting customers from sharing multiple issues degrades service quality and hides root causes.",
+        "Correct: Clear tie-breaks, primary/secondary tags, and an unclear bucket preserve real multi-factor customer causes.",
+        "Incorrect: Silently dropping ambiguous transcripts biases churn data toward simpler cases.",
+        "Incorrect: Alphabetical tie-breaking systematically inflates 'Billing Error' over 'Price' for completely arbitrary reasons."
+      ],
+      "keyPoints": [
+        "tie-breaking rules",
+        "multi-label tagging",
+        "escape hatch",
+        "classification rigor"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-10",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Critique-and-revise",
+        "Persona limits",
+        "Executive memos"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A management consultant uses a two-step prompting pattern for high-stakes board memos: first draft the memo, then critique it strictly against a written rubric for unsupported claims, buried asks, and missing risks before rewriting. Why does this beat a single 'write a perfect memo' prompt?",
+      "options": [
+        "Critique turns disable all enterprise privacy logs temporarily so board memos remain invisible to internal compliance reviews.",
+        "Separating drafting from rubric-based critique forces targeted defect detection on actual written text rather than abstract intent.",
+        "Rewriting twice increases total word count reliably so directors view the finished board document as thoroughly researched.",
+        "Adding a second turn automatically unlocks confidential external analyst databases not attached anywhere in the workspace."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Reviewing an existing draft against concrete checklist criteria gives Claude tangible text to inspect for buried asks, unstated assumptions, or unsupported claims—though human verification still confirms external facts.",
+      "missingCheck": "Trap: Thinking a second turn magically verifies ungrounded external facts; its true strength is structural and rubric critique on provided text.",
+      "optionRationales": [
+        "Incorrect: Follow-up turns never alter enterprise logging or compliance visibility.",
+        "Correct: Separating generation from explicit rubric critique exposes missing risks and buried asks on concrete drafted text.",
+        "Incorrect: Better memos are typically tighter and clearer, not artificially padded with extra words.",
+        "Incorrect: Extra turns do not add access to external databases unless grounded sources are provided."
+      ],
+      "keyPoints": [
+        "critique and revise",
+        "rubric review",
+        "separate turns",
+        "structural quality"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-11",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Model selection",
+        "Value vs cost",
+        "Pilot comparison"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A legal ops lead wonders whether upgrading contract-abstraction work from Sonnet 5.6 to Opus 5.6 is worth double the cost. Rather than guessing from marketing blurbs, what evaluation method produces the cleanest business decision?",
+      "options": [
+        "Choose whichever model returns longer narrative summaries on one sample NDA because verbosity usually signals deeper legal precision.",
+        "Switch permanently to Opus 5.6 based solely on the assumption that higher price always yields proportionally fewer missed clauses.",
+        "Ask Haiku 5.5 to predict which of the other two models handles indemnities better without running either model on real agreements.",
+        "Test both models on the same representative sample of real contracts using a fixed accuracy rubric, comparing error reduction against cost delta."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Empirical head-to-head evaluation on your actual representative workload—scored against your rubric alongside cost and latency—is the gold standard for justifying a model-tier upgrade.",
+      "missingCheck": "Trap: Upgrading or staying put based on intuition, verbosity, or price tags rather than measuring error rates on real domain samples.",
+      "optionRationales": [
+        "Incorrect: Longer outputs do not equate to fewer missed clauses or sharper legal abstraction.",
+        "Incorrect: Paying double makes sense only if measured gains justify the spend on your specific workload.",
+        "Incorrect: Asking a model to speculate about sibling performance cannot substitute for real side-by-side testing.",
+        "Correct: Controlled testing on real contracts quantifies true accuracy gains versus cost difference before standardizing."
+      ],
+      "keyPoints": [
+        "head-to-head test",
+        "cost vs error rate",
+        "empirical selection",
+        "model evaluation"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-12",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "External source vs attachment",
+        "Context freshness",
+        "Connectors"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A customer-success manager supports 25 enterprise accounts whose renewal dates, open support tickets, and quarterly usage trends shift every day. Which two context choices fit better than uploading static monthly PDF snapshots into a Project? (Select two.)",
+      "options": [
+        "Ask Claude to estimate live open-ticket counts from memory whenever CRM access feels slightly inconvenient before client calls.",
+        "Use approved read-only Connectors to pull live open tickets and renewal dates directly from the CRM and support platform at query time.",
+        "Attach a freshly exported short CSV of current account usage only for ad-hoc deep-dive reviews when a live Connector is unavailable.",
+        "Paste every customer's historical invoice since company founding into Project knowledge so daily Q&A reads five-year histories.",
+        "Keep uploading only a single January PDF snapshot all year because account risk metrics rarely fluctuate between quarters."
+      ],
+      "correctIndices": [
+        1,
+        2
+      ],
+      "concept": "Match context mechanism to data volatility: stable policies belong in Project knowledge, whereas rapidly changing operational data belongs in live read-only Connectors or freshly exported ad-hoc attachments.",
+      "missingCheck": "Trap: Putting fast-changing daily metrics into static Project files where they immediately go stale and mislead account teams.",
+      "optionRationales": [
+        "Incorrect: Guessing live ticket counts from memory creates major credibility failures on executive customer calls.",
+        "Correct: Live read-only Connectors keep fast-changing tickets and renewal dates accurate at the moment of inquiry.",
+        "Correct: Fresh ad-hoc CSV exports provide reliable point-in-time grounding when live Connectors are not configured.",
+        "Incorrect: Multi-year historical invoice dumps clutter active context without reflecting today's account health.",
+        "Incorrect: Static January snapshots rapidly become inaccurate for live enterprise renewal management."
+      ],
+      "keyPoints": [
+        "data volatility",
+        "live Connectors",
+        "static vs dynamic",
+        "context choice"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-13",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Cross-region localization",
+        "Project structure",
+        "Governance"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A global HR team operates in the U.S., U.K., and Canada. Core global values are identical everywhere, yet parental-leave rules, notice periods, and public holidays differ strictly by country. Which Project architecture prevents cross-country policy errors best?",
+      "options": [
+        "Merge all three countries' handbooks into one unlabelled file so Claude can blend regional parental-leave benefits together.",
+        "Store U.K. and Canadian employment rules strictly inside one recruiter's personal memory preferences for convenience.",
+        "Give every employee a single generic U.S.-based answer and add a small footer telling international staff to ignore mismatches.",
+        "Maintain country-specific Projects (or clearly labeled regional knowledge sets) paired with a short shared global-values baseline."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "When regulations differ sharply by jurisdiction, isolate country-specific policies cleanly while sharing only truly universal baseline docs—eliminating cross-border statutory confusion.",
+      "missingCheck": "Trap: Mixing legally distinct country handbooks into one unlabelled knowledge pool where rules bleed across borders.",
+      "optionRationales": [
+        "Incorrect: Unlabelled multi-country pools cause statutory leave and notice rules from one country to leak into another.",
+        "Incorrect: Personal memory hides mandatory regional employment rules from the broader HR team.",
+        "Incorrect: Defaulting to U.S. rules misinforms U.K. and Canadian staff and creates legal compliance risk.",
+        "Correct: Separating regional policy sets while sharing universal values prevents cross-jurisdiction errors cleanly."
+      ],
+      "keyPoints": [
+        "regional separation",
+        "statutory rules",
+        "Project architecture",
+        "global vs local"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-14",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Naming conventions",
+        "Metadata hygiene",
+        "Searchability"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A corporate communications team shares a Project filled with files named 'final_v2.pdf', 'brand_NEW.docx', 'slides_edited_final.pdf', and 'press_notes.txt'. Teammates constantly question which document is authoritative. Which hygiene standard solves this fastest?",
+      "options": [
+        "Adopt a clear naming convention with doc type, region/product, effective date, and status—and remove superseded drafts.",
+        "Export all four files as unlabelled screenshots inside a zip folder so nobody confuses PDFs with older Word drafts.",
+        "Keep every ambiguous filename intact and add five exclamation marks inside the Project title to signal urgency when editing.",
+        "Leave older drafts alongside newer ones indefinitely so teammates learn through trial and error which phrasing looks freshest."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Clear document metadata (type, scope, effective date, owner/status) paired with removing superseded versions lets both human teammates and Claude identify the authoritative document instantly.",
+      "missingCheck": "Trap: Keeping ambiguous filenames like 'final_v2' and 'NEW' side by side forces guesswork during drafting and audits.",
+      "optionRationales": [
+        "Correct: Consistent descriptive naming with effective dates and pruning old drafts establishes clear provenance.",
+        "Incorrect: Unlabelled screenshots reduce readability and eliminate searchability entirely.",
+        "Incorrect: Exclamation marks in a title do not clarify which individual file is active or superseded.",
+        "Incorrect: Trial-and-error guessing invites external communications based on obsolete brand messaging."
+      ],
+      "keyPoints": [
+        "naming convention",
+        "effective date",
+        "metadata hygiene",
+        "remove drafts"
+      ]
+    },
+    {
+      "id": "CCAO-F-S06-15",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 2,
+      "slot": "evening",
+      "setNumber": 6,
+      "difficulty": "advanced",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Knowledge audit",
+        "Feedback integration",
+        "Governance cadence"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A team maintains a shared Support Knowledge Project with 18 approved documents. Over time, agents spot occasional confusing guidance, yet nobody wants to spend hours rewriting files blindly. What lightweight ongoing governance cycle keeps quality high?",
+      "options": [
+        "Delete the entire shared Project every Friday afternoon and ask whichever agent works Monday early to re-upload saved copies.",
+        "Log flagged errors into a simple weekly triage sheet, update only affected authoritative source files, note the change date, and spot-check fixes.",
+        "Freeze all 18 uploaded files permanently for three years regardless of product updates or customer refund disputes.",
+        "Allow every single teammate to edit and overwrite master instruction wording freely without notifying teammates or logging dates."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Sustainable knowledge stewardship uses a lightweight closed loop: capture real agent flags, patch the exact authoritative source with a change log/date, and verify the fix on the failing case.",
+      "missingCheck": "Trap: Choosing extreme governance postures—either uncontrolled silent overwrites by everyone or freezing stale docs for years.",
+      "optionRationales": [
+        "Incorrect: Weekly teardown and manual re-upload wastes hours and introduces fresh human upload errors.",
+        "Correct: A simple triage, dated update, and spot-check loop maintains accuracy with minimal administrative burden.",
+        "Incorrect: Freezing files permanently guarantees drift as products, pricing, and policies evolve.",
+        "Incorrect: Unlogged free-for-all edits create conflicting rules and destroy accountability."
+      ],
+      "keyPoints": [
+        "closed-loop triage",
+        "change log",
+        "lightweight governance",
+        "knowledge audit"
+      ]
+    }
+  ]
+}

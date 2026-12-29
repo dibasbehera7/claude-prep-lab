@@ -1,0 +1,622 @@
+{
+  "cert": "CCAR-P",
+  "setNumber": 2,
+  "title": "Cloud Parity, RAG Chunking & Governance Basics (Morning 2)",
+  "slot": "morning",
+  "day": 2,
+  "difficulty": "beginner",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCAR-P-S02-01",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Integration",
+      "topics": [
+        "Google Cloud Vertex AI",
+        "BigQuery",
+        "Model Armor"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A retail analytics enterprise hosts its customer ledger in BigQuery, uses GCP VPC Service Controls for perimeter security, and wants unified billing alongside Google Cloud IAM authentication and prompt-injection screening. Which Claude hosting option fits most naturally?",
+      "options": [
+        "Microsoft Foundry deployed behind Azure Front Door with MACC invoicing and periodic manual CSV uploads exported from BigQuery",
+        "Anthropic Direct API provisioned with standalone billing invoices and custom regex middleware hosted outside the GCP perimeter",
+        "Google Cloud Vertex AI authenticated via GCP IAM service accounts, integrated with BigQuery data pipelines, and protected by Model Armor",
+        "Amazon Bedrock invoked through cross-cloud IAM identity federation with results exported nightly over public S3 presigned URLs"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Vertex AI integrates Claude natively with GCP IAM, VPC-SC, BigQuery pipelines, unified GCP billing, and Model Armor guardrails.",
+      "missingCheck": "Align Claude hosting with existing data gravity, perimeter controls, and cloud-native guardrail tooling.",
+      "optionRationales": [
+        "Incorrect: Manual CSV exports to Azure disconnect pipelines from real-time BigQuery governance and conflict with GCP IAM standardization.",
+        "Incorrect: Direct API operates outside VPC Service Controls, adds separate invoicing, and requires maintaining custom perimeter screening middleware.",
+        "Correct: Vertex AI keeps analytics close to BigQuery while providing native GCP IAM auth, VPC-SC perimeter protection, and Model Armor screening.",
+        "Incorrect: Cross-cloud calls to Bedrock break GCP data-perimeter locality and introduce unnecessary egress charges and transfer security risk."
+      ],
+      "keyPoints": [
+        "Vertex AI",
+        "BigQuery",
+        "VPC-SC",
+        "Model Armor"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-02",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Integration",
+      "topics": [
+        "Anthropic Direct API",
+        "Day-zero features",
+        "Multi-cloud tradeoffs"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A fast-moving B2B SaaS startup has no existing cloud commit spend, minimal compliance middleware requirements, and wants immediate day-zero access to the newest Claude capabilities including Adaptive Thinking, Batch API, Prompt Caching, and Code Execution. Which option is the best fit?",
+      "options": [
+        "Wait for quarterly third-party marketplace packaging updates before piloting any new Claude capability inside private enterprise regions",
+        "Stand up multi-cloud landing zones simultaneously across AWS, GCP, and Azure prior to shipping the first production customer prototype",
+        "Build directly on the Anthropic Direct API using workspace-scoped API keys, direct usage billing, and native SDK feature support",
+        "Self-host open-weights alternatives on rented GPU clusters to replicate Claude features without managing external API dependencies"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Anthropic Direct API offers day-zero access to new native features with minimal operational overhead when cloud commit constraints do not apply.",
+      "missingCheck": "Confirm whether the organization actually has EDP/MACC/VPC mandates before adding cloud-marketplace abstraction layers.",
+      "optionRationales": [
+        "Incorrect: Waiting on downstream repackaging delays product iteration unnecessarily when the startup has no strict cloud-region mandate.",
+        "Incorrect: Provisioning three enterprise cloud landing zones before launch severely slows delivery with zero justification for a lean SaaS team.",
+        "Correct: Direct API delivers immediate access to the full native Claude feature set with the simplest architecture and direct billing.",
+        "Incorrect: Self-hosting GPU clusters adds heavy MLOps overhead and does not provide access to proprietary Claude models or native tools."
+      ],
+      "keyPoints": [
+        "Direct API",
+        "Day-zero features",
+        "Low overhead"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-03",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Integration",
+      "topics": [
+        "Enterprise RAG",
+        "ACL metadata filtering",
+        "Chunking"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An enterprise HR assistant indexes both public employee handbooks and restricted executive compensation memos in one vector database. Without changing the LLM prompt, what retrieval-layer control ensures junior employees never see snippets from restricted executive memos?",
+      "options": [
+        "Decrease top-k retrieval from 10 chunks down to 3 chunks so restricted compensation documents are statistically less likely to appear",
+        "Run a second LLM pass after retrieval that inspects document titles for words like \"secret\" before returning the final prose answer",
+        "Append a bold warning sentence inside the system prompt asking Claude to ignore confidential executive compensation chunks if retrieved",
+        "Pre-filter vector and keyword queries using mandatory ACL metadata tags derived from the caller's verified identity token before ranking chunks"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Pre-retrieval ACL metadata filtering guarantees authorization boundaries are enforced deterministically at the index layer, never delegated to the prompt.",
+      "missingCheck": "Check that authorization happens before chunks ever enter Claude's context window using caller-verified identity attributes.",
+      "optionRationales": [
+        "Incorrect: Reducing top-k merely lowers probability rather than preventing access and degrades recall on legitimate employee handbook questions.",
+        "Incorrect: Post-retrieval keyword title checks miss untitled sensitive content and allow unauthorized snippets to cross into the inference boundary.",
+        "Incorrect: Prompt-level secrecy instructions can be bypassed via prompt injection and still expose sensitive documents inside model context.",
+        "Correct: Metadata pre-filtering enforces least-privilege access inside the retrieval engine so unauthorized chunks are never retrieved or seen by the model."
+      ],
+      "keyPoints": [
+        "ACL metadata filtering",
+        "Pre-retrieval authorization",
+        "Zero leak"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-04",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Prompt caching",
+        "Evaluator-optimizer",
+        "Structured output"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A pharmaceutical company translates regulatory safety narratives into another language, requiring strict terminology adherence and verified omission-free accuracy. A single pass occasionally drops footnote dosages. Which lightweight workflow pattern improves quality reliably?",
+      "options": [
+        "A temperature increase from 0.0 to 1.0 across three randomized requests so creative phrasing catches omitted dosage footnotes automatically",
+        "An evaluator-optimizer loop where a generator drafts the translation and a separate checker verifies glossary terms and footnotes before release",
+        "A single compressed prompt instructing Claude to work twice as fast and return a single unverified paragraph without citing footnotes",
+        "A public customer-facing wiki where field sales representatives edit regulatory safety translations collaboratively after external publication"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "The evaluator-optimizer workflow pairs a generation step with an explicit rubric-based verification step when iterative refinement yields measurable accuracy gains.",
+      "missingCheck": "Use bounded evaluator-optimizer loops when clear criteria (like dosage completeness and glossary compliance) can be verified iteratively.",
+      "optionRationales": [
+        "Incorrect: Raising temperature increases variance and hallucination risk rather than enforcing deterministic dosage accuracy and terminology fidelity.",
+        "Correct: Separating drafting from explicit checklist verification catches dropped footnotes and glossary errors before final output release.",
+        "Incorrect: Asking for faster unverified output directly worsens omission defects in safety-critical regulatory translation workflows.",
+        "Incorrect: Post-publication wiki editing violates regulatory compliance and allows inaccurate safety dosages to reach external stakeholders first."
+      ],
+      "keyPoints": [
+        "Evaluator-optimizer",
+        "Verification loop",
+        "Rubric criteria"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-05",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "SLA design",
+        "Degradation fallback",
+        "Resilience"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "An e-commerce checkout team embeds a Claude-powered size-recommendation widget with a strict 99.95% uptime SLA. Checkout itself must never stall if an LLM region experiences elevated latency or HTTP 429/529 throttling. Which two architectural safeguards protect checkout availability? (Select two.)",
+      "options": [
+        "Implement exponential backoff with jitter for transient throttling while capping retries so checkout threads never block indefinitely",
+        "Cache zero responses and bypass circuit breakers so every browser refresh adds fresh synchronous load onto the degraded endpoint",
+        "Configure strict client timeouts with graceful fallback to a deterministic static size chart whenever Claude fails to respond in time",
+        "Route every checkout transaction through a single global region without health checks or fallback logic to keep Terraform files minimal",
+        "Make order payment authorization wait synchronously until the LLM completes three consecutive 30-second retry attempts on failure"
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "concept": "Graceful degradation and bounded backoff-with-jitter isolate core revenue paths from transient AI endpoint latency or capacity faults.",
+      "missingCheck": "Ensure optional AI enrichment never becomes a synchronous single point of failure on a critical transaction path.",
+      "optionRationales": [
+        "Correct: Bounded exponential backoff with jitter smooths retry waves on 429/529 responses without exhausting checkout thread pools.",
+        "Incorrect: Disabling circuit breakers and caching amplifies outage load into cascading failures across the entire storefront tier.",
+        "Correct: Strict timeouts plus a deterministic size-chart fallback keep checkout fast and uninterrupted during AI service degradation.",
+        "Incorrect: Removing multi-region resilience and health checks turns any regional disruption into a complete checkout recommendation outage.",
+        "Incorrect: Blocking payment authorization on 90 seconds of LLM retries directly breaks checkout uptime SLAs and causes cart abandonment."
+      ],
+      "keyPoints": [
+        "Graceful fallback",
+        "Timeout budget",
+        "Backoff with jitter"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-06",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "RAG metrics",
+        "Retrieval vs generation",
+        "Diagnostics"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A technical support RAG system answers questions incorrectly 25% of the time. Before rewriting the system prompt, the architect wants to know whether the errors stem from missing source documents during retrieval or from Claude misreading retrieved context. Which diagnostic step comes first?",
+      "options": [
+        "Delete the bottom half of the knowledge base documents by word count so the vector search index contains fewer competing candidate passages",
+        "Immediately upgrade the generator from `claude-sonnet-5-6` to `claude-fable-5-2` across all traffic and assume hallucination rates drop to zero",
+        "Increase response `max_tokens` from 500 to 4,000 so the assistant writes longer explanations that cover multiple possible troubleshooting fixes",
+        "Measure retrieval Recall@K against labeled source chunks separately from generation faithfulness on questions where the right chunk was retrieved"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Evaluating retrieval (Recall@K) separately from generation (faithfulness/groundedness) pinpoints which pipeline stage actually causes wrong answers.",
+      "missingCheck": "Diagnose retrieval failures before tuning generator prompts or upgrading to larger, costlier model tiers.",
+      "optionRationales": [
+        "Incorrect: Deleting shorter documents removes concise troubleshooting notes and harms legitimate recall across the knowledge base.",
+        "Incorrect: Upgrading to a pricier model cannot invent missing facts when retrieval failed to surface the relevant policy chunk.",
+        "Incorrect: Longer outputs increase verbosity and cost without distinguishing missing-context errors from synthesis errors.",
+        "Correct: Decoupling Recall@K from generation faithfulness reveals whether documents were never fetched or were fetched and misinterpreted."
+      ],
+      "keyPoints": [
+        "Recall@K",
+        "Faithfulness",
+        "Stage isolation"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-07",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "Latency metrics",
+        "TTFT",
+        "Streaming UX"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A live customer-chat widget takes 3.8 seconds to complete a 250-token answer, causing users to think the widget froze. Backend profiling shows network RTT is low and generation speed is steady. Which metric and delivery adjustment best improves perceived responsiveness?",
+      "options": [
+        "Replace `claude-haiku-5-5` with `claude-opus-5-6` and raise adaptive thinking effort to high so answers feel more thoughtful when displayed",
+        "Monitor end-to-end total duration only and disable chunked HTTP responses until the full JSON envelope finishes serializing on the server",
+        "Switch from interactive streaming calls to the overnight Message Batches API to maximize token throughput across concurrent shoppers",
+        "Track time-to-first-token (TTFT) and enable streaming so users begin reading initial response tokens within a fraction of a second"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "For interactive user interfaces, streaming reduces perceived latency by surfacing output as soon as TTFT completes rather than waiting for full generation.",
+      "missingCheck": "Separate TTFT (perceived responsiveness) from total generation duration (end-to-end completion) when tuning chat UX.",
+      "optionRationales": [
+        "Incorrect: Moving to a heavier model with high thinking effort increases TTFT and makes the UI feel even slower to shoppers.",
+        "Incorrect: Buffering the full response leaves the UI blank for 3.8 seconds, reinforcing the perception that the chat widget stalled.",
+        "Incorrect: The Batch API is asynchronous with multi-hour completion SLAs and cannot power a live customer-facing chat widget.",
+        "Correct: Tracking TTFT and enabling streaming displays the opening words rapidly while the remaining tokens continue generating smoothly."
+      ],
+      "keyPoints": [
+        "TTFT",
+        "Streaming",
+        "Perceived latency"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-08",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "LLM-as-a-judge",
+        "Evaluation pipelines",
+        "Calibration"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A team uses `claude-sonnet-5-6` as an automated judge to score 1,200 daily RAG answers on groundedness. How should they verify that the judge scores remain trustworthy instead of drifting away from human subject-matter expert expectations?",
+      "options": [
+        "Periodically calibrate judge outputs against a blind sample scored by human experts and track inter-rater agreement metrics like Cohen's kappa",
+        "Swap the judge model randomly each week across vendors without maintaining an anchor benchmark set to normalize scoring scales over time",
+        "Assume the automated judge is always objective because it runs with `temperature: 0` and uses a different system prompt from the generator",
+        "Let the judge rewrite the generator's answers whenever a score falls below 4 out of 5 without recording raw baseline ratings or reasons"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "LLM-as-a-judge evaluators must be calibrated against human-labeled anchors using agreement metrics to detect bias, drift, and leniency shifts.",
+      "missingCheck": "Check whether automated judge grades are validated periodically against human experts rather than treated as infallible ground truth.",
+      "optionRationales": [
+        "Correct: Auditing a blind human-scored slice and measuring agreement catches rubric drift and verifies the judge mirrors real expert standards.",
+        "Incorrect: Changing judges without an anchor benchmark breaks longitudinal trend tracking and makes quality regressions impossible to compare.",
+        "Incorrect: Setting temperature to zero improves repeatability, not validity; the judge can still exhibit systematic verbosity or leniency bias.",
+        "Incorrect: Overwriting low-scoring answers without logging raw scores destroys evaluation visibility and hides underlying pipeline regressions."
+      ],
+      "keyPoints": [
+        "LLM-as-a-judge",
+        "Human calibration",
+        "Agreement metrics"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-09",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "Amazon Bedrock Guardrails",
+        "Prompt injection",
+        "Defense in depth"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An insurance portal deployed on Amazon Bedrock summarizes uploaded claimant PDFs. Security is concerned that malicious PDFs could hide invisible instructions attempting to override the assistant's system prompt or leak disallowed topics. Which managed AWS control adds an independent enforcement layer?",
+      "options": [
+        "Amazon Bedrock Guardrails configured with prompt-attack detection, denied topics, and PII redaction filters applied to inputs and outputs",
+        "An HTML CSS warning banner on the upload page advising policyholders not to insert adversarial text into scanned PDF claim attachments",
+        "Running the same PDF through the model twice in parallel and printing whichever response contains a longer word count on the screen",
+        "Increasing the model's `max_tokens` limit so that if an injection occurs, the legitimate summary still appears after the attacker payload"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Amazon Bedrock Guardrails provides managed, policy-driven enforcement for prompt-attack detection, denied topics, and PII handling independent of prompt wording.",
+      "missingCheck": "Use managed guardrail filters alongside prompt delimiters instead of relying solely on user warnings or prompt instructions.",
+      "optionRationales": [
+        "Correct: Bedrock Guardrails enforces prompt-attack checks, denied-topic boundaries, and PII filters outside the prompt at the platform layer.",
+        "Incorrect: Upload warnings rely on user goodwill and provide zero technical protection against malicious prompt injections hidden inside PDFs.",
+        "Incorrect: Choosing the longer output can favor verbose injected content rather than neutralizing or blocking adversarial instructions.",
+        "Incorrect: Raising max_tokens does not prevent prompt injection execution and actually allows injected payloads to generate longer unsafe output."
+      ],
+      "keyPoints": [
+        "Bedrock Guardrails",
+        "Prompt injection",
+        "Denied topics"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-10",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "HIPAA",
+        "SOC 2",
+        "Audit trails"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A US clinical documentation startup is preparing for its first HIPAA and SOC 2 Type II audit with Claude summarizing physician-patient visit transcripts. Which two governance foundations are mandatory before storing or processing Protected Health Information (PHI)? (Select two.)",
+      "options": [
+        "Use a single shared administrator API key across engineering, staging, and production workloads to minimize key-rotation tickets",
+        "Assume consumer chat privacy terms automatically cover production HIPAA obligations without any written contractual addendum",
+        "Maintain immutable, access-controlled audit logs recording who accessed requests, model versions, timestamps, and approval events without exposing raw PHI unnecessarily",
+        "Copy live patient transcripts into unencrypted public GitHub issue trackers whenever developers need to reproduce a formatting bug",
+        "Execute a signed Business Associate Agreement (BAA) with the eligible cloud or API provider covering the specific Claude service used"
+      ],
+      "correctIndices": [
+        2,
+        4
+      ],
+      "concept": "HIPAA and SOC 2 compliance require contractual coverage (signed BAA) plus tamper-evident, least-privilege audit trails protecting PHI.",
+      "missingCheck": "Verify both contractual eligibility (BAA) and technical auditability before allowing PHI into an AI pipeline.",
+      "optionRationales": [
+        "Incorrect: Shared admin keys across environments break least-privilege separation, prevent user attribution, and fail SOC 2 access-control audits.",
+        "Incorrect: Consumer terms of service do not establish HIPAA compliance or substitute for a formal Business Associate Agreement.",
+        "Correct: Immutable, access-controlled audit trails substantiate SOC 2 Type II and HIPAA traceability without leaking unnecessary PHI into broad logs.",
+        "Incorrect: Placing live PHI inside unencrypted public issue trackers is an immediate reportable HIPAA breach and critical security violation.",
+        "Correct: Processing PHI through a third-party cloud or API vendor requires a signed BAA confirming statutory HIPAA responsibilities and eligible services."
+      ],
+      "keyPoints": [
+        "HIPAA BAA",
+        "SOC 2 Type II",
+        "Immutable audit logs"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-11",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "EU AI Act",
+        "Transparency",
+        "Human oversight"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A multinational HR vendor operates a Claude-powered resume-screening assistant across EU member states. Under the EU AI Act, recruitment screening is classified as high-risk. Which baseline obligation applies directly to deploying such a system?",
+      "options": [
+        "Establishing risk management, bias testing, technical documentation, transparency notices, and effective human oversight before automated decisions",
+        "Routing all European applicant resumes exclusively through an unmonitored consumer account to bypass enterprise logging overhead",
+        "Disabling applicant disclosure notices so candidates cannot tell whether screening scores were assisted by an automated AI workflow",
+        "Removing all technical documentation and evaluation records after launch so internal audit reviews cannot delay hiring cycles"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "High-risk EU AI Act systems (including employment screening) require documented risk management, testing, transparency, logging, and meaningful human oversight.",
+      "missingCheck": "Classify AI use cases by regulatory risk tier early in design, especially for hiring, credit, healthcare, or public benefits.",
+      "optionRationales": [
+        "Correct: EU AI Act high-risk governance explicitly mandates risk controls, bias/quality evaluation, transparency, records, and human oversight.",
+        "Incorrect: Consumer accounts lack enterprise governance, contractual data protection, and compliant audit logging required for high-risk HR tools.",
+        "Incorrect: Hiding AI involvement from affected candidates violates core transparency obligations and undermines challenge/redress processes.",
+        "Incorrect: High-risk systems require maintained technical documentation and post-market monitoring records rather than deleting evidence after launch."
+      ],
+      "keyPoints": [
+        "EU AI Act",
+        "High-risk AI",
+        "Human oversight"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-12",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Adaptive Thinking",
+        "Effort parameter",
+        "Latency tuning"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An architecture team uses Claude with Adaptive Thinking enabled across both simple FAQ lookups and intricate multi-file security audits. Simple FAQ requests are consuming excessive reasoning tokens and adding seconds of latency. What parameter adjustment addresses this directly?",
+      "options": [
+        "Delete the system prompt on simple FAQ queries and append 500 blank lines before the question so Claude skips deep reasoning automatically",
+        "Tune the Adaptive Thinking `effort` level downward for routine FAQ queries while reserving higher effort settings for complex security audits",
+        "Force maximum `effort` across both workloads permanently so internal reasoning traces maintain identical length for billing reconciliation",
+        "Switch simple FAQ lookups to batch-only overnight queues instead of adjusting reasoning effort on real-time interactive API calls"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Adaptive Thinking's `effort` control dynamically matches reasoning depth, token cost, and latency to task complexity.",
+      "missingCheck": "Match reasoning `effort` per route instead of leaving high thinking effort enabled globally on trivial lookups.",
+      "optionRationales": [
+        "Incorrect: Removing system instructions hurts answer quality and blank lines do not reliably configure reasoning token budgets or effort.",
+        "Correct: Lowering `effort` on simple FAQs slashes unnecessary thinking tokens and latency while preserving deep reasoning for complex security audits.",
+        "Incorrect: Keeping maximum effort on every call maximizes cost and latency on trivial questions without delivering meaningful accuracy value.",
+        "Incorrect: Moving live FAQ lookups to overnight batches breaks real-time user expectations instead of tuning effort on the synchronous call."
+      ],
+      "keyPoints": [
+        "Adaptive Thinking",
+        "effort tuning",
+        "Token budget"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-13",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Structured output",
+        "Tool use",
+        "XML delimiters"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A downstream microservice ingests insurance claim triage decisions from Claude and crashes whenever markdown prose wraps the JSON object or a required field is misspelled. Which approach most reliably enforces valid output structure?",
+      "options": [
+        "Add uppercase phrases like \"NEVER USE MARKDOWN\" at the end of the user message while continuing to parse raw prose with regular expressions",
+        "Instruct Claude to generate CSV strings separated by commas and split each line on comma characters inside the receiving payment microservice",
+        "Enforce strict JSON schema validation via structured outputs or forced tool schemas and run schema validation before writing to downstream queues",
+        "Increase temperature slightly so the model tries alternative phrasing formats whenever the parser logs a JSON decoding exception in production"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Strict schema-constrained structured outputs or tool definitions paired with deterministic validation eliminate prose-wrapping and field-name drift.",
+      "missingCheck": "Never rely on regex scraping or polite formatting instructions to feed strict downstream microservices.",
+      "optionRationales": [
+        "Incorrect: Uppercase prose instructions still fail occasionally, and brittle regex extraction breaks easily on nested objects or escaped quotes.",
+        "Incorrect: Naive comma-split CSV parsing fails instantly when free-text claim descriptions contain commas, quotes, or embedded newline characters.",
+        "Correct: Schema-constrained structured outputs or tool definitions guarantee shape compliance, backed by runtime validation before downstream ingestion.",
+        "Incorrect: Raising temperature increases format unpredictability and worsens decoding failures instead of tightening schema adherence."
+      ],
+      "keyPoints": [
+        "Structured output",
+        "JSON schema",
+        "Deterministic validation"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-14",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Developer Productivity and Operational Enablement",
+      "topics": [
+        "Claude Code",
+        "Hooks",
+        "Automated guardrails"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "An engineering organization wants Claude Code to automatically enforce formatting and prevent accidental commits touching production secret files without relying solely on LLM willpower. Which two Claude Code mechanisms provide deterministic enforcement? (Select two.)",
+      "options": [
+        "Renaming secret `.env` files to `.env.important` so Claude infers from English naming alone that it must never open them",
+        "Adding a higher `effort` setting in the prompt so Claude spends extra thinking tokens trying to remember formatting indentation rules",
+        "A `PreToolUse` hook that inspects target file paths and blocks edits or reads matching protected secret patterns before execution",
+        "A polite bullet point inside an external wiki page asking developers to double-check every generated diff carefully on Friday afternoons",
+        "A `PostToolUse` hook that executes the project's deterministic formatter or linter automatically whenever Claude modifies source files"
+      ],
+      "correctIndices": [
+        2,
+        4
+      ],
+      "concept": "Claude Code hooks (`PreToolUse` / `PostToolUse`) run deterministic shell checks outside model reasoning to enforce hard safety and formatting rules.",
+      "missingCheck": "Use deterministic hooks for rules that must hold 100% of the time rather than relying on prompt reminders alone.",
+      "optionRationales": [
+        "Incorrect: File renaming does not create an access boundary; a model or command can still read `.env.important` unless blocked by policy or hooks.",
+        "Incorrect: Higher thinking effort increases token spend but provides no deterministic guarantee against touching secrets or skipping formatters.",
+        "Correct: `PreToolUse` hooks deterministically block disallowed tool calls or protected secret paths before the operation executes.",
+        "Incorrect: Wiki reminders rely on human memory and do not programmatically prevent tool access or enforce code formatting consistently.",
+        "Correct: `PostToolUse` hooks run real formatters or linters automatically after file edits, guaranteeing consistent repository formatting."
+      ],
+      "keyPoints": [
+        "PreToolUse hook",
+        "PostToolUse hook",
+        "Deterministic guardrail"
+      ]
+    },
+    {
+      "id": "CCAR-P-S02-15",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "morning",
+      "setNumber": 2,
+      "difficulty": "beginner",
+      "domain": "Stakeholder Communication and Lifecycle Management",
+      "topics": [
+        "Operational handover",
+        "Runbooks",
+        "Lifecycle ownership"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A consulting architect finishes building a production Claude customer-onboarding assistant and is transitioning it to the client's internal SRE team. Which handover package most reduces operational surprises after the architect rolls off?",
+      "options": [
+        "A zip archive containing raw local Jupyter notebooks, personal API test scripts, and chat screenshots showing three successful happy-path demos",
+        "Structured runbooks, SLOs, alert escalation paths, fallback procedures, model-upgrade test suites, and a clear RACI matrix naming owners",
+        "A brief verbal walkthrough recorded during the final Friday standup with no written rollback steps, cost budgets, or ownership assignments",
+        "A read-only PDF slide deck showing the original project kickoff vision statement without current endpoints, quotas, or alert thresholds"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Sustainable lifecycle handover equips operations teams with runbooks, SLOs, rollback paths, regression eval suites, and unambiguous RACI ownership.",
+      "missingCheck": "Verify day-two operations teams can monitor, roll back, and upgrade model versions independently without calling the original author.",
+      "optionRationales": [
+        "Incorrect: Exploratory notebooks and happy-path screenshots lack production observability, failover procedures, and incident ownership guidance.",
+        "Correct: Runbooks, SLOs, escalation trees, eval suites, and a RACI matrix give the SRE team everything required to operate and evolve the system safely.",
+        "Incorrect: An informal verbal recording is hard to follow during a 2:00 AM outage and omits formal ownership, budgets, and rollback procedures.",
+        "Incorrect: Kickoff vision slides describe early goals rather than live deployment topology, quota limits, or operational alert thresholds."
+      ],
+      "keyPoints": [
+        "Runbooks",
+        "RACI matrix",
+        "SLO escalation",
+        "Handover"
+      ]
+    }
+  ]
+}

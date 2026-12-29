@@ -1,0 +1,608 @@
+{
+  "cert": "CCDV-F",
+  "setNumber": 4,
+  "title": "Afternoon Practice 2: State, Evals & Hardening",
+  "slot": "afternoon",
+  "day": 2,
+  "difficulty": "intermediate",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCDV-F-S04-01",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Extended Thinking",
+        "Multi-turn state"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A multi-turn tool-using agent enables thinking blocks, strips them from the assistant message before appending `tool_result`, and calls `messages.create()` again. The API rejects the request. What must be preserved during an active tool loop?",
+      "options": [
+        "Delete the `tool_use` block together with the `thinking` block before sending results.",
+        "Keep the exact prior assistant `thinking` blocks unmodified alongside `tool_use` blocks.",
+        "Replace `thinking` block signatures with an empty string to save request payload bytes.",
+        "Convert each `thinking` block into a plain `system` message prepended to the history."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "During tool-use continuations when thinking is active, API integrity checks require passing back the exact unmodified assistant `thinking` blocks (including signatures) with `tool_use`.",
+      "missingCheck": "Pass full assistant content arrays back intact inside tool-use loops rather than stripping or editing thinking blocks.",
+      "optionRationales": [
+        "Incorrect: Deleting `tool_use` blocks breaks `tool_use_id` matching against the upcoming `tool_result` block.",
+        "Correct: Preserving original `thinking` blocks and signatures unmodified satisfies API verification during tool turns.",
+        "Incorrect: Editing or blanking signatures invalidates cryptographic integrity verification on the assistant turn.",
+        "Incorrect: Converting thinking blocks into system messages breaks message ordering and fails signature validation."
+      ],
+      "keyPoints": [
+        "thinking blocks",
+        "signature",
+        "tool loop"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-02",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Streaming",
+        "Error handling"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A streaming web server handles SSE events from Claude, and occasionally receives an `error` event (e.g., overloaded mid-stream) after HTTP 200 headers were already sent. Why must application code inspect in-stream event types?",
+      "options": [
+        "HTTP status headers are re-sent as HTTP 529 inside every trailing text chunk.",
+        "Overload errors convert themselves silently into `stop_reason: \"end_turn\"` flags.",
+        "Once HTTP 200 is open, mid-stream failures surface only as SSE `error` events.",
+        "Streaming clients automatically retry failed mid-stream chunks transparently."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Because SSE begins with an HTTP 200 response header, errors occurring partway through generation arrive as in-band `event: error` frames rather than changed HTTP status codes.",
+      "missingCheck": "Listen explicitly for SSE `error` events and `message_stop` completion rather than trusting HTTP 200 alone.",
+      "optionRationales": [
+        "Incorrect: HTTP status codes cannot be rewritten once the response header has already been transmitted.",
+        "Incorrect: Mid-stream failures are signaled explicitly as errors rather than disguised as normal `end_turn` stops.",
+        "Correct: Handling in-band SSE `error` events detects mid-stream failures cleanly so UIs can recover or notify users.",
+        "Incorrect: Clients cannot blindly retry mid-stream without risking duplicated or conflicting partial output."
+      ],
+      "keyPoints": [
+        "SSE error event",
+        "HTTP 200",
+        "stream reliability"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-03",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Batch API",
+        "custom_id"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A pipeline submits 10,000 product-review classification jobs through the Message Batches API and writes outputs back to Postgres. When parsing the downloaded JSONL results, rows match the wrong products. What contract detail was overlooked?",
+      "options": [
+        "Postgres rejects JSONL imports unless `custom_id` is omitted from every batch line.",
+        "Batch output lines are sorted alphabetically by generated assistant response length.",
+        "Batch API omits half of input records randomly unless `stream: true` is configured.",
+        "Results may return out of order, so matching must key on each line's `custom_id`."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Message Batches results are NOT guaranteed to preserve input submission order; always attach a unique `custom_id` per request and join results on that key.",
+      "missingCheck": "Correlate Batch API output rows by `custom_id` and inspect per-item `result.type` (`succeeded`, `errored`, `canceled`, `expired`).",
+      "optionRationales": [
+        "Incorrect: `custom_id` is explicitly designed for correlating asynchronous results back to source records.",
+        "Incorrect: Batch outputs are returned as asynchronous completions, not sorted alphabetically by length.",
+        "Incorrect: Streaming is incompatible with Batch API and records are not randomly dropped.",
+        "Correct: Matching on unique `custom_id` guarantees accurate correlation regardless of completion order."
+      ],
+      "keyPoints": [
+        "Batch API",
+        "custom_id",
+        "JSONL order"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-04",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Agents and Workflows",
+      "topics": [
+        "Multi-agent",
+        "Structured handoffs"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A research orchestrator delegates web lookups to three worker subagents before synthesizing a final report. Which TWO handoff practices prevent contradictory facts and lost sources when workers return findings?",
+      "options": [
+        "Have workers flag confidence gaps and conflicting statements explicitly for synthesis.",
+        "Merge every worker's raw HTML dump unedited into one 180,000-token final prompt.",
+        "Require workers to return a structured payload pairing each claim with source URLs.",
+        "Let workers silently discard contradictory data that conflicts with the first source.",
+        "Instruct workers to omit dates and source identifiers to shorten return messages."
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "concept": "Effective multi-agent synthesis relies on typed, source-attributed handoff schemas that surface uncertainty and disagreements instead of hiding them in prose.",
+      "missingCheck": "Keep provenance (URL, date, excerpt) and explicit conflict markers intact across coordinator-to-subagent boundaries.",
+      "optionRationales": [
+        "Correct: Surfacing contradictions and unknowns lets the synthesizer represent nuance accurately.",
+        "Incorrect: Concatenating raw HTML crowds out context and degrades synthesis quality while spiking token cost.",
+        "Correct: Structured claim-plus-source payloads preserve verifiability when the coordinator merges findings.",
+        "Incorrect: Silently suppressing contradictions introduces confirmation bias and factual errors.",
+        "Incorrect: Stripping dates and sources makes conflict resolution and fact verification impossible."
+      ],
+      "keyPoints": [
+        "structured handoff",
+        "provenance",
+        "conflicts"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-05",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Agents and Workflows",
+      "topics": [
+        "Code Execution",
+        "File workflows"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A data-science assistant uses the Code Execution tool to clean an uploaded CSV and plot a forecast chart. How should the application decide whether to surface a newly generated chart file to the end user?",
+      "options": [
+        "Inspect returned file IDs from the Code Execution output and fetch via the Files API.",
+        "Scrape the container's root disk over SSH using hardcoded administrator passwords.",
+        "Ask Claude to base64-encode a 4 MB PNG image inside plain assistant markdown text.",
+        "Re-run the Python script manually on the public API web server outside isolation."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Anthropic's sandboxed Code Execution tool surfaces created artifacts as file references (e.g., `file_id`), which the host app retrieves cleanly through the Files API.",
+      "missingCheck": "Download generated sandbox outputs via official Files API references rather than parsing base64 text or executing untrusted code locally.",
+      "optionRationales": [
+        "Correct: Retrieving produced `file_id` artifacts via the Files API delivers clean binaries safely.",
+        "Incorrect: The managed execution container does not expose SSH access or hardcoded root credentials.",
+        "Incorrect: Printing megabytes of base64 text explodes output tokens and corrupts generated binaries.",
+        "Incorrect: Running model-generated code directly on your API host bypasses sandbox isolation."
+      ],
+      "keyPoints": [
+        "Code Execution",
+        "Files API",
+        "artifacts"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-06",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Prompt and Context Engineering",
+      "topics": [
+        "Context compaction",
+        "Long conversations"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A long-running troubleshooting agent regularly reaches 80+ turns and suffers rising latency, cost, and degraded recall of earlier root-cause clues. Which context-management strategy preserves key facts while bounding window growth?",
+      "options": [
+        "Randomly delete every even-numbered message from the history array once 30 turns pass.",
+        "Periodically compact older turns into a structured state summary preserving decisions and IDs.",
+        "Duplicate the entire system prompt after every user turn to refresh model attention.",
+        "Stop passing prior `tool_result` outputs while keeping assistant `tool_use` blocks intact."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Structured context compaction (summarizing settled history into explicit facts, decisions, pending tasks, and identifiers) retains high signal while controlling token growth.",
+      "missingCheck": "Preserve exact IDs, constraints, and error codes when compacting conversation history rather than dropping turns blindly.",
+      "optionRationales": [
+        "Incorrect: Dropping arbitrary even-numbered messages breaks `tool_use`/`tool_result` pairing and loses key facts.",
+        "Correct: Summarizing older turns into structured state retains critical details while sharply lowering token load.",
+        "Incorrect: Repeating the system prompt multiplies token bloat without removing stale conversational noise.",
+        "Incorrect: Leaving orphaned `tool_use` blocks without matching `tool_result` entries triggers HTTP 400 errors."
+      ],
+      "keyPoints": [
+        "compaction",
+        "long context",
+        "structured summary"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-07",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Prompt and Context Engineering",
+      "topics": [
+        "Structured Outputs",
+        "JSON Schema"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A developer authors a strict JSON schema for Structured Outputs to extract optional shipping dates and structured line items. Which TWO schema practices avoid API validation errors and hallucinated placeholder values?",
+      "options": [
+        "Set `additionalProperties: false` on object definitions as required by strict schemas.",
+        "Embed custom JavaScript validator callbacks directly inside the JSON Schema payload.",
+        "Allow optional fields to be nullable (`[\"string\", \"null\"]`) rather than inventing defaults.",
+        "Leave every field required as non-null `string` so Claude types `\"N/A\"` when absent.",
+        "Use `anyOf` with forty nested recursive object branches for a simple address block."
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "concept": "Strict Structured Outputs schemas generally require `additionalProperties: false` on objects and benefit from explicit nullable types so absent values return `null` instead of fabricated strings.",
+      "missingCheck": "Model optional extracted attributes as nullable so downstream code clearly distinguishes missing data from real values.",
+      "optionRationales": [
+        "Correct: Setting `additionalProperties: false` keeps object shapes strictly locked to declared schema properties.",
+        "Incorrect: JSON Schema is declarative data; executable JavaScript callbacks are invalid and rejected.",
+        "Correct: Nullable fields let Claude return `null` cleanly when information is absent rather than hallucinating text.",
+        "Incorrect: Forcing fake sentinel strings like `\"N/A\"` pollutes typed databases and obscures true missing values.",
+        "Incorrect: Unnecessary deep recursion inflates grammar compilation complexity and increases latency."
+      ],
+      "keyPoints": [
+        "additionalProperties",
+        "nullable",
+        "strict schema"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-08",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Prompt and Context Engineering",
+      "topics": [
+        "Citations",
+        "Custom content"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A developer indexes database records already split into semantic chunks and wants Claude Citations to cite exact record boundaries instead of arbitrary character offsets. Which document source configuration achieves that?",
+      "options": [
+        "Upload the records as a single rasterized JPEG screenshot with citations disabled.",
+        "Pass chunk IDs solely inside the HTTP `User-Agent` header during request dispatch.",
+        "Concatenate all records into one `text` system prompt line separated by semicolons.",
+        "Set `type: \"document\"` with `source.type: \"content\"` containing discrete `text` blocks."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Custom content documents (`source.type: \"content\"`) let developers supply pre-chunked blocks so returned citations reference exact block indices (`start_block_index`/`end_block_index`).",
+      "missingCheck": "Use custom content document blocks when citing RAG chunks or database rows with predefined boundaries.",
+      "optionRationales": [
+        "Incorrect: Rasterizing text into a JPEG with citations disabled eliminates structured attribution altogether.",
+        "Incorrect: HTTP `User-Agent` headers are never exposed to the model or citation engine.",
+        "Incorrect: Plain text inside the system prompt cannot produce native Citations metadata blocks.",
+        "Correct: Supplying discrete blocks via `source.type: \"content\"` aligns citations directly with your chunk boundaries."
+      ],
+      "keyPoints": [
+        "Citations",
+        "source.type: content",
+        "RAG chunks"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-09",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Model Selection and Optimization",
+      "topics": [
+        "Model routing",
+        "Tiered cascade"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A financial compliance pipeline processes 200,000 filings monthly. 85% are routine boilerplate disclosures, 13% require nuanced cross-clause review, and 2% involve intricate multi-jurisdiction risk verification. Which model-routing design cuts cost while preserving accuracy?",
+      "options": [
+        "Send all 200,000 filings straight to `claude-fable-5-2` regardless of clause complexity.",
+        "Pick between Haiku, Sonnet, Opus, and Fable randomly using a uniform coin-flip hash.",
+        "Route routine items to `claude-haiku-5-5`, nuanced reviews to `claude-sonnet-5-6`, and top 2% to `claude-fable-5-2`.",
+        "Send all 200,000 filings exclusively to `claude-haiku-5-5` with zero escalation checks."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Tiered model routing reserves fast low-cost models (`claude-haiku-5-5`) for easy traffic and escalates ambiguous or high-stakes slices to `claude-sonnet-5-6`, `claude-opus-5-6`, or `claude-fable-5-2`.",
+      "missingCheck": "Measure routing precision on held-out eval data so hard cases never stay stuck on an underpowered tier.",
+      "optionRationales": [
+        "Incorrect: Running premium deep reasoning on 85% routine boilerplate wastes budget with negligible quality gain.",
+        "Incorrect: Random routing guarantees high error rates on hard filings and wasted spend on trivial ones.",
+        "Correct: Matching each complexity tier to Haiku, Sonnet, and Fable optimizes both accuracy and total inference spend.",
+        "Incorrect: Handling intricate multi-jurisdiction risk only on Haiku invites dangerous compliance misses."
+      ],
+      "keyPoints": [
+        "model routing",
+        "Haiku/Sonnet/Fable",
+        "escalation"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-10",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Model Selection and Optimization",
+      "topics": [
+        "Vision",
+        "PDF token cost"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A team uploads 300-page annual reports containing mostly sparse text tables as ultra-high-resolution PNGs per page, inflating input token cost sharply. Which optimization preserves readability while trimming token spend?",
+      "options": [
+        "Attach all 300 pages twice—once in `system` and once in `user`—to double OCR confidence.",
+        "Convert every report page to uncompressed 8K BMP images before base64 encoding.",
+        "Extract targeted relevant pages or resize images to the recommended visual resolution ceiling.",
+        "Set `max_tokens` to 20 so the server bills fewer visual input tokens for each PDF page."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Image/PDF token cost scales with page count and pixel dimensions; retrieving only relevant pages and resizing oversized scans avoids paying for redundant pixels.",
+      "missingCheck": "Filter to pertinent pages and respect image-sizing guidelines before invoking vision models at scale.",
+      "optionRationales": [
+        "Incorrect: Duplicating all 300 pages doubles input token cost immediately while crowding context.",
+        "Incorrect: Uncompressed 8K bitmaps explode transfer size and hit scaling ceilings with zero extra accuracy.",
+        "Correct: Narrowing to relevant pages and capping pixel resolution cuts input tokens dramatically without harming legibility.",
+        "Incorrect: `max_tokens` bounds assistant output length only and has no impact on visual input token charges."
+      ],
+      "keyPoints": [
+        "vision cost",
+        "resolution",
+        "page filtering"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-11",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Eval, Testing, and Debugging",
+      "topics": [
+        "Agent evals",
+        "pass@k vs pass^k"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An engineering team evaluates a customer-facing bank-transfer agent across 5 trials per task. It succeeds on 4 of 5 runs sometimes, meaning at least 1 run passes on 99% of tasks, yet users report frequent inconsistency. Which metric highlights reliability better?",
+      "options": [
+        "Report `pass^5` (all 5 trials succeeding) alongside failure traces to gauge consistency.",
+        "Report `pass@5` solely, since one lucky run out of five shows ideal production safety.",
+        "Ignore failed trials whenever average latency across passing runs drops below 2 seconds.",
+        "Switch from 5 trials down to 1 trial so intermittent variance disappears from dashboards."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "`pass@k` asks whether at least one of `k` tries succeeds (useful for coding with tests), while `pass^k` asks whether every try succeeds—critical for reliable user-facing agents.",
+      "missingCheck": "Measure multi-trial consistency (`pass^k`) for customer-facing automation where random failures erode trust.",
+      "optionRationales": [
+        "Correct: `pass^5` directly measures whether the agent behaves reliably on every attempt without flaking.",
+        "Incorrect: `pass@5` hides frequent single-run errors behind the best outcome of five attempts.",
+        "Incorrect: Fast latency does not compensate for unpredictable errors in sensitive financial workflows.",
+        "Incorrect: Running only one trial conceals non-determinism rather than improving agent reliability."
+      ],
+      "keyPoints": [
+        "pass@k",
+        "pass^k",
+        "flaky evals"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-12",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Eval, Testing, and Debugging",
+      "topics": [
+        "LLM-as-a-judge",
+        "Bias mitigation"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A team runs pairwise LLM-as-a-judge comparisons to compare Prompt A against Prompt B. They notice the judge almost always favors whichever draft appears first or writes longer paragraphs. Which TWO mitigations reduce judge bias?",
+      "options": [
+        "Always place the newer Prompt B in slot A so it benefits from primacy preference.",
+        "Swap A/B presentation order across duplicate runs and keep only consistent wins.",
+        "Remove human-labeled calibration examples from the judge validation workflow.",
+        "Instruct the judge to pick whichever response contains the most total characters.",
+        "Anchor scoring to explicit concise rubrics that penalize unnecessary verbosity."
+      ],
+      "correctIndices": [
+        1,
+        4
+      ],
+      "concept": "Pairwise LLM judges exhibit position bias and verbosity bias; swapping candidate order and using explicit rubric criteria calibrated against humans stabilizes results.",
+      "missingCheck": "Validate automated judges against a small human-graded calibration set before trusting headline win rates.",
+      "optionRationales": [
+        "Incorrect: Hardcoding Prompt B into the favored slot intentionally corrupts experiment validity.",
+        "Correct: Order-swapping neutralizes position bias by requiring consistency regardless of slot placement.",
+        "Incorrect: Human calibration anchors judge agreement; removing it lets subtle drift go unnoticed.",
+        "Incorrect: Selecting the longest output directly amplifies verbosity bias and harms output quality.",
+        "Correct: Clear rubrics grading substance and conciseness counteract length bias toward padded drafts."
+      ],
+      "keyPoints": [
+        "position bias",
+        "verbosity bias",
+        "order swap"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-13",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Tools and MCPs",
+      "topics": [
+        "MCP security",
+        "Command injection"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A local `stdio` MCP server runs Git log queries by interpolating Claude's `branch` parameter straight into `exec(\"git log \" + branch)` inside a shell. What vulnerability does this introduce and how should it be fixed?",
+      "options": [
+        "Command injection; fix by using parameterized `execFile` arrays plus input validation.",
+        "Token drift; fix by caching the branch name string inside `cache_control` blocks.",
+        "Cache poisoning; fix by switching the transport from `stdio` to remote plain HTTP.",
+        "Memory leak; fix by increasing Node.js heap allocation flags inside `.mcp.json`."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Concatenating untrusted LLM tool arguments into a shell string enables OS command injection; invoke binaries directly with argument arrays (`execFile`/`subprocess.run(..., shell=False)`) and strict allowlists.",
+      "missingCheck": "Treat every tool argument generated by Claude as untrusted input—never pass it into a shell interpreter string.",
+      "optionRationales": [
+        "Correct: Passing arguments as an array without a shell (`execFile`) plus regex allowlisting eliminates shell injection.",
+        "Incorrect: Prompt caching never sanitizes shell metacharacters sent to local subprocess commands.",
+        "Incorrect: Changing transport protocol leaves the underlying shell-concatenation bug completely exploitable.",
+        "Incorrect: Shell string interpolation is a remote/local code execution risk, not a heap-sizing issue."
+      ],
+      "keyPoints": [
+        "command injection",
+        "execFile",
+        "MCP security"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-14",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Claude Code",
+      "topics": [
+        "Slash commands",
+        "Workflows"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A backend team repeats the same six-step migration review checklist in Claude Code every sprint. How can they package that workflow as a reusable project slash command invoked with `/review-migration` by every engineer?",
+      "options": [
+        "Add the checklist prose inside the repository's `.git/config` hook comments.",
+        "Save a markdown prompt template at `.claude/commands/review-migration.md` in Git.",
+        "Paste the checklist inside `node_modules/.bin/review-migration` on each laptop.",
+        "Email the instructions weekly asking developers to retype them in interactive mode."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Project-scoped custom slash commands live as markdown files under `.claude/commands/<name>.md` and can be version-controlled and shared across the engineering team.",
+      "missingCheck": "Check reusable multi-step prompts into `.claude/commands/` (or skills) so teammates invoke standardized workflows consistently.",
+      "optionRationales": [
+        "Incorrect: `.git/config` is local-only and unrelated to Claude Code slash command discovery.",
+        "Correct: Placing `review-migration.md` in `.claude/commands/` immediately exposes `/review-migration` across clones.",
+        "Incorrect: `node_modules` is gitignored and overwritten during installs, not a valid Claude Code command directory.",
+        "Incorrect: Manual retyping introduces drift and misses the automation benefit of shared slash commands."
+      ],
+      "keyPoints": [
+        "slash commands",
+        ".claude/commands",
+        "reuse"
+      ]
+    },
+    {
+      "id": "CCDV-F-S04-15",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Security and Safety",
+      "topics": [
+        "PII handling",
+        "Logging"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A healthcare-adjacent startup logs full Messages API requests and responses into a third-party observability tool to debug prompt quality. Which TWO safeguards align with strong data protection and least-exposure hygiene?",
+      "options": [
+        "Disable TLS encryption on internal log shippers to trim CPU overhead by 2%.",
+        "Share full unredacted JSON transcripts inside public Slack debugging channels.",
+        "Redact or tokenize sensitive PII fields before sending payloads to external log sinks.",
+        "Apply strict retention limits and role-based access control over stored trace logs.",
+        "Copy raw patient SSNs into `metadata.user_id` so support searches work faster."
+      ],
+      "correctIndices": [
+        2,
+        3
+      ],
+      "concept": "Observability traces often mirror sensitive user data; sanitize/redact PII before egress, enforce tight RBAC, minimize retention windows, and verify encrypted transport.",
+      "missingCheck": "Avoid passing raw sensitive identifiers inside `metadata.user_id` or unredacted debug logs sent to shared sinks.",
+      "optionRationales": [
+        "Incorrect: Disabling TLS exposes sensitive payloads to interception on internal networks.",
+        "Incorrect: Posting raw customer transcripts in public Slack creates severe privacy and compliance violations.",
+        "Correct: Redacting or tokenizing PII prior to logging keeps sensitive personal data out of third-party indexes.",
+        "Correct: Role-based access and short retention minimize exposure windows if an observability account is breached.",
+        "Incorrect: Storing raw SSNs in `metadata.user_id` spreads regulated identifiers across API logs unnecessarily."
+      ],
+      "keyPoints": [
+        "PII redaction",
+        "RBAC",
+        "trace hygiene"
+      ]
+    }
+  ]
+}

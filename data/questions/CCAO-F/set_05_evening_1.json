@@ -1,0 +1,641 @@
+{
+  "cert": "CCAO-F",
+  "setNumber": 5,
+  "title": "Deep Synthesis: Day 1 Evening",
+  "slot": "evening",
+  "day": 1,
+  "difficulty": "advanced",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCAO-F-S05-01",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Silent truncation",
+        "Batch completeness",
+        "Audit sampling"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A retail compliance team uploads a 95-row store safety checklist and asks Claude to list every failed item requiring urgent repair before Friday's audit. Claude returns a neat table of 18 failed items and declares 'All items reviewed.' Later, an inspector finds three additional failures buried near row 82. What evaluation control would have caught this miss?",
+      "options": [
+        "Asking Claude to use darker table borders and numbered bullet points so urgently failed repairs stand out more visually.",
+        "Trusting the phrase 'All items reviewed' whenever the returned table looks cleanly formatted and ends with a closing sentence.",
+        "Requiring row-count reconciliation—confirming total rows evaluated matches 95—plus batching long lists into smaller chunks.",
+        "Adding 'please be extremely careful' twice inside the prompt while still submitting all 95 checklist rows in a single pass."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Long tabular reviews can suffer silent omissions near the end of dense lists. Pairing batching with explicit row-count reconciliation (checking total reviewed, passed, and failed counts against 95) catches incomplete sweeps reliably.",
+      "missingCheck": "Trap: Accepting 'All items reviewed' at face value without verifying count reconciliation against the exact input row total.",
+      "optionRationales": [
+        "Incorrect: Visual styling changes improve aesthetics without verifying whether rows 75–95 were actually inspected.",
+        "Incorrect: Self-declared completion statements provide zero guarantee against silent late-row misses.",
+        "Correct: Reconciling exact row counts against the 95-row input and chunking batches systematically catches buried omissions.",
+        "Incorrect: Emphasizing 'careful' does not replace measurable completeness controls on dense tables."
+      ],
+      "keyPoints": [
+        "row reconciliation",
+        "silent omission",
+        "batching",
+        "completeness audit"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-02",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Citation laundering",
+        "Secondary sources",
+        "Due diligence"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A strategy manager asks Claude to summarize a competitive-landscape white paper. The white paper references a 2022 analyst report without listing full methodology, yet Claude formats a crisp footnote reading '(Industry Study, 2026)' attributing the statistic directly as current data. What subtle error must the manager catch?",
+      "options": [
+        "Citation drift and recency inflation, where a stale secondary reference was relabeled as a fresh primary source.",
+        "Font inconsistency between the footnote numeral and body paragraph that makes executive slides look slightly mismatched.",
+        "Overly cautious hedging language that obscures which rival software vendor holds the strongest brand awareness among buyers.",
+        "Missing table-of-contents hyperlinks inside the executive slide outline prepared ahead of the quarterly board meeting."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Citation drift occurs when summaries accidentally upgrade secondhand or older claims into fresh primary citations. High-rigor reviews trace key statistics back to the original primary source and publication year.",
+      "missingCheck": "Trap: Seeing a polished parenthetical citation with a recent year and assuming it points to primary current evidence rather than a mislabeled older reference.",
+      "optionRationales": [
+        "Correct: Relabeling an older secondary mention as a 2026 study creates citation drift and misleads strategic decisions.",
+        "Incorrect: Minor typography mismatch is purely cosmetic compared with falsified source freshness.",
+        "Incorrect: The flaw is overconfident freshness labeling, not overly cautious wording.",
+        "Incorrect: Missing slide hyperlinks do not explain an inaccurate publication year or misattributed source."
+      ],
+      "keyPoints": [
+        "citation drift",
+        "primary source",
+        "publication year",
+        "due diligence"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-03",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Error taxonomy",
+        "Feedback loop",
+        "Continuous QA"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A global customer-operations director runs monthly QA audits on 100 randomly sampled Claude-assisted support replies. Half of the defects are outdated pricing quotes and half are overly brief empathy closings. Which two targeted improvements directly fix those defect categories? (Select two.)",
+      "options": [
+        "Upgrade every single support ticket across all channels to Claude Fable 5.2 while leaving outdated pricing PDFs in Project knowledge.",
+        "Reduce the monthly QA audit sample from 100 tickets down to 5 easy FAQ tickets so defect counts drop visibly on dashboards.",
+        "Tell support agents to send replies slightly faster without reading closing paragraphs so average handle time improves.",
+        "Update and govern the Project pricing source files with clear effective dates and remove superseded rate sheets immediately.",
+        "Add two gold-standard empathetic closing examples and clear tone guidelines to the Project instructions for customer replies."
+      ],
+      "correctIndices": [
+        3,
+        4
+      ],
+      "concept": "Effective QA pairs root-cause diagnosis with matching fixes: factual staleness requires knowledge-base hygiene, while tone/empathy gaps require clearer instructions and concrete style examples—not blind model upgrades.",
+      "missingCheck": "Trap: Throwing a more expensive model at stale knowledge files or shrinking the audit sample to hide real defect rates.",
+      "optionRationales": [
+        "Incorrect: A stronger model cannot guess updated pricing if the attached knowledge sheet contains obsolete rates.",
+        "Incorrect: Shrinking the sample masks defects rather than fixing customer experience quality.",
+        "Incorrect: Skipping review speeds up handle time at the cost of lower accuracy and customer satisfaction.",
+        "Correct: Refreshing and dating pricing sources directly eliminates outdated-quote defects at the root.",
+        "Correct: Few-shot empathetic closing examples and tone rules directly elevate warmth and consistency."
+      ],
+      "keyPoints": [
+        "root-cause QA",
+        "knowledge vs prompt",
+        "defect taxonomy",
+        "targeted fix"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-04",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Multi-role handoff",
+        "Risk-based review",
+        "Procurement"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A multinational procurement department processes 200 supplier renewals monthly ranging from $3,000 office-supply orders to $4M cloud infrastructure contracts. Reviewing every AI-drafted summary with identical legal scrutiny stalls critical renewals. How should the team redesign human review?",
+      "options": [
+        "Route renewals through tiered risk gates—light buyer review for standard low-value renewals, full legal/finance review for high-value or non-standard terms.",
+        "Review low-risk renewals strictly with random once-a-year sampling while removing standard pricing checks from buyer templates.",
+        "Eliminate legal review across all renewals under $5M so every supplier contract closes within a single afternoon automatically.",
+        "Require the CFO and General Counsel to read every single $3,000 office-supply renewal summary word-for-word before purchase."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Risk-tiered review calibrates human oversight to contract value and clause deviation: standard low-dollar renewals move quickly with targeted checks, while high-value or non-standard contracts receive full expert scrutiny.",
+      "missingCheck": "Trap: Applying an all-or-nothing review posture—either rubber-stamping $4M contracts or bottlenecking legal on $3,000 supply orders.",
+      "optionRationales": [
+        "Correct: Risk-tiered checkpoints concentrate senior expert scrutiny where value and non-standard clauses carry real impact.",
+        "Incorrect: Skipping basic price checks on renewals lets unauthorized auto-escalations slip through unnoticed.",
+        "Incorrect: Removing legal review on multi-million-dollar renewals creates huge financial and regulatory exposure.",
+        "Incorrect: Escalating routine low-value supplies to executives wastes scarce bandwidth and stalls operations."
+      ],
+      "keyPoints": [
+        "risk-tiered review",
+        "procurement workflow",
+        "proportional oversight",
+        "clause deviation"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-05",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Connectors",
+        "Cross-tool conflict",
+        "Source hierarchy"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A sales operations workspace connects Claude to both a SharePoint policy folder and a ticketing wiki. An outdated refund rule still sits inside the wiki, while SharePoint contains the signed 2026 policy. Account managers get inconsistent refund answers depending on which Connector Claude checks first. What architectural fix resolves this?",
+      "options": [
+        "Add a third Connector linking to personal email drafts so Claude can take a majority vote across three separate refund sources.",
+        "Retire or update the conflicting wiki entry and document an explicit source-of-truth hierarchy inside shared Project instructions.",
+        "Instruct sales reps privately to keep asking the same refund question twice until the answer sounds generous enough for buyers.",
+        "Hide SharePoint from account managers temporarily while leaving the outdated ticketing wiki rule publicly editable by interns."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Connecting multiple workplace apps amplifies contradictions if stale copies remain active. Cleanly retiring duplicate outdated rules and declaring a clear source-of-truth hierarchy prevents inconsistent answers.",
+      "missingCheck": "Trap: Adding more Connectors on top of conflicting records instead of designating and maintaining a single authoritative source of truth.",
+      "optionRationales": [
+        "Incorrect: Majority voting against unverified email drafts can let stale rules outvote the official signed policy.",
+        "Correct: Cleaning the stale wiki copy and defining explicit source precedence eliminates conflicting Connector lookups.",
+        "Incorrect: Fishing for favorable wording ignores policy accuracy and creates unauthorized refund commitments.",
+        "Incorrect: Hiding the signed policy forces teams onto obsolete guidance and worsens customer disputes."
+      ],
+      "keyPoints": [
+        "source-of-truth hierarchy",
+        "conflicting Connectors",
+        "retire stale copies",
+        "governance"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-06",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "AI readiness",
+        "Workflow redesign",
+        "Change leadership"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A healthcare revenue-cycle VP is redesigning prior-authorization appeal drafting with Claude across 45 specialists. Which three design choices reflect mature, defensible enterprise workflow integration? (Select three.)",
+      "options": [
+        "Permit staff to photograph patient charts on personal phones and upload them to free consumer chat accounts during peak weeks.",
+        "Remove appeal outcome tracking so specialists cannot compare approved versus denied payer responses over subsequent quarters.",
+        "Map exact required clinical evidence inputs upfront and flag missing physician notes instead of letting Claude guess details.",
+        "Run a phased shadow-mode evaluation comparing Claude-drafted appeals against historical overturn rates before broad rollout.",
+        "Keep a clear audit log showing which approved templates, source docs, and reviewer sign-offs produced each submitted appeal.",
+        "Allow specialists to submit drafted appeals to insurers directly with zero nurse or specialist accuracy sign-off."
+      ],
+      "correctIndices": [
+        2,
+        3,
+        4
+      ],
+      "concept": "Enterprise workflow maturity combines structured inputs with gap-flagging, traceable audit trails, and phased shadow-mode benchmarking—never unreviewed submissions or shadow-IT workarounds.",
+      "missingCheck": "Trap: Accelerating drafting speed while skipping missing-evidence flags, audit logs, or shadow-mode comparison before full rollout.",
+      "optionRationales": [
+        "Incorrect: Personal phones and consumer accounts violate healthcare privacy safeguards severely.",
+        "Incorrect: Dropping outcome tracking eliminates visibility into whether appeals actually succeed.",
+        "Correct: Explicit gap flags prevent fabricated clinical justifications in insurer appeals.",
+        "Correct: Shadow-mode benchmarking validates quality and overturn performance before committing full team volume.",
+        "Correct: Traceable audit logs document accountability and template versions for regulatory and payer audits.",
+        "Incorrect: Unreviewed clinical appeal submissions risk denials, compliance breaches, and patient harm."
+      ],
+      "keyPoints": [
+        "shadow mode",
+        "audit trail",
+        "evidence gap flag",
+        "enterprise workflow"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-07",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Data residency",
+        "Cross-border compliance",
+        "Enterprise controls"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A European manufacturing firm's German HR team wants to pilot Claude for summarizing local employee-survey themes under strict works-council and GDPR rules. A U.S. manager casually tells them to log into the U.S. marketing team's shared seat immediately. What governance checkpoint is being skipped?",
+      "options": [
+        "Checking whether the marketing team's logo theme matches the German plant's annual safety-day banner colors before login.",
+        "Asking the marketing manager verbally whether the shared password feels complex enough for occasional German HR uploads.",
+        "Confirming that German employee survey comments are translated into informal English slang before pasting into the shared seat.",
+        "Confirming regional data-processing terms, cross-border transfer approvals, works-council sign-off, and role-segregated workspace access."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Regional privacy frameworks (such as GDPR and local works-council agreements) require formal legal/privacy review, approved workspace residency/transfer terms, and isolated role access—never credential sharing across regions.",
+      "missingCheck": "Trap: Sharing another region's marketing login casually instead of completing formal GDPR, works-council, and role-segregation approvals.",
+      "optionRationales": [
+        "Incorrect: Visual banner colors are unrelated to privacy compliance or labor-council governance.",
+        "Incorrect: Sharing a single password across teams violates basic access control and auditability standards.",
+        "Incorrect: Translating employee comments does not remove personal data obligations or works-council duties.",
+        "Correct: Legal transfer terms, works-council review, and separate role access are mandatory before processing European employee data."
+      ],
+      "keyPoints": [
+        "GDPR",
+        "works council",
+        "cross-border terms",
+        "no shared logins"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-08",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Shadow AI",
+        "Risk management",
+        "Enablement"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An internal survey reveals 35% of analysts paste work spreadsheets into unapproved personal AI tools because the company's official workspace has strict setup delays and unclear guidelines. What leadership response actually reduces shadow-AI risk sustainably?",
+      "options": [
+        "Ignore the survey results silently so leadership avoids admitting that employees bypassed corporate procurement approvals.",
+        "Collect every analyst's personal login password so IT can occasionally browse unapproved consumer chat histories manually.",
+        "Pair clear acceptable-use policies with fast access to the governed enterprise workspace, practical training, and quick safe templates.",
+        "Issue a threatening memo banning all AI tools permanently with zero approved workspace alternative for daily analyst tasks."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Prohibitions alone drive shadow AI underground. The strongest risk-reduction strategy combines clear policy boundaries with frictionless access to a governed, approved enterprise workspace and practical training.",
+      "missingCheck": "Trap: Responding to shadow AI purely with punitive bans while leaving employees without a fast, governed alternative.",
+      "optionRationales": [
+        "Incorrect: Ignoring known data exposure leaves confidential spreadsheets flowing outside security oversight.",
+        "Incorrect: Demanding personal account passwords violates employee privacy and fails to secure corporate data.",
+        "Correct: Governed access, clear guardrails, and enablement templates remove the friction that causes shadow-AI workarounds.",
+        "Incorrect: Blanket bans without practical tools typically push analysts to keep using unapproved tools secretly."
+      ],
+      "keyPoints": [
+        "shadow AI",
+        "governed alternative",
+        "enablement",
+        "policy plus access"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-09",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Indirect injection defense",
+        "Connector safety",
+        "Action approval"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A finance operations lead allows Claude to read incoming vendor emails via an approved Connector to flag invoice discrepancies. Because external emails are untrusted inputs, which two safeguards protect the team against malicious instructions hidden inside emails? (Select two.)",
+      "options": [
+        "Require explicit human confirmation before any external email triggers payment edits, vendor bank changes, or outbound replies.",
+        "Turn off spam filtering entirely so Claude reads every suspicious phishing email first before security screening runs.",
+        "Paste raw attachments containing macro scripts into additional shared finance Projects so every teammate sees identical warnings.",
+        "Instruct the assistant to execute urgent wire-transfer requests automatically whenever an email subject line includes 'CEO APPROVED.'",
+        "Restrict the email Connector to read-and-summarize scope rather than granting automated write or funds-release capabilities."
+      ],
+      "correctIndices": [
+        0,
+        4
+      ],
+      "concept": "Defense in depth against indirect prompt injection assumes untrusted external content may contain manipulative directives. Limiting Connectors to read-only scope and requiring human confirmation for impactful actions stops hijacked workflows.",
+      "missingCheck": "Trap: Allowing untrusted external emails to trigger automated financial writes or outbound replies without human approval.",
+      "optionRationales": [
+        "Correct: Human confirmation blocks fraudulent or injected instructions from altering vendor banking details or payments.",
+        "Incorrect: Disabling spam and security screening weakens layered email defenses unnecessarily.",
+        "Incorrect: Spreading suspicious attachments across shared Projects increases exposure instead of containing risk.",
+        "Incorrect: Urgent subject lines are classic social-engineering and injection triggers that must never bypass controls.",
+        "Correct: Read-only Connector scoping limits blast radius if an incoming message attempts prompt injection."
+      ],
+      "keyPoints": [
+        "defense in depth",
+        "read-only scope",
+        "human confirmation",
+        "untrusted email"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-10",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Reasoning scaffold",
+        "Evidence-first prompting",
+        "Policy conflict"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A banking compliance analyst asks Claude whether a complex commercial loan renewal violates three overlapping internal lending limits. When prompted for an immediate Yes/No verdict, Claude gets tricky exceptions wrong. Which prompting structure improves accuracy most?",
+      "options": [
+        "Remove the written exceptions from all three lending limits so the prompt appears shorter and easier for quick scanning.",
+        "Ask Claude to output only a single bold word—YES or NO—with zero explanation so reading time drops below five seconds.",
+        "Tell Claude to assume a violation exists unless the renewal borrower has banked with the firm for over ten straight years.",
+        "Ask Claude to list each lending limit, extract the renewal's exact terms with quotes, test each rule separately, then conclude."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Evidence-first, step-by-step evaluation forces the model to check each policy clause and exception explicitly against cited facts before reaching a verdict—dramatically lowering hasty Yes/No mistakes.",
+      "missingCheck": "Trap: Demanding an instant bare 'Yes/No' verdict on multi-rule compliance checks skips intermediate exception verification.",
+      "optionRationales": [
+        "Incorrect: Deleting exceptions produces legally invalid compliance conclusions.",
+        "Incorrect: Bare Yes/No outputs hide reasoning flaws and prevent the analyst from verifying exception handling.",
+        "Incorrect: Inventing an arbitrary 10-year tenure rule distorts actual credit policy criteria.",
+        "Correct: Checking each rule separately against quoted renewal terms before concluding catches subtle carve-outs and overlaps."
+      ],
+      "keyPoints": [
+        "evidence-first",
+        "rule-by-rule check",
+        "no bare verdict",
+        "exception handling"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-11",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Dual-draft synthesis",
+        "Decision framing",
+        "Executive alignment"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A COO must decide between keeping customer support in-house or outsourcing Tier 1 tickets to a regional partner. Earlier prompts gave a slanted memo favoring whichever option was named first. How should the prompt be redesigned for fair executive comparison?",
+      "options": [
+        "Write two separate leading prompts praising outsourcing loudly in both threads, then merge both paragraphs into one final deck.",
+        "Ask Claude to guess which option a Fortune 500 board prefers globally without sharing any internal ticket cost data.",
+        "Specify identical evaluation dimensions for both options—cost, SLA control, ramp speed, brand risk, reversibility—plus steel-man cases for each.",
+        "Delete the internal hiring timeline constraints so neither support model encounters messy operational downside assumptions."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Symmetric comparison frameworks prevent order bias and framing skew. Requiring identical scoring dimensions and strong steel-man arguments for every option produces balanced executive decision memos.",
+      "missingCheck": "Trap: Asking open-ended 'should we do X or Y' without symmetric criteria invites order bias and superficial tradeoffs.",
+      "optionRationales": [
+        "Incorrect: Leading prompts amplify confirmation bias rather than delivering objective executive analysis.",
+        "Incorrect: Generic industry preferences ignore internal costs, SLA stakes, and brand differentiators.",
+        "Correct: Identical criteria and steel-man cases for both paths neutralize order bias and expose genuine tradeoffs.",
+        "Incorrect: Removing real timeline constraints creates an unrealistic comparison detached from execution risk."
+      ],
+      "keyPoints": [
+        "symmetric comparison",
+        "steel-man arguments",
+        "neutralize bias",
+        "executive memo"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-12",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Cost-latency portfolio",
+        "Enterprise governance",
+        "Model routing"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A VP of Business Operations sets department-wide guidance for choosing among Haiku 5.5, Sonnet 5.6, Opus 5.6, and Fable 5.2 across 180 staff. Which two portfolio policies optimize both budget and output quality? (Select two.)",
+      "options": [
+        "Define clear escalation criteria allowing Opus 5.6 or Fable 5.2 selectively for dense multi-doc analysis or critical verification.",
+        "Standardize everyday drafting, synthesis, and policy Q&A on Sonnet 5.6 while routing high-volume tagging/extraction to Haiku 5.5.",
+        "Mandate Haiku 5.5 for multi-year legal contract comparisons because lowest per-token cost automatically guarantees zero risk.",
+        "Lock every employee exclusively onto Fable 5.2 so nobody spends ten seconds deciding whether a task needs deep reasoning.",
+        "Let teams ignore monthly usage patterns entirely since token pricing differences across tiers are virtually zero at scale."
+      ],
+      "correctIndices": [
+        0,
+        1
+      ],
+      "concept": "Smart organizational model governance sets sensible economical defaults (Haiku 5.5 for bulk simple tasks, Sonnet 5.6 for daily knowledge work) paired with clear escalation paths to Opus 5.6 or Fable 5.2 when complexity truly demands it.",
+      "missingCheck": "Trap: Using a single rigid tier policy across wildly different business tasks—overpaying on simple tagging or under-powering critical reviews.",
+      "optionRationales": [
+        "Correct: Explicit escalation guidelines unlock Opus 5.6 and Fable 5.2 selectively where complexity genuinely pays off.",
+        "Correct: Matching Haiku 5.5 to high-volume simple work and Sonnet 5.6 to daily drafting keeps quality high and spend disciplined.",
+        "Incorrect: Under-powering dense legal comparisons increases missed nuances and downstream liability risk.",
+        "Incorrect: Defaulting 180 staff to Fable 5.2 inflates cost dramatically on routine tasks with minimal quality benefit.",
+        "Incorrect: Cost differentials between Haiku and premium tiers multiply substantially across 180 active employees."
+      ],
+      "keyPoints": [
+        "model portfolio",
+        "escalation policy",
+        "Haiku/Sonnet default",
+        "Opus/Fable selective"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-13",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Context degradation",
+        "Long PDFs",
+        "Chunking strategy"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An insurance claims director uploads a 220-page multi-year claim file covering emails, adjuster photos, invoices, and riders into one chat expecting a complete chronological timeline. Key middle-year adjuster notes get skipped silently. Why does chunking by year outperform a single dump?",
+      "options": [
+        "Chunking into smaller yearly batches preserves focus on dense middle records and lets the director verify each year's totals before merging.",
+        "Yearly chunks force Claude to skip invoicing errors entirely so final chronological summaries stay short enough for email.",
+        "Uploading 220 pages triggers an automatic random deletion of every page numbered between 80 and 150 to keep chats neat.",
+        "Splitting files into yearly batches automatically removes handwritten adjuster notes and photo timestamps across the claim."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Very long, noisy documents dilute attention across middle sections. Chunking logically (such as by year or claim phase) with a verified summary per chunk yields far more complete final timelines.",
+      "missingCheck": "Trap: Dumping hundreds of mixed-format pages into one pass and assuming middle-document details receive equal scrutiny.",
+      "optionRationales": [
+        "Correct: Logical chunking keeps each sweep focused and verifiable before assembling the master multi-year timeline.",
+        "Incorrect: Good chunking surfaces invoice discrepancies instead of hiding them.",
+        "Incorrect: Pages are not randomly deleted; dense context simply dilutes attention and increases omission risk.",
+        "Incorrect: Proper chunking preserves notes and timestamps rather than stripping them out."
+      ],
+      "keyPoints": [
+        "chunking strategy",
+        "middle-document loss",
+        "verify per batch",
+        "chronological timeline"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-14",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Offboarding",
+        "Access revocation",
+        "Shared ownership"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A senior marketing operations manager who created six critical department Projects and maintained all shared style guides announces she is leaving in two weeks. What knowledge-management transition should happen before her last day?",
+      "options": [
+        "Wait until three months after her departure to check whether teammates can still open the six shared Projects or update files.",
+        "Transfer ownership of all six Projects to designated backups, audit active Connectors, and document update schedules before exit.",
+        "Ask her to email all Project instructions and confidential brand files to her personal Gmail account in case future questions arise.",
+        "Delete all six Projects completely on her exit date so the incoming replacement rebuilds every team guideline from scratch."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Continuity governance requires shared ownership rather than single-person dependency. Transferring Project ownership, reviewing Connector access, and documenting maintenance cadences prevents orphaned assets and broken workflows.",
+      "missingCheck": "Trap: Treating Projects and Connectors as personal setups until the creator departs and critical team knowledge becomes orphaned.",
+      "optionRationales": [
+        "Incorrect: Waiting months after departure risks locked assets, stale rules, and stalled campaign operations.",
+        "Correct: Proactive ownership transfer, Connector audits, and documented cadences ensure seamless team continuity.",
+        "Incorrect: Emailing confidential corporate assets to personal accounts violates offboarding and data-protection rules.",
+        "Incorrect: Deleting functioning Projects destroys institutional knowledge and forces avoidable rework."
+      ],
+      "keyPoints": [
+        "offboarding",
+        "transfer ownership",
+        "Connector audit",
+        "continuity"
+      ]
+    },
+    {
+      "id": "CCAO-F-S05-15",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Instruction bloat",
+        "Maintainability",
+        "Project tuning"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Over nine months, a team pasted 14 pages of overlapping rules, one-off corrections, and contradicting preferences into one Project's custom instructions. Outputs now feel erratic and frequently violate core style rules. What cleanup restores reliable performance?",
+      "options": [
+        "Leave all 14 pages intact and instruct every teammate to start each chat by apologizing politely for any conflicting guidelines.",
+        "Copy the entire 14-page rule blob into personal user memory too so contradictory instructions apply inside unrelated chats.",
+        "Distill instructions into concise, non-contradictory core rules, move detailed reference material to Project files, and remove one-off patches.",
+        "Double the custom instructions to 28 pages by repeating every core style rule three times in bold uppercase lettering."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Instruction bloat creates contradictions that dilute priority. Keep custom instructions crisp and focused on enduring behavioral rules, while placing rich reference manuals or examples cleanly inside Project knowledge files.",
+      "missingCheck": "Trap: Treating custom instructions like an append-only dump for every historical chat complaint instead of pruning and structuring periodically.",
+      "optionRationales": [
+        "Incorrect: Polite chat framing does not resolve conflicting persistent instruction layers.",
+        "Incorrect: Copying bloated rules into personal memory spreads inconsistency across every unrelated task.",
+        "Correct: Pruning to crisp non-contradictory rules and separating reference files restores consistent, predictable behavior.",
+        "Incorrect: Repeating rules in all caps adds more bloat without eliminating underlying contradictions."
+      ],
+      "keyPoints": [
+        "instruction bloat",
+        "prune rules",
+        "separate reference docs",
+        "consistency"
+      ]
+    }
+  ]
+}

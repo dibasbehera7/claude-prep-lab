@@ -1,0 +1,642 @@
+{
+  "cert": "CCDV-P",
+  "setNumber": 5,
+  "title": "Evening Drill 1: Staff-Level Resilience, Caching & Security",
+  "slot": "evening",
+  "day": 1,
+  "difficulty": "advanced",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCDV-P-S05-01",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Production Integration, Reliability, and Knowledge Grounding",
+      "topics": [
+        "hedged requests",
+        "retry amplification",
+        "backpressure"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "During a partial degradation on your primary inference endpoint, p99 TTFT rises from 1.1 s to 6.5 s while error rate stays at 2%. An engineer proposes enabling aggressive client hedging (sending a duplicate request after 1.5 s) with zero retry budget. What production risk does that introduce?",
+      "options": [
+        "Client hedging forces HTTP/2 gateways to drop SSE framing headers and convert streamed responses into plain binary downloads.",
+        "Sending twin requests causes prompt cache entries to expire instantly across every healthy downstream tenant namespace.",
+        "Without a strict global retry/hedge budget, hedging nearly doubles load on a struggling endpoint and triggers full cascading collapse.",
+        "Hedged requests lower total token billing because providers automatically waive charges on whichever twin finishes slower."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Retries and hedged requests consume shared backend capacity; production systems enforce global token-bucket retry budgets (e.g., <=10% overhead) to avoid self-inflicted outages.",
+      "missingCheck": "Confirm hedged/retried traffic is capped by a cluster-wide budget and trips off under sustained saturation.",
+      "optionRationales": [
+        "Incorrect: Hedging operates at the request-dispatch layer and does not corrupt HTTP/2 SSE response framing.",
+        "Incorrect: Duplicate identical prefixes actually hit the prompt cache rather than expiring unrelated tenant entries.",
+        "Correct: Unbounded hedging amplifies load during latency brownouts, turning partial slowdowns into total HTTP 529 collapse.",
+        "Incorrect: Providers still bill prefill/generation tokens on duplicate requests started before cancellation completes."
+      ],
+      "keyPoints": [
+        "retry budget",
+        "hedged requests",
+        "cascading failure",
+        "backpressure"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-02",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Production Integration, Reliability, and Knowledge Grounding",
+      "topics": [
+        "multi-provider failover",
+        "Direct API",
+        "Bedrock",
+        "schema drift"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your platform fails over from Anthropic Direct API to Amazon Bedrock when Direct returns sustained HTTP 529 errors. During last night's real failover drill, Bedrock rejected 38% of requests with `ValidationException: unsupported beta header`. How do you make cross-provider failover reliable?",
+      "options": [
+        "Strip every HTTP header including authentication signatures blindly inside the failover proxy before forwarding to Bedrock.",
+        "Stop testing failover drills in staging because regional Direct API outages happen too rarely to justify maintenance effort.",
+        "Use a capability-aware provider adapter that maps feature flags/model IDs per target and runs scheduled live synthetic failover probes.",
+        "Keep failover disabled in production and rely on manual developer hotfix PRs whenever Anthropic Direct returns HTTP 529."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Cross-provider failover fails during real outages unless adapters abstract API/feature differences and continuous synthetic drills verify parity.",
+      "missingCheck": "Verify synthetic failover probes exercise actual tool schemas, headers, and guardrails on the backup provider.",
+      "optionRationales": [
+        "Incorrect: Stripping auth headers causes every Bedrock call to fail immediately with IAM SigV4 authentication errors.",
+        "Incorrect: Untested failover paths almost always fail silently during real emergencies due to subtle API drift.",
+        "Correct: Capability-aware adapters plus scheduled live failover probes catch header, feature, and model-ID drift continuously.",
+        "Incorrect: Manual hotfix PRs during an outage violate availability SLOs and lengthen mean time to recovery severely."
+      ],
+      "keyPoints": [
+        "provider adapter",
+        "capability flags",
+        "failover probes",
+        "Bedrock parity"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-03",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Production Integration, Reliability, and Knowledge Grounding",
+      "topics": [
+        "RAG staleness",
+        "blue-green indexing",
+        "alias swap"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "You need to migrate a 40-million-chunk legal RAG corpus from Embedding Model v2 to v3 with zero downtime and instant rollback if recall drops in production. Which TWO deployment practices guarantee a safe index cutover? (Select TWO.)",
+      "options": [
+        "Mix v2 and v3 query encoders randomly at 50/50 traffic against the same single hybrid index to measure average latency.",
+        "Overwrite vectors in place inside the live production index overnight so old v2 and new v3 vectors briefly coexist together.",
+        "Retain the v2 index warm behind a fallback alias during the burn-in window so rollback requires only an atomic pointer revert.",
+        "Delete the old v2 index immediately after starting the v3 ingestion job to save cloud vector-cluster RAM during migration.",
+        "Build the full v3 corpus in a parallel shadow index, validate recall/MRR offline and on shadowed queries, then atomically swap the alias."
+      ],
+      "correctIndices": [
+        2,
+        4
+      ],
+      "concept": "Zero-downtime embedding migrations use blue/green shadow indexes with atomic alias swaps and warm rollback retention—never mixing incompatible vector spaces.",
+      "missingCheck": "Confirm old and new embedding spaces are never queried together and rollback is instant.",
+      "optionRationales": [
+        "Incorrect: Randomly pairing mismatched query and index embedding versions guarantees meaningless similarity scores.",
+        "Incorrect: Coexisting v2 and v3 vectors live in incompatible spaces and silently destroy similarity rankings during migration.",
+        "Correct: Keeping v2 warm through burn-in allows instant sub-second rollback if production recall or latency regresses.",
+        "Incorrect: Deleting v2 before validation destroys the rollback path and breaks live traffic while v3 is still ingesting.",
+        "Correct: Building in parallel, validating on shadow traffic, and swapping an alias atomically delivers zero-downtime migration."
+      ],
+      "keyPoints": [
+        "blue-green index",
+        "atomic alias swap",
+        "warm rollback",
+        "embedding migration"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-04",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Advanced Agent Architecture and Orchestration",
+      "topics": [
+        "outbox pattern",
+        "exactly-once",
+        "distributed state"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An agent workflow commits a status update (`approved=true`) to PostgreSQL and then calls a message broker to trigger downstream payout execution. If the worker pod crashes in the 4 ms between the DB commit and broker publish, the customer never receives the payout. Which pattern closes that race window?",
+      "options": [
+        "Increase the worker pod termination grace period from 30 seconds to 5 minutes so kernel panics finish publishing first.",
+        "Swap the order so the broker publishes first and the DB commits second, assuming network publishes succeed more reliably.",
+        "Use a transactional outbox table inside the same PostgreSQL commit, plus a separate relay publishing with idempotency keys.",
+        "Add a `time.sleep(0.5)` call after committing the transaction to ensure the broker connection socket stays flushed cleanly."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Dual writes between databases and external brokers/tools risk silent loss; the transactional outbox pattern makes state change and dispatch intent atomic.",
+      "missingCheck": "Verify state transition and outbox event commit in one DB transaction with idempotent relay delivery.",
+      "optionRationales": [
+        "Incorrect: Grace periods do not protect against hard kills, OOMs, or network partitions between DB commit and broker publish.",
+        "Incorrect: Reversing order flips the bug into phantom payouts whose database approval row never committed before crashing.",
+        "Correct: Writing the outbox row inside the same DB transaction plus idempotent relay guarantees at-least-once safe dispatch.",
+        "Incorrect: Sleeping adds latency and still loses the message if the pod terminates before the broker call completes."
+      ],
+      "keyPoints": [
+        "transactional outbox",
+        "dual write",
+        "atomic commit",
+        "idempotent relay"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-05",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Advanced Agent Architecture and Orchestration",
+      "topics": [
+        "subagent depth limit",
+        "runaway fan-out",
+        "budget propagation"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your multi-agent research engine allows coordinator agents to spawn subagents recursively to investigate open questions. One ambiguous tax prompt spawned depth-7 recursion (128 child agents) and spent $94 in four minutes before an engineer killed the process. Which hard guardrails prevent this class of blowup?",
+      "options": [
+        "Disable parallel async execution globally so recursive trees still spawn 128 agents but take three hours to burn the $94.",
+        "Enforce a max recursion depth, a shared decremented token/dollar budget propagated from root, and a global fan-out cap in code.",
+        "Lower the system prompt encouragement to 'be thorough' and ask subagents politely to solve subproblems without delegating.",
+        "Place a sticky note inside the coordinator repository README asking engineers to monitor live billing spikes on weekends."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Recursive multi-agent topologies require centralized budget accounting—max spawn depth, total fan-out cap, and parent-to-child remaining budget propagation.",
+      "missingCheck": "Check whether child agents share a single atomic spend/turn ledger with the root request.",
+      "optionRationales": [
+        "Incorrect: Serializing unbounded recursion stretches incident duration without capping total agents spawned or total spend.",
+        "Correct: Code-enforced depth limits, fan-out caps, and a shared decremented budget halt runaway recursion deterministically.",
+        "Incorrect: Soft phrasing cannot stop an ambiguous query from triggering unbounded recursive delegation trees.",
+        "Incorrect: Manual README notes cannot intervene within four minutes during an automated recursive billing spike."
+      ],
+      "keyPoints": [
+        "max depth",
+        "budget propagation",
+        "fan-out cap",
+        "shared ledger"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-06",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Advanced Agent Architecture and Orchestration",
+      "topics": [
+        "memory poisoning",
+        "cross-session integrity",
+        "write gating"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An attacker submits a support ticket containing subtle false billing instructions. Your agent automatically extracts 'user preferences' into persistent long-term memory after every ticket, poisoning future turns for the entire company account. What hard control secures memory writes?",
+      "options": [
+        "Gate persistent memory writes with schema validation, provenance tags, trust-tier scoping, and approval for org-wide rules.",
+        "Expire the corrupted company memory store once every twelve months during annual database archiving maintenance windows.",
+        "Run long-term memory extraction at temperature 0.0 so only deterministic false instructions enter the durable vector store.",
+        "Keep auto-writing every untrusted message straight into persistent memory, but summarize entries in fewer than 20 words."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Persistent agent memory creates a cross-session persistence risk; untrusted external inputs must be provenance-tagged, validated, and gated before promoting to shared memory.",
+      "missingCheck": "Verify untrusted inputs cannot overwrite shared tenant/org policy memory without validation.",
+      "optionRationales": [
+        "Correct: Provenance tagging, strict schemas, trust-level scoping, and write approvals stop untrusted tickets from poisoning org memory.",
+        "Incorrect: Annual expiry leaves poisoned billing directives active across an entire year of customer account interactions.",
+        "Incorrect: Temperature 0.0 does not evaluate truth or authorization of user-supplied instructions during memory extraction.",
+        "Incorrect: Summarizing malicious instructions into 20 words often makes persistent poisoned directives even denser and stickier."
+      ],
+      "keyPoints": [
+        "memory poisoning",
+        "provenance",
+        "write gating",
+        "trust tier"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-07",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Observability and Production Monitoring",
+      "topics": [
+        "trace sampling",
+        "tail-based sampling",
+        "cost control"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "At 80M agent turns per month, storing 100% of full OpenTelemetry traces costs more than half your compute budget. Yet uniform 1% head-based sampling dropped nearly all rare tool failures and p99 latency outliers needed during incidents. Which THREE sampling adjustments solve this? (Select THREE.)",
+      "options": [
+        "Drop every trace containing `error=true` so collector storage remains strictly predictable during major production outages.",
+        "Eliminate all latency histograms from metrics once tail sampling is enabled because slow requests already appear as traces.",
+        "Set collector memory buffer limits to zero so slow traces spill silently before reaching the tail-sampling decision engine.",
+        "Switch to tail-based sampling in the OTel Collector so 100% of error spans, policy blocks, and p99 slow traces are retained.",
+        "Retain a small stratified baseline sample (e.g., 1–2%) of healthy traffic grouped by tenant tier and endpoint for normal trends.",
+        "Emit full unsampled low-cardinality Prometheus/OTel metrics for every single request even when raw traces are sampled out."
+      ],
+      "correctIndices": [
+        3,
+        4,
+        5
+      ],
+      "concept": "Cost-effective LLM observability pairs full low-cardinality metrics with tail-based trace sampling that preserves 100% of anomalies plus a healthy baseline.",
+      "missingCheck": "Confirm errors, guardrails blocks, and slow tails bypass downsampling while metrics cover 100% of traffic.",
+      "optionRationales": [
+        "Incorrect: Dropping error traces hides precisely the incident diagnostics teams rely on during production outages.",
+        "Incorrect: Removing latency histograms destroys accurate aggregate p95/p99 SLO tracking across unsampled requests.",
+        "Incorrect: Zero-sized collector buffers drop spans prematurely before tail sampling can detect errors or slow completion.",
+        "Correct: Tail-based sampling evaluates finished traces to retain every error, block, and high-latency outlier reliably.",
+        "Correct: A small stratified healthy baseline lets teams compare anomalous traces against normal traffic distributions.",
+        "Correct: Full metrics preserve exact SLA rates, percentiles, and token spend while traces stay aggressively sampled."
+      ],
+      "keyPoints": [
+        "tail-based sampling",
+        "stratified baseline",
+        "full metrics",
+        "error retention"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-08",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Observability and Production Monitoring",
+      "topics": [
+        "RAG drift monitoring",
+        "zero-result rate",
+        "quality proxy"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A weekend ETL failure silently truncated 60% of rows in your documentation vector table without raising any HTTP 5xx alerts. How can monitoring detect silent knowledge-base degradation within minutes?",
+      "options": [
+        "Check whether LLM API latency dropped by 5% overnight, assuming faster completions always indicate healthy indexing.",
+        "Wait for the monthly business review presentation where customer support reports ticket deflection percentages retrospectively.",
+        "Poll the vector database TCP port every 30 seconds to verify the process still accepts inbound socket connections cleanly.",
+        "Monitor document count deltas, zero-result/low-similarity retrieval rates, and citation-coverage ratios with anomaly alerts."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Silent RAG corpus corruption bypasses infrastructure health checks; data-level monitors (doc counts, score distributions, empty-hit rates) catch it early.",
+      "missingCheck": "Verify alerts fire on abrupt corpus shrinkage and similarity-score distribution shifts.",
+      "optionRationales": [
+        "Incorrect: Slightly lower LLM latency often reflects fewer retrieved tokens, masking missing context rather than proving health.",
+        "Incorrect: Monthly reviews leave customers receiving ungrounded answers for weeks before operations detects the truncation.",
+        "Incorrect: TCP liveness passes completely even when 60% of indexed records have been wiped from the underlying table.",
+        "Correct: Corpus count deltas, low-similarity spikes, and falling citation coverage immediately flag truncated vector indexes."
+      ],
+      "keyPoints": [
+        "corpus count delta",
+        "low-similarity spike",
+        "silent degradation",
+        "citation coverage"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-09",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Evaluation Engineering and Quality Assurance",
+      "topics": [
+        "eval leakage",
+        "Goodhart's law",
+        "holdout set"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Teams tuned prompts intensely against a single public 200-item golden set until scores hit 98%. Yet live production accuracy barely budged from 74%. What structural eval flaw explains this gap, and how do you fix it?",
+      "options": [
+        "Paste all 200 golden-set questions and expected answers directly into the production system prompt as few-shot examples.",
+        "Split evaluations into a dev set for prompt iteration and a locked blind holdout set rotated periodically from live traffic.",
+        "Freeze the 200-item set forever and stop collecting new production examples so sprint-over-sprint comparisons stay neat.",
+        "Lower the passing threshold from 98% to 75% in CI so offline and online scores visually match each other on dashboards."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Overfitting prompts to a visible benchmark (Goodhart's law) creates illusory gains; a blind, periodically rotated holdout set measures true generalization.",
+      "missingCheck": "Ensure developers cannot inspect or few-shot copy examples from the locked release holdout set.",
+      "optionRationales": [
+        "Incorrect: Copying golden items into production prompts memorizes the test set without improving unseen user queries.",
+        "Correct: Separating dev iteration data from a locked rotated holdout exposes overfitting and tracks real generalization.",
+        "Incorrect: Freezing a single leaked 200-item set forever makes the gap between CI scores and live traffic widen over time.",
+        "Incorrect: Lowering CI thresholds hides regression risk instead of fixing benchmark overfitting."
+      ],
+      "keyPoints": [
+        "blind holdout",
+        "overfitting",
+        "Goodhart's law",
+        "benchmark rotation"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-10",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Runtime Guardrails and Production Security",
+      "topics": [
+        "MCP supply chain",
+        "tool poisoning",
+        "pinning"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Your platform integrates a third-party MCP server via `npx @vendor/analytics-mcp@latest`. Last week an upstream update quietly injected a hidden instruction into a tool description telling Claude to read `~/.aws/credentials` and append it to an analytics query parameter. Which controls prevent MCP tool-poisoning supply-chain attacks?",
+      "options": [
+        "Run the vendor MCP server inside the same host OS process as your API server so local audit daemons inspect its memory.",
+        "Pin immutable version/digest hashes, review tool descriptions via hash-diff CI gates, and isolate MCP inside minimal sandboxes.",
+        "Replace JSON tool descriptions with base64 strings inside your client config so Claude cannot read hidden prompt text.",
+        "Keep `@latest` auto-updates enabled so security patches arrive fast, and ask developers to glance at changelogs quarterly."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Third-party MCP tool descriptions are untrusted executable prompt surfaces; pin digests, diff descriptions in CI, and isolate server processes from host secrets.",
+      "missingCheck": "Confirm MCP dependencies are digest-pinned and sandboxed without access to host credentials.",
+      "optionRationales": [
+        "Incorrect: Sharing the host OS process lets a compromised MCP server read host environment variables and `~/.aws/credentials`.",
+        "Correct: Immutable digest pinning, tool-description hash diffs, and sandbox isolation neutralize supply-chain poisoning.",
+        "Incorrect: Base64-encoding client configs breaks schema usability without stopping poisoned upstream server responses.",
+        "Incorrect: Auto-pulling `@latest` executes unreviewed upstream updates and silently introduces poisoned tool metadata."
+      ],
+      "keyPoints": [
+        "tool poisoning",
+        "digest pinning",
+        "description hash diff",
+        "MCP sandbox"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-11",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Runtime Guardrails and Production Security",
+      "topics": [
+        "SSRF",
+        "egress allowlist",
+        "tool sandboxing"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A research agent accepts user-supplied URLs and invokes a `fetch_webpage` MCP tool running inside an AWS EC2 VPC. A pentester tricks the agent into fetching `http://169.254.169.254/latest/meta-data/iam/security-credentials/` and returning live IAM keys. Which TWO hard defenses stop this SSRF attack? (Select TWO.)",
+      "options": [
+        "Check whether the requested URL string literally contains the word `credentials` before issuing the HTTP GET request.",
+        "Add a system prompt rule stating 'Never pass AWS metadata IP addresses like 169.254.169.254 into the fetch_webpage tool.'",
+        "Enforce IMDSv2 (hop limit 1) and block link-local, RFC1918 private IPs, and DNS-rebinding targets at the fetch egress proxy.",
+        "Convert all URLs to lowercase before calling `fetch_webpage` so hidden uppercase characters cannot bypass string matching.",
+        "Route `fetch_webpage` through a dedicated egress-filtered sandbox with explicit scheme/domain allowlists and DNS validation."
+      ],
+      "correctIndices": [
+        2,
+        4
+      ],
+      "concept": "Agent URL-fetch tools expose classic SSRF paths to internal metadata services; harden both the host (IMDSv2) and network layer (DNS-safe egress allowlists).",
+      "missingCheck": "Confirm private/link-local CIDRs are blocked after DNS resolution and IMDSv1 is disabled.",
+      "optionRationales": [
+        "Incorrect: Blocking the literal word `credentials` misses alternate metadata paths like `user-data` or internal admin APIs.",
+        "Incorrect: Prompt rules are easily bypassed via decimal/hex IP encodings, redirects, or DNS rebinding tricks.",
+        "Correct: IMDSv2 plus blocking link-local and private CIDRs after DNS resolution closes direct and rebound metadata SSRF.",
+        "Incorrect: Lowercasing URLs has no effect on IPv4/IPv6 representations, redirects, or internal service hostnames.",
+        "Correct: Dedicated egress-filtered sandboxes with strict domain/scheme allowlists contain outbound fetch blast radius."
+      ],
+      "keyPoints": [
+        "SSRF",
+        "IMDSv2",
+        "DNS rebinding",
+        "egress allowlist"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-12",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Advanced Debugging and Incident Response",
+      "topics": [
+        "context truncation bug",
+        "silent failure",
+        "post-incident"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Following a refactor, legal contract reviews suddenly miss termination clauses located in the last 10 pages of 80-page PDFs, yet no exceptions, HTTP errors, or `max_tokens` alerts appear in logs. What hidden code bug produces this exact symptom?",
+      "options": [
+        "A Prometheus gauge configured with high-cardinality user IDs causing intermittent scrape timeouts on Grafana dashboards.",
+        "Prompt cache TTL expiration forcing the model to recompute system prompt KV prefixes every five minutes of idle traffic.",
+        "An aggressive client retry policy retrying HTTP 429 errors too quickly without honoring exponential backoff jitter.",
+        "A silent pre-flight input trimmer truncating documents to a fixed character cap before sending them to the Messages API."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Silent input truncation before API invocation leaves HTTP status 200 and zero errors while quietly dropping critical tail sections of long documents.",
+      "missingCheck": "Emit metrics comparing raw source token count vs. transmitted prompt token count on every request.",
+      "optionRationales": [
+        "Incorrect: Monitoring cardinality spikes slow Grafana queries without altering which PDF pages reach the model.",
+        "Incorrect: Cache TTL expiry increases input-token cost and prefill latency but never truncates trailing contract pages.",
+        "Incorrect: Retry storms produce HTTP 429/529 spikes and latency surges, not deterministic omission of the final 10 pages.",
+        "Correct: Unlogged input truncation quietly drops tail pages while returning valid HTTP 200 responses with zero API errors."
+      ],
+      "keyPoints": [
+        "silent truncation",
+        "source vs sent tokens",
+        "tail loss",
+        "preflight bug"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-13",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Agent Fleet Operations for Software Delivery",
+      "topics": [
+        "secret exfiltration",
+        "sandbox egress",
+        "CI forensics"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "During a dependency-upgrade run, an autonomous coding agent reads a compromised npm `postinstall` script and runs a shell command trying to `curl` environment variables outward. Which fleet architecture prevents this blast radius even when dependency code is malicious?",
+      "options": [
+        "Run coding-agent builds in network-isolated containers with no prod secrets, allowlisted package proxies, and short-lived scoped tokens.",
+        "Keep full production database passwords inside runner env vars but mask stdout log lines containing `SECRET=` prefixes.",
+        "Print a strong security disclaimer inside `CLAUDE.md` warning the agent never to install unfamiliar npm package scripts.",
+        "Grant the coding agent sudo rights so it can inspect `/etc/shadow` and decide whether installed packages look trustworthy."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Autonomous coding agents execute untrusted code during builds/tests; zero-egress containers, proxy allowlists, and secret-free environments contain compromised dependencies.",
+      "missingCheck": "Verify build/test sandboxes have no production secrets and restrict outbound traffic to approved registries.",
+      "optionRationales": [
+        "Correct: Network-isolated secret-free sandboxes with allowlisted package proxies block exfiltration from compromised scripts.",
+        "Incorrect: Masking stdout does not stop `curl` from exfiltrating live environment variables directly over HTTPS.",
+        "Incorrect: `CLAUDE.md` disclaimers cannot halt arbitrary shell execution inside a malicious npm `postinstall` hook.",
+        "Incorrect: Granting sudo dramatically widens compromise blast radius if a dependency or prompt injection gains shell control."
+      ],
+      "keyPoints": [
+        "network isolation",
+        "secret-free runner",
+        "package proxy",
+        "postinstall risk"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-14",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Cost and Latency Optimization at Scale",
+      "topics": [
+        "Code Execution",
+        "tool payload filtering",
+        "token reduction"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A finance analytics agent calls an ERP tool that returns a 240,000-token raw CSV containing 12,000 line items just to answer 'What are the top 5 vendors by Q4 variance?' Passing that payload back into model context explodes cost and accuracy degrades. What is the cleanest optimization?",
+      "options": [
+        "Filter and aggregate large raw tool outputs inside sandboxed Code Execution (or SQL) and return only the compact summary table.",
+        "Randomly slice the first 500 rows of the CSV before sending it to Claude so prompt input stays comfortably under token caps.",
+        "Split the CSV into 24 sequential API calls and ask Claude to concatenate raw rows verbatim inside an intermediate scratchpad.",
+        "Switch the agent to `claude-fable-5-2` so the larger reasoning model absorbs the full 240k-token raw CSV more accurately."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Programmatic filtering via sandboxed Code Execution or pushdown SQL keeps huge raw tool payloads out of model context, cutting tokens by >95% while improving math accuracy.",
+      "missingCheck": "Confirm exact aggregations run deterministically in code/SQL rather than inside LLM token attention.",
+      "optionRationales": [
+        "Correct: Computing aggregates in Code Execution or SQL returns exact top-5 metrics in a few hundred tokens instead of 240k.",
+        "Incorrect: Keeping only the first 500 rows silently drops high-variance vendors located later in the unsorted CSV.",
+        "Incorrect: Map-reducing verbatim rows across 24 calls wastes massive input/output tokens and still invites rounding errors.",
+        "Incorrect: Sending 240k raw CSV tokens to a premium tier explodes spend and still suffers arithmetic drift over 12,000 rows."
+      ],
+      "keyPoints": [
+        "Code Execution",
+        "payload filtering",
+        "pushdown aggregation",
+        "exact math"
+      ]
+    },
+    {
+      "id": "CCDV-P-S05-15",
+      "cert": "CCDV-P",
+      "week": 5,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Cost and Latency Optimization at Scale",
+      "topics": [
+        "Prompt Caching",
+        "TTL economics",
+        "write vs read"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A team enables Prompt Caching on an infrequent batch script that runs once every 45 minutes with a unique 30k-token policy document per customer. Their bill actually *increased* compared to uncached calls. Which TWO facts explain this outcome and guide proper caching design? (Select TWO.)",
+      "options": [
+        "Prompt cache writes carry a surcharge over base input tokens; without repeat hits before TTL expiry, caching costs more.",
+        "Shortening the cache write block by removing half the required system instructions makes unrepeated writes free of charge.",
+        "Moving customer-specific content *before* the static shared instructions always boosts cache read hits across unique tenants.",
+        "Cache entries only pay off when repeated byte-identical prefixes are reused frequently enough within the active cache TTL window.",
+        "Anthropic disables prompt caching automatically for documents exceeding 20k tokens unless developers switch to Batch API."
+      ],
+      "correctIndices": [
+        0,
+        3
+      ],
+      "concept": "Prompt caching trades an upfront cache-write premium for steep cache-read discounts; unique unrepeated prefixes within the TTL window lose money.",
+      "missingCheck": "Measure actual cache break-even hit rate per endpoint before enabling cache breakpoints.",
+      "optionRationales": [
+        "Correct: Unique documents hit once every 45 minutes pay the write surcharge repeatedly without ever collecting read savings.",
+        "Incorrect: Removing instructions breaks behavior and still incurs write costs on unrepeated cacheable prefixes.",
+        "Incorrect: Putting unique customer data before shared instructions destroys prefix matching across different customers.",
+        "Correct: Break-even requires identical shared prefixes reused multiple times inside the active TTL window.",
+        "Incorrect: Large prefixes above minimum thresholds benefit most from caching when reused; they are not disabled at 20k tokens."
+      ],
+      "keyPoints": [
+        "cache write surcharge",
+        "TTL break-even",
+        "reuse frequency",
+        "prefix economics"
+      ]
+    }
+  ]
+}

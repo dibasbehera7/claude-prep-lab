@@ -1,0 +1,2947 @@
+{
+  "cert": "CCAO-F",
+  "setNumber": 7,
+  "title": "Full-Length Official-Weighted Mock Exam (70 Qs)",
+  "slot": "full_mock",
+  "day": 3,
+  "difficulty": "mixed",
+  "recommendedMinutes": 120,
+  "questions": [
+    {
+      "id": "CCAO-F-S07-01",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "beginner",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Source grounding",
+        "Publication dates",
+        "Regulatory claims"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A maritime freight compliance officer uploads a 2023 port emissions guideline and asks Claude whether a newly built methanol-fueled vessel qualifies for a 2026 docking rebate. Claude answers yes and cites Section 4.2 of the uploaded file. What is the most important check before submitting the rebate filing?",
+      "options": [
+        "Run the same question through a second chat window with the 2023 PDF attached to confirm that both answers cite Section 4.2 consistently.",
+        "Confirm that the 2023 guideline is still in effect and check current 2026 port authority bulletins for amendments affecting methanol vessels.",
+        "Ask Claude to rewrite its answer in a formal memo format that reproduces Section 4.2 word for word with bolded rebate percentages.",
+        "Accept the yes determination because the model grounded its citation in an uploaded official document rather than answering from memory."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Grounding in an uploaded document proves the claim matches that file, not that the file reflects current law or policy. Outdated source documents produce faithfully cited but operationally wrong conclusions.",
+      "missingCheck": "Trap: Accurate citation to an attached PDF does not verify whether newer amendments superseded that rule.",
+      "optionRationales": [
+        "Incorrect: Repeating the query against the same 2023 document only checks consistency with stale guidance, not current compliance.",
+        "Correct: Regulatory rebates change over time, so verifying the document's effective status against current 2026 authority bulletins is essential before filing.",
+        "Incorrect: Reformatting or quoting verbatim from an outdated PDF does not establish whether the rule still applies in 2026.",
+        "Incorrect: Grounding prevents fabricated citations from that file, but it cannot detect missing post-2023 regulatory updates."
+      ],
+      "keyPoints": [
+        "outdated source",
+        "2023 guideline",
+        "verify current amendments",
+        "rebate filing"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-02",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "beginner",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Human-in-the-loop",
+        "Publishing workflow",
+        "Editorial sign-off"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A book publishing house wants to speed up back-cover blurb drafting for 40 upcoming nonfiction titles while protecting author relationships and factual accuracy. Which workflow design best balances speed with accountability?",
+      "options": [
+        "Have Claude generate three draft blurb options from the approved manuscript brief, then require the acquiring editor and author to review and finalize copy.",
+        "Require authors to rewrite every blurb from scratch first and limit Claude solely to checking alphabetical order on the bibliography page.",
+        "Eliminate editor review for titles under 200 pages and spot-check one published Amazon listing per quarter after print runs finish.",
+        "Connect Claude directly to the distributor metadata feed so generated blurbs publish automatically whenever a manuscript PDF enters the folder."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "High-value business workflows use Claude for fast initial drafting and variation while keeping accountable human owners at the approval gate before external publication.",
+      "missingCheck": "Trap: Unreviewed auto-publishing risks factual errors and damaged author trust, while trivial-only usage forfeits real productivity gains.",
+      "optionRationales": [
+        "Correct: Multiple AI-generated starting points accelerate drafting while preserving editorial judgment and author consent before release.",
+        "Incorrect: Restricting Claude to bibliography alphabetizing ignores its core strength in iterative editorial drafting.",
+        "Incorrect: Reviewing after printing is too late to fix flawed back-cover copy on short books.",
+        "Incorrect: Auto-publishing unreviewed copy to distributors exposes the house to factual mistakes, spoilers, and contract disputes."
+      ],
+      "keyPoints": [
+        "draft options",
+        "editorial sign-off",
+        "author review",
+        "publishing workflow"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-03",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "beginner",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Confidentiality",
+        "Client data",
+        "Vendor demos"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A commercial architecture studio is preparing to demo a proposed Claude workflow to a prospective hospital client during a live sales pitch. What dataset should the studio load into the live demonstration?",
+      "options": [
+        "An employee's unredacted annual clinic visit spreadsheet pulled from a family member's medical portal for authenticity.",
+        "A confidential draft merger announcement saved inside the firm's internal strategy folder because it looks executive.",
+        "An active schematic brief from a competing hospital client with the building street address erased from the cover page.",
+        "A realistic synthetic floor-plan brief created specifically for the demo with fabricated room codes and fictional stakeholder names."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Live demonstrations and training workshops should use clearly labeled synthetic data so no client, patient, or internal confidential information is exposed in shared screens or recordings.",
+      "missingCheck": "Trap: Removing only a street address from another client's project still breaches confidentiality and leaves identifying clues.",
+      "optionRationales": [
+        "Incorrect: Uploading real medical portal records exposes sensitive health data without consent or legitimate purpose.",
+        "Incorrect: Internal merger drafts are restricted material that must never appear in external sales demos.",
+        "Incorrect: Showing another hospital's active brief—even minus an address—violates confidentiality obligations and destroys trust.",
+        "Correct: Synthetic data showcases real workflow capabilities convincingly without exposing client, patient, or corporate secrets."
+      ],
+      "keyPoints": [
+        "synthetic data",
+        "live demo",
+        "client confidentiality",
+        "sales pitch"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-04",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "beginner",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Audience specification",
+        "Tone control",
+        "Municipal comms"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A city water-utility spokesperson asks Claude to explain a scheduled overnight pipe replacement. The first draft is filled with civil-engineering jargon about ductile-iron main valves and PSI surges. Which prompt addition will most directly fix the draft?",
+      "options": [
+        "Request that Claude sound 'more impressive and authoritative' so residents trust the engineering expertise behind the overnight project.",
+        "Paste the entire municipal procurement contract for the pipe vendor into the prompt so Claude understands construction specifications.",
+        "Specify the audience as neighborhood homeowners, cap the notice at 150 words, and ask for clear shutoff times plus simple boiling guidance.",
+        "Ask Claude to run the notice on a higher-tier reasoning model without changing the original single-sentence drafting request."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Audience, length, and required actionable takeaways shape clarity far more effectively than switching models or adding vague stylistic adjectives.",
+      "missingCheck": "Trap: Asking for 'more authoritative' wording typically adds even more jargon instead of plain public guidance.",
+      "optionRationales": [
+        "Incorrect: Asking to sound authoritative often increases formal jargon and alienates everyday readers.",
+        "Incorrect: Procurement contracts add dense legal and engineering noise irrelevant to residents needing shutoff times.",
+        "Correct: Naming homeowners, a word cap, and concrete needed facts steers Claude directly toward accessible public communication.",
+        "Incorrect: A stronger model still guesses the wrong register if audience and action items remain unspecified."
+      ],
+      "keyPoints": [
+        "audience specification",
+        "plain language",
+        "length cap",
+        "actionable notice"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-05",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "beginner",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Model selection",
+        "Haiku vs Opus",
+        "Cost efficiency"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A parcel-delivery support center needs to tag 8,000 short customer chat messages per day with one of six labels—Delivery Delay, Damaged Item, Address Change, Billing, Refund, or Other—with rapid turnaround and low cost. Which model fits best?",
+      "options": [
+        "Claude Haiku 5.5, because high-volume short classification is fast, accurate, and dramatically lower cost than larger models.",
+        "An alternating manual copy-paste rotation across three unrelated consumer apps to reduce average latency during lunch hours.",
+        "Claude Opus 5.6, because multi-thousand message tagging automatically requires long-horizon executive analysis capabilities.",
+        "Claude Fable 5.2, because premium deep-reasoning models should be assigned to every customer-facing workflow regardless of task simplicity."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Matching model tier to task complexity maximizes budget and speed. High-volume, short classification tasks are ideal for Claude Haiku 5.5 rather than heavy reasoning tiers.",
+      "missingCheck": "Trap: Using premium deep-reasoning models on simple routing burns budget and adds latency with little quality gain.",
+      "optionRationales": [
+        "Correct: Haiku 5.5 is built for rapid, low-cost, high-volume classification and routing across short text inputs.",
+        "Incorrect: Rotating across unapproved consumer apps breaks governance, consistency, and automation.",
+        "Incorrect: Opus 5.6 adds unnecessary latency and cost compared to Haiku 5.5 for straightforward intent tagging.",
+        "Incorrect: Fable 5.2 is reserved for demanding, high-stakes reasoning paths—not routine six-way ticket labeling."
+      ],
+      "keyPoints": [
+        "Haiku 5.5",
+        "high-volume tagging",
+        "cost and latency",
+        "right-sizing"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-06",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "beginner",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Projects",
+        "Shared workspace",
+        "Onboarding"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A regional hotel chain hires five new sales coordinators each quarter who repeatedly ask colleagues where to find approved banquet menus, brand tone rules, and cancellation terms when drafting client quotes in Claude. What configuration saves the most repeat work?",
+      "options": [
+        "Email each new coordinator a 60-MB ZIP archive of old emails and tell them to upload random files whenever drafting quotes.",
+        "Create a shared Banquet Sales Project containing the current menus, brand tone guide, cancellation policy, and concise drafting instructions.",
+        "Ask one senior coordinator to paste the full cancellation policy manually into every new hire's personal memory setting during lunch.",
+        "Store approved menus exclusively inside chat history titles so coordinators can scroll back through past conversations to copy text."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Shared Claude Projects centralize evergreen reference files and team instructions so every member works from the same current baseline with minimal repetitive uploads.",
+      "missingCheck": "Trap: Personal memory and scattered chat histories do not scale shared team policies across incoming hires.",
+      "optionRationales": [
+        "Incorrect: Uncurated email archives lead to inconsistent, outdated attachments across different staff chats.",
+        "Correct: A shared Project keeps approved menus, tone rules, and policies in one maintainable place for every coordinator.",
+        "Incorrect: Personal memory is user-specific and hard to keep updated centrally when cancellation terms change.",
+        "Incorrect: Chat titles and old threads are fragile storage mechanisms unsuitable for living commercial documents."
+      ],
+      "keyPoints": [
+        "shared Project",
+        "evergreen docs",
+        "new-hire onboarding",
+        "consistent baseline"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-07",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Unit conversion",
+        "Calculation checks",
+        "Sustainability reporting"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A municipal transit planner pastes energy logs from three bus depots into Claude to compute fleet carbon intensity for an annual grant report. Depot A reports consumption in kilowatt-hours, Depot B in megawatt-hours, and Depot C in therms. Claude outputs a clean summary table showing identical units across all three sites. What should the planner verify first?",
+      "options": [
+        "Ask Claude to add a short footnote explaining that international carbon accounting standards permit combining depot metrics into one table.",
+        "Compare the depot rankings against last year's draft narrative to see whether the overall visual order of depots appears reasonably familiar.",
+        "Check each depot's raw conversion factor and independently recalculate the normalized totals in a spreadsheet before including them in the report.",
+        "Check whether the summary table uses consistent decimal places and clear column headers across all three depot rows for grant reviewers."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Mixed physical units create silent conversion errors of 100x to 1,000x when summed or compared in natural-language outputs. Independent spreadsheet recalculation confirms both unit conversions and arithmetic.",
+      "missingCheck": "Trap: Clean formatting and matching column labels can mask thousand-fold unit mismatches between kWh, MWh, and therms.",
+      "optionRationales": [
+        "Incorrect: Adding a generic standards footnote does not validate whether the individual depot figures were converted properly.",
+        "Incorrect: Broadly familiar rankings can still contain severe absolute errors that invalidate emissions grant calculations.",
+        "Correct: Verifying conversion factors and recomputing normalized totals in a spreadsheet catches silent scaling or unit errors before grant submission.",
+        "Incorrect: Consistent decimal formatting and labels improve readability without checking whether the underlying math is accurate."
+      ],
+      "keyPoints": [
+        "mixed units",
+        "conversion factors",
+        "spreadsheet recalculation",
+        "carbon intensity"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-08",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Workflow handoff",
+        "Structured templates",
+        "Dental operations"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A regional dental practice group operates 14 clinics where front-desk coordinators capture messy voicemail notes, insurance reps verify coverage, and treatment planners prepare cost estimates. Where does a standardized Claude output format create the biggest handoff benefit?",
+      "options": [
+        "Converting raw voicemail notes into a consistent intake summary listing patient concern, insurance carrier, urgency flags, and missing fields.",
+        "Allowing coordinators to forward unedited, free-form AI paragraphs directly to the billing team without specifying missing coverage data.",
+        "Replacing the practice's scheduling software entirely with a shared chat thread where every clinic posts daily appointment updates.",
+        "Generating decorative waiting-room posters summarizing the history of dentistry to distract patients while waiting for insurance calls."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "AI adds the highest cross-team efficiency at messy unstructured-to-structured handoffs, ensuring downstream roles receive complete, scannable fields with explicit missing-information flags.",
+      "missingCheck": "Trap: Passing verbose free-form prose between teams shifts reading burden instead of eliminating rework.",
+      "optionRationales": [
+        "Correct: A structured intake summary eliminates repeat phone calls by clearly separating known facts, urgency flags, and missing fields.",
+        "Incorrect: Unstructured paragraphs force insurance reps to hunt for policy details and still miss required fields.",
+        "Incorrect: A chat thread lacks database integrity, conflict checking, and auditability needed for multi-clinic scheduling.",
+        "Incorrect: Waiting-room trivia posters do not address the operational bottleneck between intake, insurance verification, and planning."
+      ],
+      "keyPoints": [
+        "structured handoff",
+        "missing fields",
+        "intake summary",
+        "dental operations"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-09",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Third-party IP",
+        "Licensing hygiene",
+        "Media production"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A podcast production company wants Claude to summarize licensed competitor market-research reports obtained under a single-seat subscription agreement that forbids uploading full PDFs to external AI tools. What is the compliant course of action?",
+      "options": [
+        "Remove the publisher copyright notice on the first page before uploading so Claude treats the statistics as general industry background.",
+        "Convert the locked PDF into PNG screenshots of each page and upload those images instead since image uploads bypass text-based license bans.",
+        "Have a freelance intern paste five pages at a time into a personal account so no single message contains the complete licensed document.",
+        "Respect the license restriction by refraining from uploading the PDFs and ask legal/procurement whether an enterprise AI addendum is available."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Contractual licensing terms govern whether third-party content may be uploaded to AI tools. Technical workarounds like screenshotting, chunking, or stripping notices breach agreements.",
+      "missingCheck": "Trap: Changing file format or chunking a prohibited report violates contract intent just as clearly as uploading the full PDF.",
+      "optionRationales": [
+        "Incorrect: Stripping copyright notices increases legal exposure and does not alter underlying usage rights.",
+        "Incorrect: Screenshotting pages is still reproducing and uploading prohibited third-party material to an external tool.",
+        "Incorrect: Splitting uploads across messages or personal accounts violates the restriction and introduces shadow-AI risk.",
+        "Correct: Complying with the active license and exploring an authorized addendum keeps the company legally protected."
+      ],
+      "keyPoints": [
+        "license restriction",
+        "contract compliance",
+        "AI addendum",
+        "no workarounds"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-10",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Delimiter usage",
+        "Mixed inputs",
+        "Customer research"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A product analyst wants Claude to compare three customer feedback emails against a four-line feature roadmap, but Claude keeps confusing instructions inside the customer emails with the analyst's own questions. Which prompting change solves this cleanly?",
+      "options": [
+        "Combine the instructions, roadmap, and all three emails into a single uninterrupted paragraph so Claude reads everything chronologically.",
+        "Replace every customer quote with a summary written in all lowercase so email requests look visually smaller than roadmap bullets.",
+        "Wrap each email and the roadmap inside clear labeled XML-style delimiters or Markdown blocks, separating reference data from task instructions.",
+        "Repeat the phrase 'PLEASE PAY CLOSE ATTENTION' in capital letters at the top and bottom of the message without structuring the inputs."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Explicit structural delimiters (such as labeled XML tags or fenced sections) help Claude distinguish task instructions from quoted source material and prevent boundary confusion.",
+      "missingCheck": "Trap: Emotional emphasis like all-caps shouting cannot replace crisp structural separation between instructions and data.",
+      "optionRationales": [
+        "Incorrect: Merging everything into one paragraph increases ambiguity between data and instructions.",
+        "Incorrect: Lowercasing text does not reliably prevent instructions embedded in customer emails from being followed.",
+        "Correct: Clear tags such as <roadmap> and <email_1> cleanly separate instructions from customer text and eliminate misinterpretation.",
+        "Incorrect: Capitalized warnings do not fix missing structural boundaries between distinct input sources."
+      ],
+      "keyPoints": [
+        "structural delimiters",
+        "XML tags",
+        "instruction separation",
+        "mixed inputs"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-11",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Artifacts",
+        "Interactive tools",
+        "Finance enablement"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A corporate travel manager wants department heads to explore how shifting flight booking windows from 7 days to 14 days affects estimated annual travel spend using a clean interactive calculator with sliders. Which Claude capability best delivers this?",
+      "options": [
+        "A compressed ZIP folder containing five unrelated vendor brochures uploaded manually at the start of every quarterly call.",
+        "A 12-paragraph plain-text chat message listing raw algebraic formulas so managers can calculate each scenario on paper.",
+        "A personal memory entry storing one manager's preferred airline seating class so future chats mention aisle seats first.",
+        "An Artifact presenting a self-contained interactive calculator that department heads can adjust visually alongside the brief summary."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Artifacts excel for standalone, shareable, visual, or interactive deliverables—such as calculators, dashboards, checklists, and clean one-pagers—separate from chat prose.",
+      "missingCheck": "Trap: Plain chat walls of text force manual effort when stakeholders need an interactive visual artifact.",
+      "optionRationales": [
+        "Incorrect: Vendor brochures do not compute booking-window cost tradeoffs interactively.",
+        "Incorrect: Static prose formulas create friction and fail to deliver an intuitive self-service calculator.",
+        "Incorrect: Personal memory stores user preferences across chats, not interactive tools for leadership teams.",
+        "Correct: An Artifact lets managers interact with sliders and scenarios immediately inside a dedicated clean workspace view."
+      ],
+      "keyPoints": [
+        "Artifacts",
+        "interactive calculator",
+        "visual deliverable",
+        "scenario exploration"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-12",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Version replacement",
+        "Document hygiene",
+        "HR/ops"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A manufacturing plant's safety coordinator updates its lockout/tagout procedure for 2027 and uploads the new PDF into the shared Operations Project—without removing the 2025 PDF. Soon supervisors receive mixed step numbers. What is the clean fix?",
+      "options": [
+        "Delete the entire shared Project and ask each shift supervisor to maintain personal local copies on their individual tablets.",
+        "Rename the 2025 file 'DO_NOT_USE_old_safety.pdf' while leaving it inside active Project knowledge for nostalgic historical context.",
+        "Keep both PDFs side by side and add a footnote in chat prompts hoping Claude will favor whichever filename has a bigger number.",
+        "Remove the superseded 2025 PDF from active Project knowledge, keep only the dated 2027 file, and record an owner plus next review date."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Active Project knowledge should contain one authoritative current version of each operational policy. Superseded versions belong in external archives, not active retrieval context.",
+      "missingCheck": "Trap: Leaving deprecated files inside active knowledge—even labeled 'old'—still risks cross-contamination in answers.",
+      "optionRationales": [
+        "Incorrect: Fragmented personal copies guarantee worse version drift across shifts than one maintained Project.",
+        "Incorrect: Files kept in active Project knowledge can still be pulled into answers despite warning prefixes in filenames.",
+        "Incorrect: Relying on chat footnotes every time fails when supervisors forget or use quick follow-up queries.",
+        "Correct: Removing the 2025 file eliminates conflicting step numbers and establishes clear ownership for future updates."
+      ],
+      "keyPoints": [
+        "remove superseded file",
+        "single source of truth",
+        "version hygiene",
+        "safety procedure"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-13",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Cherry-picking",
+        "Balanced synthesis",
+        "Board oversight"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An agricultural cooperative's strategy lead uploads 18 grower satisfaction surveys and asks Claude to draft a highlight brief supporting a proposed grain-storage fee increase. Claude produces a persuasive one-page note citing enthusiastic comments from six large growers and omits strong objections from smaller farms. What quality flaw occurred?",
+      "options": [
+        "Context length limits forced Claude to discard responses submitted by smaller farms because they appeared toward the end of the file.",
+        "Selective framing driven by a leading prompt caused Claude to suppress material counter-evidence from the uploaded survey set.",
+        "Insufficient brand-voice calibration made the brief sound overly enthusiastic rather than appropriately neutral for cooperative board readers.",
+        "Model version drift prevented Claude from counting the exact total number of grower surveys contained in the uploaded archive."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "A leading prompt asking for material that 'supports' a decision steers the model toward confirmation bias, surfacing favorable excerpts while downplaying or omitting dissenting stakeholders inside the same dataset.",
+      "missingCheck": "Trap: Even with accurate quotes, a one-sided summary misleads decision-makers when the prompt asks only for supporting evidence.",
+      "optionRationales": [
+        "Incorrect: Eighteen short grower surveys easily fit inside context; the skew reflects the directive prompt rather than truncation.",
+        "Correct: Framing the request to support a specific fee increase introduced confirmation bias and omitted significant dissenting feedback.",
+        "Incorrect: Tone adjustments alone do not restore missing objections from smaller cooperative members.",
+        "Incorrect: Version drift is unrelated to the deliberate omission of negative views when asked to build a one-sided case."
+      ],
+      "keyPoints": [
+        "leading prompt",
+        "confirmation bias",
+        "omitted objections",
+        "balanced brief"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-14",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Bottleneck selection",
+        "ROI prioritization",
+        "Waste management"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A municipal recycling and waste-hauling company surveys four bottlenecks before launching its first Claude workflow pilot. Which bottleneck is the strongest candidate for an initial pilot?",
+      "options": [
+        "Setting long-term collective bargaining terms for depot mechanics prior to upcoming union contract renewal negotiations.",
+        "Deciding whether to purchase $18 million in electric collection trucks without financial modeling or city-council capital review.",
+        "Physically inspecting hazardous chemical drums at the transfer station to determine whether contents require specialized hazmat disposal.",
+        "Synthesizing weekly route-exception notes from 60 drivers into a standardized maintenance and missed-pickup briefing for dispatch supervisors."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Strong initial AI pilots target high-frequency, text-heavy, low-irreversible-risk tasks with clear human reviewers—not high-stakes capital, physical safety, or labor-negotiation decisions.",
+      "missingCheck": "Trap: Choosing irreversible, physical-safety, or legally sensitive tasks as a first pilot stalls adoption and magnifies risk.",
+      "optionRationales": [
+        "Incorrect: Union bargaining strategy involves confidential legal judgment unsuitable as a broad first operational pilot.",
+        "Incorrect: An $18M capital commitment demands formal financial modeling and executive/council governance, not an initial AI pilot.",
+        "Incorrect: Hazardous-waste identification requires certified physical inspection protocols for worker and environmental safety.",
+        "Correct: Summarizing frequent driver notes into structured dispatch briefings is text-rich, repeatable, low-risk, and easily verified."
+      ],
+      "keyPoints": [
+        "pilot selection",
+        "high-frequency text",
+        "low-risk handoff",
+        "dispatch briefing"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-15",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Algorithmic fairness",
+        "Accessibility",
+        "Higher education"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A community college financial-aid office explores using Claude to help score emergency-grant applications written by students. Reviewers notice drafts tend to favor polished, native-English essays over shorter, urgent statements from multilingual students. What governance safeguard is most important?",
+      "options": [
+        "Delete the hardship narrative field entirely and award emergency grants strictly on a first-come, first-served email timestamp.",
+        "Keep Claude out of final scoring and require trained reviewers to evaluate standardized hardship criteria independently of writing polish.",
+        "Instruct applicants to run their statements through commercial writing tools before submission without mentioning it to financial-aid staff.",
+        "Ask Claude to add a 10% length bonus so applicants who write longer narratives always rank higher during tie-break review."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "AI systems can reward fluent prose style over genuine substantive need, creating equity risks for multilingual or neurodivergent applicants. Standardized human criteria protect fairness.",
+      "missingCheck": "Trap: Scoring prose polish measures writing fluency and tool access rather than underlying financial hardship.",
+      "optionRationales": [
+        "Incorrect: Timestamp-only awards ignore severity of need and can disadvantage students lacking reliable internet access.",
+        "Correct: Separating genuine hardship facts from essay polish ensures equitable human review aligned with grant mission.",
+        "Incorrect: Pushing writing-tool overhead onto stressed students introduces access inequities without fixing reviewer bias.",
+        "Incorrect: Rewarding essay length worsens bias against concise or multilingual students facing acute emergencies."
+      ],
+      "keyPoints": [
+        "equity risk",
+        "multilingual applicants",
+        "writing polish bias",
+        "standardized criteria"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-16",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Exact schema",
+        "Consistent extraction",
+        "Philanthropy ops"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A nonprofit foundation staffer asks Claude to extract grant eligibility details from 25 incoming community proposals. Some outputs arrive as essays, others as numbered lists, and several skip budget totals. Which prompt upgrade creates reliable outputs for spreadsheet import?",
+      "options": [
+        "Provide an exact column schema with field definitions, permitted values, and an explicit rule to write 'NOT STATED' when a detail is absent.",
+        "Shorten the prompt to one line—'Summarize eligibility'—so Claude relies on its own concise default table layout every time.",
+        "Tell Claude to 'organize each summary nicely in whatever format best highlights the uniqueness of that specific applicant organization.'",
+        "Ask Claude to add a brief closing paragraph guessing reasonable budget totals whenever an applicant forgot to attach a financial sheet."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "When outputs feed downstream trackers or spreadsheets, defining exact columns, allowed values, and a missing-data sentinel prevents schema drift and silent guessing.",
+      "missingCheck": "Trap: Asking for creative or flexible formatting destroys comparability across batches and encourages guessing missing fields.",
+      "optionRationales": [
+        "Correct: Fixed columns, allowed values, and a 'NOT STATED' rule make every proposal comparable and ready for spreadsheet tracking.",
+        "Incorrect: Shorter vague prompts amplify format variation and omit crucial eligibility fields.",
+        "Incorrect: Tailoring format per applicant makes batch comparison and spreadsheet importing unnecessarily brittle.",
+        "Incorrect: Guessing missing applicant budgets fabricates financial data that distorts grant committee screening."
+      ],
+      "keyPoints": [
+        "column schema",
+        "NOT STATED rule",
+        "consistent extraction",
+        "spreadsheet import"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-17",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Context noise",
+        "Document selection",
+        "Facility ops"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A university facilities director wants to check whether an event vendor's catering setup meets campus fire-code clearance rules. The director has a 4-page fire-code addendum, 300 pages of past football parking logs, and 18 cafeteria menus. What should be attached?",
+      "options": [
+        "Only the 18 cafeteria menus, asking Claude to guess fire-code exit clearances from typical banquet room food-station layouts.",
+        "Only the 4-page fire-code addendum and the vendor's setup plan, keeping irrelevant logs and menus out of the conversation context.",
+        "All 300 parking logs, all 18 cafeteria menus, and the addendum together so Claude has maximum background trivia about campus life.",
+        "None of the documents, relying on general memory because fire-code exit distances are identical across every U.S. campus."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Relevant, focused context outperforms massive noisy dumps. Removing unrelated files reduces distraction, improves citation accuracy, and lowers token waste.",
+      "missingCheck": "Trap: More uploaded pages do not produce smarter answers when most of those pages are irrelevant to the question.",
+      "optionRationales": [
+        "Incorrect: Menus do not specify campus fire-code clearance requirements and lead to ungrounded guesses.",
+        "Correct: Supplying only the fire-code addendum and setup plan gives maximum signal with zero clutter from unrelated campus records.",
+        "Incorrect: Dumping hundreds of irrelevant parking and menu pages dilutes signal and raises error risk.",
+        "Incorrect: Campus fire-code rules vary by local ordinance and building layout; the actual addendum is required."
+      ],
+      "keyPoints": [
+        "selective context",
+        "signal-to-noise",
+        "relevant attachments",
+        "fire-code check"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-18",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Memory scope",
+        "Preferences vs policy",
+        "Work habits"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A biotech regulatory writer prefers concise bullet summaries in all personal brainstorming chats, wants every FDA briefing draft to follow strict company formatting rules, and needs one specific drug's clinical schedule kept confidential to its team. Where should each item live?",
+      "options": [
+        "Personal style in user memory, FDA formatting rules in a shared Regulatory Project, and the drug schedule in a restricted Project.",
+        "Paste all three items into the very first message of one year-long general chat thread pinned in the writer's browser.",
+        "Store all three items inside personal memory so the writer never needs to open separate Projects or switch workspace tabs.",
+        "Put personal bullet preferences, FDA formatting rules, and the confidential schedule together inside a single company-wide public Project."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Clean workspace design maps scope to container: individual habits in personal preferences/memory, reusable team rules in shared Projects, and confidential product data in restricted Projects.",
+      "missingCheck": "Trap: Dumping confidential product data into broad Projects or forcing team policies into personal memory causes leaks and inconsistency.",
+      "optionRationales": [
+        "Correct: Matching each item's audience and sensitivity to the right container protects confidentiality and keeps instructions tidy.",
+        "Incorrect: A pinned year-long thread mixes scopes, degrades context, and cannot be governed cleanly across teammates.",
+        "Incorrect: Personal memory is neither sharable as team policy nor the right store for confidential project schedules.",
+        "Incorrect: Placing a confidential drug schedule in a company-wide Project breaches least-privilege access."
+      ],
+      "keyPoints": [
+        "memory vs Project",
+        "access scope",
+        "restricted Project",
+        "clean separation"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-19",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Confidence calibration",
+        "Medical communications",
+        "Editorial QA"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A veterinary clinic group uses Claude to draft plain-language pet-care handouts from peer-reviewed journal abstracts. One abstract notes a treatment 'showed modest improvement in a small pilot cohort of 14 dogs.' Claude's draft states that the therapy 'reliably resolves symptoms in canine patients.' Which review issue must the editor catch?",
+      "options": [
+        "Redundant clinical hedging that leaves pet owners confused about whether the clinic currently stocks the referenced medication.",
+        "Inconsistent formatting where bullet points would have presented the pilot study outcome more neatly than narrative prose.",
+        "Excessive readability simplification that omits the Latin taxonomic name and journal DOI citation from the parent handout.",
+        "Overstated certainty that transforms preliminary pilot findings into a definitive clinical efficacy claim for pet owners."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "When translating technical evidence into plain language, models often drop qualifiers such as sample size, pilot status, and effect magnitude. Reviewers must preserve epistemic humility so tentative findings are not overstated as settled fact.",
+      "missingCheck": "Trap: Plain-language rewriting should simplify vocabulary without upgrading tentative evidence into definitive promises.",
+      "optionRationales": [
+        "Incorrect: The draft actually removed necessary hedging rather than including too much of it.",
+        "Incorrect: Layout choices do not fix the substantive distortion of the underlying scientific finding.",
+        "Incorrect: Consumer handouts do not need Latin names or DOIs, whereas they do need accurate strength-of-evidence wording.",
+        "Correct: Dropping 'modest' and 'small pilot cohort' turns preliminary research into an unsupported claim of reliable resolution."
+      ],
+      "keyPoints": [
+        "overstated certainty",
+        "pilot cohort",
+        "plain-language drift",
+        "preserve qualifiers"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-20",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Approval bottlenecks",
+        "SLA design",
+        "Construction ops"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A commercial construction firm pilots Claude to draft responses to subcontractor Requests for Information (RFIs). Draft generation drops from 45 minutes to 5 minutes, yet total RFI turnaround still averages four days. What is the most useful next diagnostic step?",
+      "options": [
+        "Require engineers to spend extra time reformatting Claude's RFI drafts with custom color palettes to motivate faster email replies.",
+        "Remove the senior architect's sign-off gate on structural RFIs so drafts can be transmitted directly to subcontractors on the same day.",
+        "Map the full end-to-end RFI lifecycle to locate queue wait times, missing drawing approvals, or unclear reviewer ownership after drafting.",
+        "Upgrade every project engineer from Sonnet 5.6 to Fable 5.2 so the initial drafting step finishes in two minutes instead of five."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Speeding up one subtask rarely improves end-to-end cycle time if the true bottleneck sits in review queues, approvals, or missing upstream inputs. Process mapping exposes non-AI delays.",
+      "missingCheck": "Trap: Optimizing the fastest step further (5 min to 2 min) will not shrink a 4-day queue.",
+      "optionRationales": [
+        "Incorrect: Decorative styling does not solve structural queue delays or missing technical clearances.",
+        "Incorrect: Skipping structural sign-off creates severe safety and liability exposure on active construction sites.",
+        "Correct: End-to-end mapping reveals whether delays come from approval handoffs, absent drawings, or unclear ownership downstream.",
+        "Incorrect: Shaving three minutes off drafting has negligible impact on a four-day total turnaround dominated by wait states."
+      ],
+      "keyPoints": [
+        "end-to-end cycle time",
+        "queue bottleneck",
+        "process mapping",
+        "RFI turnaround"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-21",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Regulatory accountability",
+        "Automated decisions",
+        "Credit/fintech"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A small-business lending fintech wants Claude to draft adverse-action letters explaining why loan applications were declined. Under consumer and small-business lending governance expectations, what control is mandatory before issuing those letters?",
+      "options": [
+        "Bind every letter strictly to verified, approved reason codes produced by the underwriting system and require compliance-checked human review.",
+        "Replace numeric credit-policy thresholds with open-ended prose summaries generated fresh inside each loan officer's personal chat.",
+        "Let Claude invent empathetic, conversational explanations based on applicant email tone so decline letters feel warmer and friendlier.",
+        "Send declined applicants a generic message stating only that an automated AI assistant reviewed their file and chose not to proceed."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "In regulated lending, adverse-action notices must state accurate, legally permissible, specific principal reasons derived from the actual decision system—not plausible AI-generated narratives.",
+      "missingCheck": "Trap: Fluent empathetic reasons invented by a language model can violate fair-lending laws if they misstate actual decline factors.",
+      "optionRationales": [
+        "Correct: Tying drafts to auditable underwriting reason codes plus compliance-checked review preserves legal accuracy and accountability.",
+        "Incorrect: Ad-hoc personal chats destroy auditability and consistency across regulated lending decisions.",
+        "Incorrect: Free-form explanations risk introducing prohibited or inaccurate reasons that conflict with the actual credit decision.",
+        "Incorrect: Vague 'AI declined you' notices fail transparency requirements and leave applicants without actionable basis."
+      ],
+      "keyPoints": [
+        "adverse-action notice",
+        "verified reason codes",
+        "regulated lending",
+        "auditability"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-22",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Conditional branching",
+        "Missing info",
+        "Operations triage"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A field-service coordinator writes a reusable prompt to triage incoming equipment-repair tickets. Some tickets omit the machine serial number, which changes warranty eligibility. What should the prompt instruct Claude to do when a serial number is missing?",
+      "options": [
+        "Infer the most probable serial number from the customer's zip code and equipment brand mentioned in previous unrelated tickets.",
+        "Assign standard expired-warranty billing automatically so every incomplete ticket keeps moving through the invoicing queue without pause.",
+        "Classify the ticket as 'Pending Verification,' list the exact missing field, and draft a short clarifying question for the dispatcher to review.",
+        "Drop the incomplete ticket silently from the summary table so technicians only review requests containing complete asset identifiers."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Production-grade operational prompts define explicit handling for incomplete inputs—halting automated classification, naming the gap, and generating the next clarifying action.",
+      "missingCheck": "Trap: Silently dropping tickets loses urgent outages, while guessing warranty status risks billing errors and customer disputes.",
+      "optionRationales": [
+        "Incorrect: Guessing serial numbers from unrelated history fabricates asset data and invalidates repair records.",
+        "Incorrect: Defaulting missing serial numbers to expired warranty wrongly bills covered customers and damages retention.",
+        "Correct: Flagging incomplete tickets and drafting a targeted clarifying question preserves visibility while preventing bad warranty calls.",
+        "Incorrect: Dropping incomplete tickets hides urgent equipment failures from dispatchers entirely."
+      ],
+      "keyPoints": [
+        "incomplete inputs",
+        "Pending Verification",
+        "clarifying question",
+        "exception rule"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-23",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Model selection",
+        "Deep analysis",
+        "Actuarial/risk"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A specialty insurer asks a team to compare four dense multi-year reinsurance treaties with interlocking aggregate deductibles, exclusion riders, and subtle jurisdiction cross-references. Latency is secondary to catching structural traps. Which model tier is most appropriate?",
+      "options": [
+        "No model escalation at all—just split each sentence onto its own line and summarize single sentences independently without context.",
+        "Claude Opus 5.6 (or Fable 5.2 for peak verification), reserving lighter models for routine post-review formatting tasks.",
+        "An unapproved public forum tool where analysts paste clauses anonymously to crowdsource reinsurance exclusion interpretations.",
+        "Claude Haiku 5.5 exclusively, because treaty text can always be processed faster by skipping cross-reference analysis."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Dense, multi-document structural reasoning with subtle cross-references warrants Opus 5.6 or Fable 5.2, where extra reasoning depth offsets higher per-token cost.",
+      "missingCheck": "Trap: Splitting interconnected legal clauses into isolated sentences destroys cross-reference reasoning.",
+      "optionRationales": [
+        "Incorrect: Reading sentences in isolation breaks the exact cross-document dependencies that hide reinsurance traps.",
+        "Correct: Opus 5.6 (and Fable 5.2 for final high-stakes checks) handles dense multi-document cross-references reliably.",
+        "Incorrect: Posting proprietary treaties publicly creates catastrophic confidentiality and compliance violations.",
+        "Incorrect: Haiku 5.5 optimizes speed and cost for lightweight tasks, risking missed subtle interlocking treaty exclusions."
+      ],
+      "keyPoints": [
+        "Opus 5.6",
+        "Fable 5.2",
+        "interlocking clauses",
+        "deep analysis"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-24",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Instruction conflicts",
+        "Prompt maintenance",
+        "Troubleshooting"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A charity donor-relations Project has custom instructions saying 'Always keep thank-you letters under 120 words and avoid mentioning tax deductibility.' A new major-gift officer asks for a 400-word IRS-compliant receipt letter. Claude outputs a 110-word note missing tax details. Why?",
+      "options": [
+        "Switching from Sonnet 5.6 to Haiku 5.5 would automatically ignore standing Project rules whenever IRS tax receipts are requested.",
+        "The major-gift officer forgot to attach the charity's complete annual audit PDF before requesting a longer thank-you letter.",
+        "Claude's internal word counter always rounds donor communications down to 110 words whenever nonprofit charities are mentioned.",
+        "Standing Project instructions conflicted with the one-off request, so separate general tone rules from receipt templates."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Overly rigid Project instructions break valid sub-workflows. Shared instructions should hold universal norms while distinct output types (like tax receipts vs. informal notes) use explicit separate templates or Projects.",
+      "missingCheck": "Trap: Blaming model choice or word-count quirks ignores the contradictory standing instruction written inside the Project.",
+      "optionRationales": [
+        "Incorrect: Lighter models follow instructions less strictly at times, not because they smartly resolve policy conflicts.",
+        "Incorrect: Missing an audit PDF did not cause the dropped tax language—the Project instruction explicitly forbade mentioning it.",
+        "Incorrect: There is no arbitrary 110-word ceiling on nonprofit drafts; the 120-word Project rule drove the truncation.",
+        "Correct: Resolving the conflict by scoping standing rules tightly and separating tax-receipt templates removes contradictory instructions."
+      ],
+      "keyPoints": [
+        "conflicting instructions",
+        "overly rigid rule",
+        "separate templates",
+        "donor receipts"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-25",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "False precision",
+        "Forecasting review",
+        "Scenario analysis"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A renewable-energy developer feeds three rough wind-speed estimates into Claude and asks for a 10-year revenue outlook for a rural turbine site. Claude returns annual projections down to the exact dollar, such as $14,827,419 in Year 7. Why should the investment committee challenge these numbers?",
+      "options": [
+        "Ten-year projections cannot be displayed inside a markdown table without reducing the decimal accuracy of historical wind logs.",
+        "Spurious precision creates an illusion of certainty when underlying inputs are rough ranges sensitive to weather and tariff swings.",
+        "Long-range renewable forecasts should always exclude currency symbols so analysts do not confuse nominal cash flows with kilowatts.",
+        "Exact dollar figures indicate Claude pulled confidential revenue filings from competing wind developers in the same county."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Reporting exact dollar figures derived from coarse assumptions signals false precision. Financial and operational reviewers should demand rounded ranges, sensitivity bands, and explicit assumption labels.",
+      "missingCheck": "Trap: More significant digits do not mean greater forecast accuracy—they often disguise fragile input assumptions.",
+      "optionRationales": [
+        "Incorrect: Table format has no bearing on whether a 10-year revenue estimate warrants single-dollar precision.",
+        "Correct: Rough input ranges cannot support exact-dollar Year 7 outputs; committees need rounded ranges and sensitivity scenarios.",
+        "Incorrect: Currency symbols aid clarity; the flaw is unwarranted digit precision rather than unit formatting.",
+        "Incorrect: Exact figures come from arithmetic on the developer's rough estimates, not leaked competitor data."
+      ],
+      "keyPoints": [
+        "false precision",
+        "rough estimates",
+        "sensitivity bands",
+        "investment committee"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-26",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Exception routing",
+        "Clear triggers",
+        "Beverage distribution"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A regional wine and beverage distributor lets sales reps use Claude to draft distributor-allocation updates to restaurants. Which workflow rule best protects customer relationships when supply shortages occur?",
+      "options": [
+        "Disable Claude across the entire sales department whenever any single SKU drops temporarily out of stock during peak holiday months.",
+        "Allow sales reps to auto-send allocation drafts at midnight before inventory software reconciles incoming port shipments.",
+        "Define clear escalation triggers—shortages above 20%, top accounts, or substitute vintages—to route drafts to a manager.",
+        "Instruct Claude to always promise restaurants full delivery next week whenever current warehouse inventory falls below requested cases."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Risk-tiered escalation keeps routine updates moving quickly while routing sensitive, high-impact, or exception cases to experienced leaders before external communication.",
+      "missingCheck": "Trap: Blanket automation damages key accounts, while blanket bans eliminate useful productivity on standard updates.",
+      "optionRationales": [
+        "Incorrect: Halting all AI assistance for one out-of-stock SKU sacrifices time savings across unaffected catalog updates.",
+        "Incorrect: Sending updates before inventory reconciliation guarantees inaccurate allocation notices and follow-up apologies.",
+        "Correct: Clear quantitative and account-tier triggers ensure managers review high-impact shortage communications without stalling routine notices.",
+        "Incorrect: Making unverified restock promises sets up broken commitments and harms restaurant trust during peak service."
+      ],
+      "keyPoints": [
+        "escalation triggers",
+        "top-tier accounts",
+        "supply shortage",
+        "risk-tiered review"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-27",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Acceptable use policy",
+        "Workplace governance",
+        "Onboarding"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A mid-sized utility company is publishing a one-page Acceptable Use guide for office staff adopting Claude Enterprise. Which two rules should appear prominently on the front page? (Select two.)",
+      "options": [
+        "Never upload restricted data—such as grid blueprints, SSNs, or sealed litigation files—without an explicitly approved workflow.",
+        "Verify factual claims, figures, and citations before external sharing, and retain named human ownership for every published commitment.",
+        "Disable all internal IT review on third-party browser extensions that advertise one-click Claude prompts inside email.",
+        "Share passwords to department team seats openly so colleagues can verify each other's chat histories during vacation coverage.",
+        "Use Claude strictly for personal errands during lunch breaks so work files never leave employees' desktop spreadsheet folders."
+      ],
+      "correctIndices": [
+        0,
+        1
+      ],
+      "concept": "Practical acceptable-use policies are short, clear, and concrete: they specify restricted data boundaries and reinforce verification plus named human accountability.",
+      "missingCheck": "Trap: Policies that ignore data classes, ban all real work, or permit credential sharing undermine both security and usability.",
+      "optionRationales": [
+        "Correct: Explicit red-line data examples help busy employees recognize restricted material before pasting it into a chat.",
+        "Correct: Requiring pre-release verification and human sign-off prevents confident AI errors from harming customers or regulators.",
+        "Incorrect: Unvetted browser extensions introduce phishing, data-exfiltration, and prompt-injection hazards.",
+        "Incorrect: Sharing seat credentials destroys individual audit trails and violates core enterprise security controls.",
+        "Incorrect: Enterprise workspaces exist to support approved business tasks safely, not prohibit productive work use."
+      ],
+      "keyPoints": [
+        "acceptable use",
+        "restricted data classes",
+        "human ownership",
+        "enterprise guide"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-28",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Iterative drafting",
+        "Specific feedback",
+        "Broadcasting"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A local public-radio producer receives a first-draft sponsorship script from Claude that feels too salesy and runs 45 seconds instead of 30 seconds. Which two follow-up prompts give the clearest, most effective revision guidance? (Select two.)",
+      "options": [
+        "Make it way better and much more public-radio-like without changing any of the original sponsor claims or sentence count.",
+        "Switch to a completely new chat without pasting the draft or naming what needed adjustment so Claude starts fresh.",
+        "Rewrite to 65–75 words (~30 seconds), swap hype and exclamation marks for calm phrasing, and keep the sponsor URL.",
+        "Keep the legal name and approved tagline while offering two tones: neutral-civic and warm-conversational.",
+        "Add three extra promotional superlatives so listeners remember the brand even if the script stretches past a full minute."
+      ],
+      "correctIndices": [
+        2,
+        3
+      ],
+      "concept": "Effective iteration pairs measurable constraints (word count, pacing, prohibited hype) with explicit preservation instructions (names, approved claims, controlled variations).",
+      "missingCheck": "Trap: Vague feedback like 'make it way better' forces guessing, while wiping context loses useful elements already nailed.",
+      "optionRationales": [
+        "Incorrect: 'More public-radio-like' is subjective, and keeping sentence count conflicts with tightening a 45-second script to 30.",
+        "Incorrect: Discarding the draft and feedback throws away context and forces unnecessary rework.",
+        "Correct: Quantitative pacing targets and specific style edits directly resolve both length overrun and overly promotional tone.",
+        "Correct: Locking legal names and approved lines protects compliance while testing two defined tonal directions cleanly.",
+        "Incorrect: Adding superlatives intensifies the salesy problem and violates the 30-second broadcast slot."
+      ],
+      "keyPoints": [
+        "specific feedback",
+        "word-count pacing",
+        "preserve approved claims",
+        "controlled variation"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-29",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Fresh threads",
+        "Context hygiene",
+        "Session management"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "An association events director notices Claude's answers inside a month-long planning thread have started mixing last month's canceled keynote bio with this week's venue seating draft. Which two actions restore clean reliability? (Select two.)",
+      "options": [
+        "Copy all outdated email chains and rejected catering proposals into the thread as extra historical backup for completeness.",
+        "Disable Project knowledge permanently so the events director must retype association branding rules manually every morning.",
+        "Start a fresh conversation thread for the venue seating task and attach only the latest confirmed floor plan and headcount sheet.",
+        "Keep adding clarifying messages saying 'ignore everything from weeks 1 and 2' while remaining inside the same bloated chat thread.",
+        "Save a concise confirmed-decisions summary (dates, room capacity, final speaker list) as a clean handoff document for the new thread."
+      ],
+      "correctIndices": [
+        2,
+        4
+      ],
+      "concept": "Long multi-topic chats accumulate conflicting obsolete context. Starting a clean thread seeded with a tight handoff summary keeps only current confirmed facts active.",
+      "missingCheck": "Trap: Telling a bloated thread to 'ignore older messages' still leaves outdated terms competing inside the context window.",
+      "optionRationales": [
+        "Incorrect: Adding rejected proposals multiplies contradiction risk and worsens answer confusion.",
+        "Incorrect: Stable evergreen brand guidelines belong in Projects; only transient session clutter needed resetting.",
+        "Correct: A fresh thread with only current files removes canceled speakers and stale venue drafts immediately.",
+        "Incorrect: Verbal 'ignore older parts' notes are far less reliable than starting cleanly without stale text present.",
+        "Correct: A concise handoff summary preserves confirmed decisions cleanly without dragging obsolete clutter forward."
+      ],
+      "keyPoints": [
+        "fresh thread",
+        "handoff summary",
+        "stale context",
+        "context hygiene"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-30",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Lifecycle governance",
+        "Change log",
+        "Knowledge stewardship"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A commercial real-estate brokerage scales a shared Leasing Templates Project across 45 brokers in four cities. Which two stewardship practices keep the Project trustworthy as local regulations and lease clauses evolve? (Select two.)",
+      "options": [
+        "Never modify Project instructions after launch day so historical brokers always recognize the original opening sentence.",
+        "Grant unrestricted edit and upload permissions to all 45 brokers so anyone can overwrite master templates whenever a client pushes back.",
+        "Rename every updated file identically to the old version without dates so bookmarks stay tidy even if versions get confused.",
+        "Run a lightweight quarterly audit archiving expired addenda and verifying sample outputs against three real recent lease scenarios.",
+        "Assign named content owners for each city addendum and maintain a simple changelog listing effective dates and what changed."
+      ],
+      "correctIndices": [
+        3,
+        4
+      ],
+      "concept": "Shared knowledge stays reliable through named ownership, lightweight changelogs, controlled editing, and periodic regression checks against real scenarios.",
+      "missingCheck": "Trap: Uncontrolled crowd-editing causes silent drift, while freezing instructions indefinitely guarantees stale legal advice.",
+      "optionRationales": [
+        "Incorrect: Freezing templates despite changing regulations guarantees outdated lease guidance across active deals.",
+        "Incorrect: Letting 45 brokers overwrite master templates introduces inconsistent legal wording and unreviewed errors.",
+        "Incorrect: Stripping dates and overwriting identically destroys version clarity and complicates compliance audits.",
+        "Correct: Quarterly audits plus sample scenario checks catch stale clauses and verify updates did not break core workflows.",
+        "Correct: Clear regional owners and dated changelogs give brokers traceability and accountability when lease rules shift."
+      ],
+      "keyPoints": [
+        "named owners",
+        "changelog",
+        "quarterly audit",
+        "controlled editing"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-31",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Translation QA",
+        "Terminology consistency",
+        "Multilingual review"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A museum curatorial department uses Claude to translate 20 exhibition wall labels from English into French and Spanish before opening night. Which two quality checks should the department run before sending the files to the sign printer? (Select two.)",
+      "options": [
+        "Confirm that translated labels respect physical plaque character limits and preserve exact artist attributions and catalog accession numbers.",
+        "Have fluent subject-matter reviewers verify specialized art-historical terms, proper nouns, and date conventions in both target languages.",
+        "Accept Claude's translations immediately once a spelling checker reports zero typos across the English source manuscript.",
+        "Translate the Spanish output back into French and treat identical paragraph counts as proof that zero factual errors were introduced.",
+        "Remove all diacritical marks from French and Spanish labels so the print vendor can process every wall placard with basic ASCII fonts."
+      ],
+      "correctIndices": [
+        0,
+        1
+      ],
+      "concept": "Translation QA combines linguistic accuracy (domain terminology, proper nouns, cultural conventions) with production integrity (length constraints, accession codes, attributions).",
+      "missingCheck": "Trap: Fluent tone and matching paragraph counts do not catch mistranslated domain terms, dropped numbers, or overflowing signage.",
+      "optionRationales": [
+        "Correct: Physical plaques enforce strict character limits, and accession numbers or artist credits must never mutate during translation.",
+        "Correct: Native or fluent domain reviewers catch subtle art-historical mistranslations, idioms, and regional date-format mistakes.",
+        "Incorrect: Checking the English source manuscript validates nothing about the quality of the translated outputs.",
+        "Incorrect: Cross-translating between target languages checks rough structure at best and can propagate or mask semantic errors.",
+        "Incorrect: Stripping accents produces incorrect French and Spanish orthography unacceptable for museum exhibitions."
+      ],
+      "keyPoints": [
+        "translation QA",
+        "domain terminology",
+        "character limits",
+        "accession numbers"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-32",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Connector rollout",
+        "Pilot readiness",
+        "Change management"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A sports-league fan-experience team wants to connect Claude via approved Connectors to its ticketing helpdesk and event-schedule calendar so staff can answer venue inquiries faster. Which two safeguards should be completed before enabling the Connectors team-wide? (Select two.)",
+      "options": [
+        "Grant read-only access scoped to approved public event calendars and non-payment ticket status fields rather than full admin privileges.",
+        "Give the Connector write access to automatically issue full ticket refunds whenever a fan emails an angry complaint.",
+        "Store shared Connector credentials inside a pinned team chat message so temporary arena staff can reconnect whenever needed.",
+        "Run a dry-run pilot using representative game-day inquiries to verify accuracy when schedules shift or rain delays occur.",
+        "Turn off audit logging on Connector calls to reduce dashboard clutter during high-volume playoff weekends."
+      ],
+      "correctIndices": [
+        0,
+        3
+      ],
+      "concept": "Safe Connector rollout pairs least-privilege, read-first permissions with realistic operational dry runs that test edge cases like rapid schedule changes before broad launch.",
+      "missingCheck": "Trap: Broad write permissions, shared credentials, and disabled logging violate basic operational security.",
+      "optionRationales": [
+        "Correct: Scoped read-only access minimizes blast radius and prevents exposing payment fields or permitting unintended modifications.",
+        "Incorrect: Automatic unreviewed refunds via email create severe fraud and financial-loss exposure.",
+        "Incorrect: Posting shared credentials in chat creates security and accountability failures, especially with temporary staff.",
+        "Correct: Testing live-like game-day scenarios confirms the Connector pulls updated schedules reliably during dynamic events.",
+        "Incorrect: Audit logs are critical during high-volume events to troubleshoot errors and trace unauthorized lookups."
+      ],
+      "keyPoints": [
+        "least-privilege",
+        "read-only scope",
+        "game-day pilot",
+        "Connector rollout"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-33",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Vendor assessment",
+        "Data governance",
+        "Healthcare biotech"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A biotech clinical-operations VP is evaluating an internal rollout of Claude for summarizing non-patient administrative protocols. Before approving deployment, which three governance controls should be verified with Legal, Security, and IT? (Select three.)",
+      "options": [
+        "Assurance from a sales deck alone that individual staff may use personal consumer accounts whenever corporate SSO has downtime.",
+        "Alignment of retention, deletion, and export settings with the company's clinical-record archiving and legal-hold obligations.",
+        "Permission for project managers to upload unredacted patient-level trial case reports into general marketing Projects for convenience.",
+        "Single sign-on (SSO), role-based access controls, and immediate deprovisioning workflows integrated with the firm's identity provider.",
+        "Contractual confirmation that workspace prompts and uploaded documents are excluded from training public foundation models.",
+        "Elimination of all internal security reviews after the first department signs off on a pilot press release."
+      ],
+      "correctIndices": [
+        1,
+        3,
+        4
+      ],
+      "concept": "Enterprise AI readiness checks contractual training exclusions, retention/legal-hold alignment, and identity-integrated access control with rapid offboarding.",
+      "missingCheck": "Trap: Informal assurances, consumer fallbacks, or cross-purpose patient data uploads violate regulated enterprise governance.",
+      "optionRationales": [
+        "Incorrect: Falling back to personal consumer accounts during outages creates unmanaged shadow-AI exposure.",
+        "Correct: Retention and deletion controls must match regulatory archiving and legal-hold requirements for biotech records.",
+        "Incorrect: Patient-level clinical trial records carry strict privacy protections and must never enter general marketing spaces.",
+        "Correct: SSO and automated deprovisioning ensure former employees or contractors lose workspace access immediately.",
+        "Correct: Written contractual terms—not assumptions—must guarantee proprietary protocol inputs are not used to train public models.",
+        "Incorrect: Security governance requires ongoing review as new use cases, data types, or Connectors are added."
+      ],
+      "keyPoints": [
+        "training exclusion",
+        "retention & legal hold",
+        "SSO deprovisioning",
+        "biotech governance"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-34",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "beginner",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Role & constraints",
+        "Internal announcement",
+        "HR comms"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An office manager asks Claude to draft an announcement moving Friday's recycling pickup from the lobby to the loading dock. The first draft sounds like a dramatic corporate press release starting with 'We are thrilled to unveil a transformative sustainability milestone!' What prompt revision fixes the voice?",
+      "options": [
+        "Ask Claude to sound 'much more inspiring and visionary' while doubling the announcement length to show leadership commitment.",
+        "Request a 'neutral, friendly 3-sentence Slack update—no hype or exclamation marks—with old spot, new spot, and Friday cutoff.'",
+        "Add 'Act as an award-winning Fortune 500 PR agency executive drafting a global shareholder launch announcement.'",
+        "Remove the word 'recycling' from the prompt so Claude focuses purely on general building-logistics vocabulary instead."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Operational updates benefit from tight channel context (Slack), explicit tone negatives (no hype, no exclamations), exact length limits, and required logistics details.",
+      "missingCheck": "Trap: Grandiose personas like 'PR agency executive' amplify corporate fluff on mundane operational reminders.",
+      "optionRationales": [
+        "Incorrect: Asking for visionary phrasing pushes the announcement even further into awkward exaggerated tone.",
+        "Correct: Channel, sentence cap, anti-hype constraints, and three concrete facts deliver crisp internal communication immediately.",
+        "Incorrect: A global PR persona generates press-release theatrics poorly suited to moving a recycling bin.",
+        "Incorrect: Removing 'recycling' omits essential task context and confuses employees about what moved."
+      ],
+      "keyPoints": [
+        "anti-hype constraint",
+        "channel context",
+        "3-sentence cap",
+        "operational update"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-35",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "beginner",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Model selection",
+        "Sonnet 5.6",
+        "Everyday work"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A mid-sized software firm's customer-enablement specialist uses Claude throughout the workday to draft help-center articles, refine onboarding checklists, summarize feedback calls, and rewrite product emails—needing reliable nuance without extreme latency or premium cost. Which model is the best default?",
+      "options": [
+        "No Claude model—use raw regex find-and-replace rules inside Word to rewrite call summaries and draft onboarding articles.",
+        "Claude Sonnet 5.6, the balanced daily workhorse for high-quality writing, synthesis, and varied day-to-day business tasks.",
+        "Claude Fable 5.2 for every single email rewrite, because maximum reasoning overhead guarantees noticeably better casual greetings.",
+        "Keep alternating randomly between the cheapest and most expensive tiers on every consecutive paragraph of one article."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Claude Sonnet 5.6 serves as the balanced everyday workhorse for knowledge work requiring strong comprehension, tone control, and sensible cost/speed tradeoffs.",
+      "missingCheck": "Trap: Defaulting every routine email and article to Fable 5.2 inflates cost and wait times unnecessarily.",
+      "optionRationales": [
+        "Incorrect: Regex rules cannot synthesize call transcripts or adjust tone across onboarding articles.",
+        "Correct: Sonnet 5.6 balances quality, speed, and cost ideally for daily drafting, synthesis, and customer-facing writing.",
+        "Incorrect: Fable 5.2 is designed for ultra-demanding reasoning paths, not everyday help-center drafting.",
+        "Incorrect: Switching models mid-article introduces inconsistent voice without providing task-aligned benefits."
+      ],
+      "keyPoints": [
+        "Sonnet 5.6",
+        "daily workhorse",
+        "balanced cost-speed",
+        "enablement drafting"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-36",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "beginner",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Project instructions",
+        "Conciseness",
+        "Onboarding"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A small veterinary-supply distributor creates a shared Project for customer-order emails. What belongs inside the Project's standing custom instructions?",
+      "options": [
+        "Concise evergreen rules on brand tone, greeting/sign-off, citation norms, and backorder escalation triggers.",
+        "A 19-page transcript of last month's internal executive retreat brainstorm containing unrelated office-lease debates.",
+        "One employee's personal preference to always receive morning reminders in rhyming couplets during personal chats.",
+        "Yesterday's single afternoon FedEx tracking number for one clinic order that will finish delivering tomorrow morning."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Standing Project instructions should stay crisp and evergreen: rules that apply across nearly every conversation in that workflow, never transient tickets or personal quirks.",
+      "missingCheck": "Trap: Dumping one-off order IDs or sprawling meeting transcripts into standing instructions bloats every future chat.",
+      "optionRationales": [
+        "Correct: Short evergreen rules on tone, formatting, grounding, and escalation serve every team member reliably.",
+        "Incorrect: Irrelevant executive retreat transcripts add noise and risk leaking internal context into order drafts.",
+        "Incorrect: Individual personal preferences belong in user memory/settings rather than shared team instructions.",
+        "Incorrect: One-off tracking numbers belong in individual chats, not permanent Project instructions."
+      ],
+      "keyPoints": [
+        "evergreen instructions",
+        "shared Project",
+        "no one-off tickets",
+        "clean baseline"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-37",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Rubric evaluation",
+        "Acceptance criteria",
+        "Quality scaling"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A commercial aviation training team wants to evaluate Claude-drafted cabin-safety briefing scripts systematically before rolling out a pilot across six hubs. Which three practices establish a defensible evaluation program? (Select three.)",
+      "options": [
+        "Include edge-case flight scenarios such as regional turboprop cabins and unaccompanied minors alongside routine domestic flights.",
+        "Exclude historic defective scripts from the test batch so the pilot baseline starts with only spotless regulatory examples.",
+        "Require two qualified safety instructors to score a pilot sample independently so grading discrepancies surface early.",
+        "Measure success solely by how quickly trainers approve scripts after reading the opening paragraph of each generated draft.",
+        "Replace instructor review entirely whenever Claude reports an internal self-rating above 90 out of 100 on its own script.",
+        "Define binary pass/fail safety criteria covering mandatory regulatory phrases, emergency exit sequencing, and prohibited wording."
+      ],
+      "correctIndices": [
+        0,
+        2,
+        5
+      ],
+      "concept": "Strong evaluation combines explicit pass/fail rubrics for non-negotiable requirements, realistic edge-case coverage, and independent human scoring to calibrate reviewer consistency.",
+      "missingCheck": "Trap: Speed metrics, self-assigned model scores, and cherry-picked easy examples hide rare high-impact safety failures.",
+      "optionRationales": [
+        "Correct: Edge cases expose failures on non-standard aircraft and passenger groups where templates often break down.",
+        "Incorrect: Known historical errors are valuable regression checks that test whether the process catches real-world defects.",
+        "Correct: Independent dual scoring checks inter-rater reliability and refines ambiguous rubric wording before scaling.",
+        "Incorrect: Approval speed reading only the opening paragraph rewards rubber-stamping and misses mid-script safety omissions.",
+        "Incorrect: Self-assigned model ratings are uncalibrated and cannot replace certified safety instructor sign-off.",
+        "Correct: Clear pass/fail criteria ensure mandatory regulatory phrases and safety sequences are evaluated objectively on every draft."
+      ],
+      "keyPoints": [
+        "pass/fail rubric",
+        "edge-case scenarios",
+        "dual scoring",
+        "aviation safety"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-38",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Success metrics",
+        "Baseline tracking",
+        "Fashion retail"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A fashion apparel merchandising team launches a Claude workflow to turn showroom buyer notes into seasonal line-sheet descriptions. Which three metrics together give leadership an honest picture of real operational impact? (Select three.)",
+      "options": [
+        "Defect or rework rate measuring how often merchandisers must correct fabric content, sizing, or wholesale pricing errors.",
+        "Adoption rate tracking what share of seasonal categories actually keep using the workflow after the initial launch month.",
+        "Total end-to-end hours from buyer meeting close to final approved line sheet compared against the pre-pilot baseline.",
+        "Number of positive comments posted inside the executive launch-announcement thread during week one.",
+        "Average word length of generated descriptions with longer paragraphs automatically scored as higher commercial quality.",
+        "Raw count of prompts typed per buyer per day regardless of whether outputs were usable or discarded."
+      ],
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "concept": "Balanced workflow measurement pairs efficiency (end-to-end cycle time vs. baseline), quality (error/rework rate), and sustained behavior change (repeat adoption after novelty wears off).",
+      "missingCheck": "Trap: Vanity activity metrics like prompt counts, output length, and launch buzz mask rework and abandonment.",
+      "optionRationales": [
+        "Correct: Tracking factual rework on fabric, sizing, and pricing ensures speed gains do not shift burden into costly corrections.",
+        "Correct: Post-launch retention shows whether the workflow genuinely helps teams beyond initial curiosity.",
+        "Correct: Comparing full cycle time against a historical baseline shows whether real calendar time was saved end to end.",
+        "Incorrect: Early launch enthusiasm reflects marketing momentum, not sustained operational value.",
+        "Incorrect: Verbosity does not correlate with buyer clarity or wholesale conversion on seasonal line sheets.",
+        "Incorrect: High prompt counts can actually indicate frustration, retries, and poorly structured workflows."
+      ],
+      "keyPoints": [
+        "baseline cycle time",
+        "rework rate",
+        "sustained adoption",
+        "balanced metrics"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-39",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "beginner",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Disclosure policy",
+        "Academic/training",
+        "Transparency"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A corporate ethics office publishes a short rule for internal job applicants and employees completing leadership self-assessments when using Claude for editing. Which approach reflects sound transparency?",
+      "options": [
+        "Ban mentioning AI assistance anywhere while secretly encouraging executives to have assistants generate complete self-reviews.",
+        "Allow AI tools to fabricate specific completed project metrics during self-reviews as long as the prose reads smoothly.",
+        "Allow clearly disclosed grammar/clarity polishing while keeping personal reflections authentic and following each program's stated AI rule.",
+        "Require employees to attach full raw chat transcripts containing unrelated personal questions to every HR performance packet."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Balanced transparency distinguishes permissible editing support from deceptive fabrication, pairs clear disclosure with authentic human content, and avoids unnecessary privacy over-sharing.",
+      "missingCheck": "Trap: Secret use undermines trust, while demanding unrelated raw chat transcripts leaks personal context unnecessarily.",
+      "optionRationales": [
+        "Incorrect: Covert executive-only use creates double standards and erodes ethical culture.",
+        "Incorrect: Fabricating performance metrics constitutes dishonesty and falsifies HR records.",
+        "Correct: Clear disclosure of editing assistance paired with authentic personal substance maintains fairness and trust.",
+        "Incorrect: Requiring unrelated personal chat histories violates data minimization and privacy proportionality."
+      ],
+      "keyPoints": [
+        "disclosure",
+        "authentic content",
+        "fairness",
+        "HR self-assessment"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-40",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Positive examples",
+        "Style matching",
+        "Customer support"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A regional coffee roaster wants Claude to reply to wholesale café emails using its signature concise, neighborly voice—never stiff corporate legalese. Which prompting technique transfers that voice most reliably?",
+      "options": [
+        "Type a single line stating 'Write like a nice coffee brand that cares deeply about quality and friendship with cafés.'",
+        "Include two or three short approved past email replies as labeled style examples illustrating the preferred length, greeting, and warmth.",
+        "Repeat the phrase 'be casual' six times in a row at the bottom of the email summary without showing any real messages.",
+        "Paste the roaster's 40-page equipment leasing agreement and ask Claude to borrow its sentence cadence for wholesale emails."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Few-shot examples demonstrate nuanced brand tone—rhythm, warmth, sign-offs, and conciseness—far more reliably than abstract adjectives alone.",
+      "missingCheck": "Trap: Abstract adjectives like 'friendly' or 'casual' mean very different things to different readers without concrete samples.",
+      "optionRationales": [
+        "Incorrect: Generic adjectives leave Claude guessing the exact register, often producing cliché warmth.",
+        "Correct: Showing 2–3 real approved replies anchors greeting style, phrasing warmth, and crisp pacing immediately.",
+        "Incorrect: Repeating 'be casual' adds emphasis without giving Claude concrete structural or lexical anchors.",
+        "Incorrect: Legal leasing agreements teach stiff contract cadence—the exact opposite of the desired neighborly tone."
+      ],
+      "keyPoints": [
+        "few-shot examples",
+        "brand voice",
+        "concrete samples",
+        "wholesale email"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-41",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Connectors vs uploads",
+        "Live data",
+        "Inventory ops"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An automotive parts distributor's account reps answer daily buyer calls asking about real-time regional warehouse stock and open backorder tickets that change hourly. Should reps upload weekly CSV snapshots or use an approved Connector?",
+      "options": [
+        "Store expected inventory forecasts inside each rep's personal memory setting so Claude estimates stock levels without checking.",
+        "Ask reps to paste the full year's historical shipment ledger manually inside every buyer phone-call chat thread.",
+        "Use an approved read-only Connector linked to the live inventory and ticketing systems so reps query current hourly status.",
+        "Upload Monday's CSV export into a shared Project and trust those static counts through Friday afternoon despite ongoing shipments."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Volatile operational facts that change hourly require live retrieval via governed Connectors; static uploads belong solely to slow-changing reference documents.",
+      "missingCheck": "Trap: Putting hourly-changing inventory into Project uploads guarantees stale promises by mid-morning.",
+      "optionRationales": [
+        "Incorrect: Personal memory is static and unsuitable for dynamic warehouse inventory figures.",
+        "Incorrect: Historical ledgers cannot tell a rep what is physically sitting on a shelf right now.",
+        "Correct: A read-only Connector retrieves up-to-date stock and backorder status directly from the authoritative live system.",
+        "Incorrect: A Monday CSV turns stale immediately as orders ship, causing inaccurate delivery commitments."
+      ],
+      "keyPoints": [
+        "live Connector",
+        "hourly volatility",
+        "static CSV trap",
+        "read-only lookup"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-42",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Project isolation",
+        "Multi-client agency",
+        "Access hygiene"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A boutique sustainability consultancy advises two competing packaged-beverage brands on packaging redesigns. How should the consultancy configure Claude Projects to prevent cross-client bleed?",
+      "options": [
+        "Merge both clients' competitor teardown decks into a single shared Artifact link labeled 'Draft Packaging Notes.'",
+        "Keep one combined 'Beverage Packaging Master Project' and ask staff to mention which client name applies inside each prompt.",
+        "Store Client A's launch calendar inside Client B's Project folder only temporarily while one consultant is out on vacation.",
+        "Create two separate, access-restricted Projects—one per client—holding strictly that client's files, tone guide, and assigned team members."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Dedicated per-client Projects enforce both confidentiality boundaries (least-privilege membership) and cognitive isolation (zero accidental brand-voice or data bleed).",
+      "missingCheck": "Trap: Prompt-level reminders ('focus only on Client A') do not provide real access control or prevent cross-contamination.",
+      "optionRationales": [
+        "Incorrect: Merging rival decks into a shared Artifact breaks client isolation and exposes proprietary research.",
+        "Incorrect: Combining rivals inside one Project risks accidental data leakage, mixed citations, and NDA breaches.",
+        "Incorrect: Temporarily mixing rival calendars violates confidentiality commitments regardless of vacation coverage.",
+        "Correct: Separate restricted Projects guarantee both technical access isolation and clean, uncontaminated client context."
+      ],
+      "keyPoints": [
+        "per-client Project",
+        "NDA isolation",
+        "no cross-client bleed",
+        "least-privilege"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-43",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "beginner",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Entity mix-ups",
+        "Fact checking",
+        "Sports sponsorship"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A minor-league baseball team's sponsorship coordinator asks Claude to draft an outreach profile on a regional bank headquartered in Ohio. Claude merges financial stats from a similarly named bank operating in Oregon into the pitch sheet. What review step prevents sending this error?",
+      "options": [
+        "Check that every paragraph uses polished business grammar and spells both Ohio and Oregon correctly throughout the one-pager.",
+        "Cross-check company headquarters, ticker/website, and key stats against the exact prospect's official investor page before emailing.",
+        "Ask Claude to reformat the pitch sheet with darker baseball-themed colors so the bank's executives focus on stadium branding.",
+        "Send the draft unchanged and rely on the bank's vice president to gently flag any financial mismatches during the intro call."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Entity conflation occurs when two organizations share similar names and details blur together. Checking disambiguating anchors (location, domain, ticker) against primary sources catches the swap.",
+      "missingCheck": "Trap: Fluent prose and accurate spelling do not catch facts pulled from a different company with a similar name.",
+      "optionRationales": [
+        "Incorrect: Grammar checks confirm spelling of state names, not whether the financial data belongs to the right bank.",
+        "Correct: Verifying disambiguating identifiers directly on the target bank's official site immediately catches cross-entity mix-ups.",
+        "Incorrect: Visual styling updates mask nothing and do not correct wrong company financials.",
+        "Incorrect: Catching basic prospect-profile errors after sending signals carelessness and damages sponsorship credibility."
+      ],
+      "keyPoints": [
+        "entity conflation",
+        "similar company names",
+        "official source check",
+        "sponsorship pitch"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-44",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "beginner",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Readiness assessment",
+        "Task fit",
+        "Landscape services"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A commercial landscaping firm asks where Claude provides immediate, safe productivity gains for its regional branch managers. Which task is the best starting workflow?",
+      "options": [
+        "Turning messy weekly site-walk notes into clean client maintenance updates with next-visit checklists for manager review.",
+        "Operating automated commercial lawn-mowing tractors across occupied office parks during peak pedestrian lunch hours.",
+        "Approving employee workers'-compensation injury settlements automatically based on short SMS descriptions from foremen.",
+        "Signing multi-year municipal snow-removal indemnity contracts directly without legal or insurance broker review."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Ideal starter workflows translate messy operational notes into clear, verifiable written deliverables reviewed by domain owners before distribution.",
+      "missingCheck": "Trap: Physical autonomy, binding legal contracts, and injury settlements sit outside safe initial business AI use.",
+      "optionRationales": [
+        "Correct: Converting site-walk notes into structured client updates is repetitive, text-based, low-risk, and easily reviewed by managers.",
+        "Incorrect: Autonomous heavy-machinery safety falls outside language-model office workflows.",
+        "Incorrect: Workers'-compensation decisions are regulated claims processes requiring licensed human adjusters.",
+        "Incorrect: Binding legal indemnity terms require qualified contract and insurance review before signature."
+      ],
+      "keyPoints": [
+        "starter workflow",
+        "site-walk notes",
+        "structured client update",
+        "low-risk fit"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-45",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Data minimization",
+        "Customer records",
+        "Retail banking"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A mortgage servicing analyst wants Claude to improve the clarity of an explanation letter drafted for a borrower asking about escrow-tax timing. What should the analyst paste into the prompt?",
+      "options": [
+        "The borrower's complete 140-page closing disclosure, SSN, bank routing number, and home address so the explanation feels realistic.",
+        "The borrower's unredacted credit report PDF alongside an internal underwriting email discussing payment-history concerns.",
+        "A screenshot of the servicing portal's admin dashboard showing the last 12 borrowers who called the queue that morning.",
+        "Only the draft explanatory text with generic placeholders like [Borrower Name] and rounded sample dollar amounts—no SSN, loan ID, or address."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Data minimization means supplying only the minimum information required for the task. Improving letter clarity requires zero personal identifiers or account numbers.",
+      "missingCheck": "Trap: Convenience pasting exposes unrelated sensitive customer records when simple placeholders work equally well.",
+      "optionRationales": [
+        "Incorrect: Full closing disclosures, SSNs, and routing numbers create unnecessary privacy and regulatory risk.",
+        "Incorrect: Credit reports and underwriting history add sensitive PII irrelevant to improving letter readability.",
+        "Incorrect: Portal screenshots inadvertently expose a dozen unrelated borrowers' account information.",
+        "Correct: Generic placeholders give Claude everything needed to polish clarity while keeping customer PII completely out of the prompt."
+      ],
+      "keyPoints": [
+        "data minimization",
+        "placeholders",
+        "no SSN/loan ID",
+        "escrow clarity"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-46",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Self-check prompt",
+        "Completeness",
+        "Operations"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A commercial bakery chain uses Claude to convert multi-store weekend ordering emails into one consolidated flour-and-butter prep list. Occasionally one small store's note gets dropped from the summary. What prompt instruction reduces silent omissions?",
+      "options": [
+        "Ask Claude to write the consolidated prep list inside a neat two-column table using bold headings for major flour varieties.",
+        "State the expected store count upfront and add a closing check listing included stores plus any missing emails.",
+        "Ask Claude to summarize the emails twice in a row using the exact same phrasing and drop the second paragraph.",
+        "Tell Claude to skip mentioning stores that ordered zero croissants so the final kitchen printout uses fewer sheets of paper."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Asking for explicit input-to-output reconciliation (expected count, included items, missing items) surfaces dropped records immediately instead of letting omissions pass silently.",
+      "missingCheck": "Trap: Aesthetic formatting never alerts kitchen staff when one store's email silently disappeared from the roll-up.",
+      "optionRationales": [
+        "Incorrect: Bold table headings look clean even when an entire store's order row is silently omitted.",
+        "Correct: Explicit store-count reconciliation forces visibility over every single store—flagging missing or unclear submissions immediately.",
+        "Incorrect: Simply repeating text without reconciliation checks does not guarantee completeness.",
+        "Incorrect: Allowing silent skips makes it impossible to tell an actual zero order from a dropped store email."
+      ],
+      "keyPoints": [
+        "reconciliation line",
+        "expected count",
+        "silent omissions",
+        "batch roll-up"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-47",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Chunking long files",
+        "Accuracy",
+        "Due diligence"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A private-equity analyst needs exact covenant exceptions pulled from five scanned 80-page equipment-leasing agreements bundled into one 400-page PDF. Asking for 'everything important' in one single pass misses three minor fee clauses in Agreement 4. What approach improves recall?",
+      "options": [
+        "Ask Claude 'Are you totally sure you read all 400 pages?' inside the same chat without narrowing the extraction task.",
+        "Compress the 400-page PDF to lower image resolution so it uploads twice as fast inside the same broad single-pass chat.",
+        "Shorten the request to 'Give me 3 bullets total' so Claude stops spending effort on Agreement 4's dense legal schedules.",
+        "Split the bundle by agreement, apply a fixed checklist to each file, then reconcile all results."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Processing huge bundled files in logical per-document chunks with targeted checklists sharply improves recall and eliminates 'lost in the middle' omissions.",
+      "missingCheck": "Trap: Compressing scanned PDFs worsens OCR readability, while asking 'are you sure?' does not recover missed clauses.",
+      "optionRationales": [
+        "Incorrect: Self-confirmation prompts rarely retrieve details skipped during an overly broad single pass.",
+        "Incorrect: Lowering scan resolution degrades tiny legal footnotes and increases missed exceptions.",
+        "Incorrect: Asking for three bullets amplifies omission risk across dense multi-agreement schedules.",
+        "Correct: Per-agreement chunking with a fixed checklist ensures Agreement 4 receives full attention before cross-deal consolidation."
+      ],
+      "keyPoints": [
+        "per-document chunking",
+        "targeted checklist",
+        "high recall",
+        "long PDF bundle"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-48",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Archive cleanup",
+        "Knowledge clutter",
+        "Support ops"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Over 14 months, a regional telecom's billing-support Project accumulated 42 uploaded documents including duplicate FAQ exports, expired promo flyers, and unapproved draft scripts. Agents report contradictory answers. What is the highest-impact cleanup?",
+      "options": [
+        "Upload 10 extra summary PDFs explaining which of the existing 42 files seem least outdated without deleting any originals.",
+        "Instruct agents to start every support chat with a 300-word disclaimer listing all 18 expired promotional filenames.",
+        "Switch the Project's default model from Sonnet 5.6 to Fable 5.2 while leaving all 42 contradictory files active.",
+        "Prune duplicates, archive expired promos, and keep one clearly named current version per billing policy."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Curating Project knowledge means subtracting noise as rigorously as adding updates. Pruning duplicates and expired items immediately restores clear, consistent answers.",
+      "missingCheck": "Trap: Adding meta-guides or upgrading models does not cleanly solve a bloated library full of contradictory active files.",
+      "optionRationales": [
+        "Incorrect: Adding summary guides atop 42 noisy files increases clutter and can introduce yet another mismatch.",
+        "Incorrect: Forcing agents to recite 18 dead filenames wastes time and still leaves stale promo terms inside context.",
+        "Incorrect: A stronger model cannot reliably guess which expired flyer your billing team secretly meant to retire.",
+        "Correct: Removing duplicates and expired promos leaves a lean, authoritative library with one current source per topic."
+      ],
+      "keyPoints": [
+        "prune duplicates",
+        "archive expired promos",
+        "lean library",
+        "single version"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-49",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Timeline errors",
+        "Chronology check",
+        "Legal intake"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A maritime insurer's claims reviewer uploads 30 emails from a cargo-spoilage dispute and asks Claude for a chronological timeline. Noticeably later, Claude lists an inspection report dated March 4 as occurring 'after' a settlement offer dated March 12 because of inconsistent U.S. vs. European date formats. What is the best control?",
+      "options": [
+        "Assume chronological summaries built from email threads are automatically sorted because emails contain standard headers.",
+        "Sort the PDF pages alphabetically by sender surname before uploading so international date conventions stop appearing adjacent.",
+        "Require Claude to display raw original date strings alongside normalized YYYY-MM-DD dates, then spot-check pivotal milestone emails.",
+        "Ask Claude to hide dates completely and present the spoilage dispute strictly as undated thematic bullet points for adjusters."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Ambiguous numeric dates (03/04 vs. 04/03) often invert event sequences across international threads. Preserving raw date strings beside ISO-normalized dates makes errors instantly auditable.",
+      "missingCheck": "Trap: Clean chronological bullet lists often hide silent DD/MM versus MM/DD date inversions that flip causation.",
+      "optionRationales": [
+        "Incorrect: Mixed-locale text bodies frequently override header sorting and cause silent timeline reversals.",
+        "Incorrect: Alphabetizing by sender breaks chronology and does not resolve numeric date ambiguity.",
+        "Correct: Pairing original date text with ISO YYYY-MM-DD format exposes locale swaps immediately during milestone verification.",
+        "Incorrect: Removing dates destroys causation analysis essential to evaluating spoilage claims and liability."
+      ],
+      "keyPoints": [
+        "date format mismatch",
+        "YYYY-MM-DD",
+        "raw date citation",
+        "chronology QA"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-50",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Escalation matrix",
+        "Cross-team design",
+        "Travel agency"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A boutique luxury travel agency uses Claude to assemble itinerary drafts and visa-requirement reminders for international clients. Which safeguard prevents serious trip disruptions when entry rules vary by passport?",
+      "options": [
+        "Instruct Claude to write visa reminders in an assertive, confident voice so nervous travelers stop double-checking consulate websites.",
+        "Flag all visa, passport-validity, and health-entry lines as 'Unverified Draft' until an agent confirms them against official government advisories.",
+        "Restrict Claude strictly to domestic road-trip recommendations while storing all international hotel confirmations on loose paper slips.",
+        "Send itineraries automatically 24 hours after payment receipt so agents can save time by never checking embassy policy updates."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Embedding explicit verification flags ('Unverified Draft') inside generated artifacts ensures downstream humans confirm volatile external rules before clients act on them.",
+      "missingCheck": "Trap: Confident AI-generated visa wording can leave travelers denied boarding if rules shifted or depend on nationality.",
+      "optionRationales": [
+        "Incorrect: Assertive tone masks uncertainty and discourages essential confirmation against authoritative entry rules.",
+        "Correct: Explicit draft markers force verification against official consulate/government advisories before client issuance.",
+        "Incorrect: Abandoning all international drafting forfeits major itinerary-formatting value when simple verification tags solve the risk.",
+        "Incorrect: Auto-sending unverified visa guidance risks denied boarding, canceled trips, and severe agency liability."
+      ],
+      "keyPoints": [
+        "verification marker",
+        "volatile external rules",
+        "visa advisories",
+        "travel workflow"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-51",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Deepfake/impersonation",
+        "Communications ethics",
+        "Executive comms"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A marketing manager suggests using Claude to generate glowing fake customer testimonials attributed to realistic fictional job titles on the company's new landing page to accelerate early sales. How should the compliance reviewer respond?",
+      "options": [
+        "Reject fabricated testimonials because misrepresenting fictional endorsements deceives buyers and violates consumer-protection rules.",
+        "Keep the invented quotes live for 60 days until real pilot customers agree to share authentic feedback later this quarter.",
+        "Approve them as long as the fictional customer first names sound ordinary enough that visitors assume they are genuine buyers.",
+        "Add the word 'illustrative' in tiny pale-gray 6-point text inside the website privacy policy footer rather than near the quotes."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Presenting synthetic endorsements as genuine customer testimonials violates deceptive-marketing laws and destroys brand trust. Marketing claims must reflect real, consented feedback.",
+      "missingCheck": "Trap: Buried disclaimers and temporary placeholders do not legalize fabricated customer reviews.",
+      "optionRationales": [
+        "Correct: Fabricated endorsements are deceptive advertising; only verified, consented customer quotes belong on marketing pages.",
+        "Incorrect: Temporarily publishing fake reviews still misleads live prospects making purchasing decisions.",
+        "Incorrect: Making invented personas look more realistic increases deception and regulatory risk rather than reducing it.",
+        "Incorrect: Hidden fine print in a footer does not cure misleading headline testimonials."
+      ],
+      "keyPoints": [
+        "fake testimonials",
+        "deceptive marketing",
+        "consumer protection",
+        "brand trust"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-52",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Decompose complex ask",
+        "Multi-stage prompting",
+        "Event planning"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An architecture conference planner pastes 15 messy sponsor contracts, a budget cap, and speaker bios into one giant prompt asking simultaneously for risk flags, schedule conflicts, booth assignments, and social-media teasers. Outputs look shallow and miss contract clashes. What fixes this?",
+      "options": [
+        "Split the work sequentially: extract contract terms first, check conflicts second, then draft assignments and promos.",
+        "Keep all four tasks combined in one massive message and ask Claude to finish the entire answer inside a strict 200-word budget.",
+        "Paste the combined prompt three separate times across random afternoon hours until one response feels surprisingly thorough.",
+        "Translate all 15 sponsor contracts into bulleted haikus first so the combined prompt consumes fewer characters overall."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Breaking complex multi-objective asks into clean sequential stages lets each step receive full focus, allows human review between stages, and prevents shallow blended outputs.",
+      "missingCheck": "Trap: Cramming extraction, conflict checking, planning, and copywriting into one tight prompt guarantees diluted attention.",
+      "optionRationales": [
+        "Correct: Staged extraction -> conflict check -> assignment -> promo copy lets the planner verify facts before generating public teasers.",
+        "Incorrect: Compressing four complex deliverables into 200 words forces catastrophic loss of contract detail.",
+        "Incorrect: Random retries without task decomposition waste time and leave the structural overload intact.",
+        "Incorrect: Poetic compression strips precise deliverables, dates, and exclusivity clauses from legal contracts."
+      ],
+      "keyPoints": [
+        "task decomposition",
+        "sequential steps",
+        "verify between stages",
+        "shallow output fix"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-53",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Vision / charts",
+        "Dense tables",
+        "Scientific/lab ops"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A water-treatment engineering team wants Claude to interpret scanned multi-line turbidity charts and tiny handwritten lab bench notes alongside printed EPA compliance limits. Which capability approach maximizes accuracy?",
+      "options": [
+        "Shrink all chart screenshots down to thumbnail size inside one composite JPEG to minimize upload count per chat.",
+        "Use crisp high-res images with Opus 5.6, transcribe values with uncertainty flags, and verify readings manually.",
+        "Ask Haiku 5.5 to estimate the missing turbidity peaks purely from the printed EPA pass/fail limit table without uploading the chart.",
+        "Trust handwritten decimal readings automatically as final EPA submissions without having a lab technician double-check flagged points."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Dense visual charts and handwriting demand clear resolution, a capable model tier (Opus 5.6), explicit transcription-with-uncertainty steps, and human verification before regulatory use.",
+      "missingCheck": "Trap: Blurry thumbnails and unchecked handwriting transcription silently turn decimals like 0.8 into 8.0 or 0.3.",
+      "optionRationales": [
+        "Incorrect: Shrinking charts into a composite thumbnail destroys axis tick labels and tiny handwritten decimals.",
+        "Correct: High-resolution input, strong visual comprehension, flagged uncertainty, and human check prevent regulatory data errors.",
+        "Incorrect: Limits tables show thresholds, not actual measured lab readings.",
+        "Incorrect: Submitting unverified handwriting transcriptions risks false EPA compliance reporting."
+      ],
+      "keyPoints": [
+        "high-res charts",
+        "handwriting QA",
+        "uncertainty flags",
+        "Opus 5.6"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-54",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Continuity planning",
+        "Shared ownership",
+        "Offboarding"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A hospital foundation's sole communications coordinator built the entire Donor Stewardship Project, stores the only copy of its prompt templates on a personal desktop, and gives two weeks' notice. What transition step prevents operational breakdown?",
+      "options": [
+        "Recreate every template blindly from memory next quarter after the old account is automatically wiped by IT.",
+        "Keep the departing coordinator's personal login active indefinitely so remaining staff can share that password to edit templates.",
+        "Wait until the coordinator's final afternoon and ask them to email raw chat links to the VP's inbox without checking access rights.",
+        "Transfer ownership to a backup steward, move templates into a shared workspace, and review active instructions together."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Key-person dependency vanishes when critical Projects have co-owners, templates live in shared governed repositories, and offboarding includes structured handoff before account revocation.",
+      "missingCheck": "Trap: Sharing a departed employee's login violates security, while waiting until deactivation risks losing critical assets.",
+      "optionRationales": [
+        "Incorrect: Rebuilding from memory wastes weeks and drops nuanced institutional wording and escalation rules.",
+        "Incorrect: Leaving former employees' logins active creates serious audit, privacy, and security violations.",
+        "Incorrect: Last-minute raw chat links fail if permissions or ownership break when the departing seat closes.",
+        "Correct: Shared ownership, centralized templates, and a live handoff protect continuity while allowing timely IT deprovisioning."
+      ],
+      "keyPoints": [
+        "transfer ownership",
+        "eliminate single point of failure",
+        "centralized templates",
+        "offboarding"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-55",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Tone bias",
+        "Crisis comms",
+        "Brand safety"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A food-packaging manufacturer recalls one lot of faulty lid seals and asks Claude to draft a customer advisory. The generated draft minimizes the issue as 'a tiny hiccup that affected practically nobody' and omits the batch code lookup instructions. Which review dimension failed?",
+      "options": [
+        "Regulatory seriousness and completeness, because crisis notices require transparent risk framing and concrete customer action steps.",
+        "Keyword density, because the advisory did not repeat the manufacturer's brand slogan at least three times in the opening paragraph.",
+        "Slide layout readiness, because recall advisories should be presented as colorful marketing infographics rather than plain text.",
+        "Vocabulary variety, because using everyday words like 'tiny' makes official recall notices less memorable to warehouse buyers."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Product recalls require factual, non-defensive tone plus exact batch codes, remedies, and safety actions. Minimizing risk erodes public trust and triggers regulatory scrutiny.",
+      "missingCheck": "Trap: Upbeat PR phrasing that downplays hazards creates legal exposure and leaves customers unable to identify affected lots.",
+      "optionRationales": [
+        "Correct: Recall notices must state scope accurately without minimizing risk and provide exact lot-lookup and return instructions.",
+        "Incorrect: Repeating marketing slogans is inappropriate during safety or quality recall notifications.",
+        "Incorrect: Plain accessible formatting is preferred for urgent recalls; colorful graphics can slow comprehension.",
+        "Incorrect: The issue is misleading minimization and missing instructions, not plain vocabulary choice."
+      ],
+      "keyPoints": [
+        "crisis communication",
+        "risk minimization",
+        "batch code instructions",
+        "completeness"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-56",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Feedback loop",
+        "Continuous improvement",
+        "Support ops"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A home-appliance warranty center lets agents edit Claude-drafted troubleshooting replies. Every week agents fix the exact same outdated dryer error-code step—yet nobody logs the pattern, so the prompt stays broken for months. What workflow fix closes the loop?",
+      "options": [
+        "Ask agents to silently copy-paste their favorite personal workaround from sticky notes without alerting the warranty knowledge team.",
+        "Ban agents from editing AI drafts at all so management can observe identical error-code replies across every customer ticket.",
+        "Add a lightweight weekly review where agents tag recurring draft corrections so the workflow owner updates the shared knowledge file.",
+        "Increase monthly AI seat licenses across every shift so agents can regenerate the flawed reply twice as fast before editing it."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Human edits are gold-standard improvement signals. Capturing recurring corrections on a regular cadence turns repeated manual rework into permanent source updates.",
+      "missingCheck": "Trap: Without a feedback channel from frontline editors to knowledge owners, identical defects persist indefinitely.",
+      "optionRationales": [
+        "Incorrect: Personal sticky-note workarounds fragment accuracy and keep new agents repeating the same error.",
+        "Incorrect: Sending known-wrong troubleshooting steps damages safety, trust, and repeat call volume.",
+        "Correct: Tagging recurring edits feeds real defect signals directly back to owners who fix the underlying documentation once.",
+        "Incorrect: Faster retries do not fix an outdated knowledge source—they just repeat the same mistake more quickly."
+      ],
+      "keyPoints": [
+        "feedback loop",
+        "recurring edits",
+        "knowledge update",
+        "frontline signal"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-57",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Third-party risk",
+        "Subprocessors",
+        "Public sector"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A county public-health department hires an external consulting firm to analyze community vaccination-outreach feedback. Before the consultants run any survey comments through Claude, what governance step belongs in the contract or project kickoff?",
+      "options": [
+        "Let consultants upload full resident phone numbers and home zip codes as long as they promise to delete browser history on Friday.",
+        "Assume any licensed consulting firm may freely copy public-health survey exports into personal consumer accounts to save money.",
+        "Skip formal documentation entirely so the outreach dashboard launches three days ahead of the county board's informal preview meeting.",
+        "Confirm approved enterprise platform terms, PII stripping rules, data-retention boundaries, and explicit county authorization for AI tool use."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Downstream vendors processing public or regulated datasets remain bound by the client's governance terms. Explicit authorization, enterprise controls, and retention rules must be confirmed upfront.",
+      "missingCheck": "Trap: Outsourcing work does not outsource accountability—vendors require clear AI usage boundaries before touching data.",
+      "optionRationales": [
+        "Incorrect: Deleting local browser history does not remove uploaded data from unapproved platforms or satisfy audit rules.",
+        "Incorrect: Personal consumer accounts violate public-sector governance and create unmanaged data exposure.",
+        "Incorrect: Speeding past authorization exposes the county to privacy incidents and public-trust backlash.",
+        "Correct: Upfront written authorization, enterprise privacy terms, redaction standards, and retention controls govern vendor AI use safely."
+      ],
+      "keyPoints": [
+        "vendor AI governance",
+        "public sector",
+        "explicit authorization",
+        "PII stripping"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-58",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Constraint precision",
+        "Decision memos",
+        "Executive briefing"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A museum CFO asks Claude to summarize three fundraising-software bids for a busy trustee finance committee that meets for only 15 minutes on this item. Which two prompt specifications will yield the sharpest decision-ready brief? (Select two.)",
+      "options": [
+        "Ask for an exhaustive narrative history of cloud fundraising software dating back to 1998 to orient new trustees broadly.",
+        "Request that missing migration fees be filled in quietly with rough guesses so the table displays zero blank cells.",
+        "Request a one-page comparison matrix covering 3-year total cost, donor-CRM integration, implementation timeline, and top two risks per vendor.",
+        "Instruct Claude to pick one winning vendor decisively and hide the runner-up's lower pricing option to streamline voting.",
+        "Require separating verified vendor-quoted facts from 'Questions to Clarify' where a bid omitted pricing or migration fees."
+      ],
+      "correctIndices": [
+        2,
+        4
+      ],
+      "concept": "Decision-ready executive prompts specify scannable comparison dimensions aligned to time limits and separate verified facts explicitly from missing vendor disclosures.",
+      "missingCheck": "Trap: Hiding runner-up pricing or guessing missing fees robs trustees of fiduciary oversight.",
+      "optionRationales": [
+        "Incorrect: Decades of historical background waste limited trustee meeting time on irrelevant context.",
+        "Incorrect: Guessing missing fees fabricates numbers that distort true total-cost comparisons.",
+        "Correct: A tight one-page matrix aligned to core decision criteria fits a 15-minute committee discussion cleanly.",
+        "Incorrect: Suppressing competing pricing facts undermines neutral executive decision-making.",
+        "Correct: Calling out missing pricing or migration fees as clarifying questions protects the CFO from hidden post-signature costs."
+      ],
+      "keyPoints": [
+        "comparison matrix",
+        "missing-fee flags",
+        "decision-ready brief",
+        "fiduciary clarity"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-59",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Multi-tier pipeline",
+        "Cost control",
+        "Capability selection"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A national telecom firm handles 50,000 monthly enterprise-support artifacts spanning quick spam filtering, daily summary drafting, and rare high-value SLA breach investigations. Which three design choices reflect smart capability and model selection? (Select three.)",
+      "options": [
+        "Run every single incoming spam filter through Fable 5.2 so automated junk-mail tagging uses maximum deep reasoning.",
+        "Attach the entire 10-year SLA archive PDF to every simple password-reset summary for uniform background awareness.",
+        "Deliver interactive SLA-credit calculators to account directors as messy raw HTML code pasted inline without Artifacts.",
+        "Escalate rare, multi-contract SLA breach analyses to Claude Opus 5.6 or Fable 5.2 with mandatory human legal sign-off.",
+        "Route the 50,000 quick spam/intent filters to Claude Haiku 5.5 to keep cost and response latency minimal.",
+        "Use Claude Sonnet 5.6 as the default for daily support summary drafting and standard customer-response preparation."
+      ],
+      "correctIndices": [
+        3,
+        4,
+        5
+      ],
+      "concept": "Tiered model portfolios assign Haiku 5.5 to high-volume triage, Sonnet 5.6 to everyday work, and Opus 5.6/Fable 5.2 to rare high-complexity analysis—matching cost directly to cognitive demand.",
+      "missingCheck": "Trap: One-size-fits-all premium models waste budget, while bloating simple contexts hurts both speed and accuracy.",
+      "optionRationales": [
+        "Incorrect: Running spam filtering on Fable 5.2 wastes massive budget and latency on trivial classification.",
+        "Incorrect: Attaching a 10-year SLA archive to password resets degrades signal-to-noise and bloats token use.",
+        "Incorrect: Interactive tools belong cleanly in Artifacts rather than dumped inline as raw markup.",
+        "Correct: Escalating rare complex SLA disputes to Opus 5.6/Fable 5.2 paired with legal sign-off focuses premium spend where stakes justify it.",
+        "Correct: Haiku 5.5 handles huge volumes of simple spam/routing decisions rapidly at a fraction of larger-tier costs.",
+        "Correct: Sonnet 5.6 hits the quality/cost sweet spot for daily summaries and standard replies."
+      ],
+      "keyPoints": [
+        "tiered model routing",
+        "Haiku 5.5",
+        "Sonnet 5.6",
+        "Opus/Fable escalation"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-60",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Enterprise rollout",
+        "Prompt library",
+        "Governance standards"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A multinational logistics provider builds a company-wide Prompt & Knowledge Library inside Claude for regional operations teams. Which three standards keep the library trustworthy, searchable, and safe to reuse across 12 countries? (Select three.)",
+      "options": [
+        "Require standard metadata on every saved template: clear purpose, target audience, required inputs, named owner, and last-reviewed date.",
+        "Separate global core policies from country-specific addenda so regional teams update local rules without accidentally altering global standards.",
+        "Encourage every country lead to store confidential customer contract templates inside the public company-wide quick-start folder.",
+        "Use consistent naming conventions incorporating region and effective date (e.g., `EMEA_Claims_SOP_2026-11.pdf`) instead of vague labels like `final_v3`.",
+        "Freeze every template permanently after translation so changing customs tariffs never trigger template maintenance work.",
+        "Allow anonymous uploads with zero review notes so staff can drop unvetted experimental prompts straight into certified folders."
+      ],
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "concept": "Scalable enterprise knowledge libraries combine structured metadata, deterministic naming with dates/regions, and modular global-vs-local architecture.",
+      "missingCheck": "Trap: Vague filenames (`final_v3`), unvetted anonymous uploads, and mixing global with local rules cause rapid library decay.",
+      "optionRationales": [
+        "Correct: Standardized metadata tells any teammate immediately what a template does, what inputs it needs, and whether it is current.",
+        "Correct: Modular global-core plus local-addenda layering keeps shared standards stable while allowing safe regional updates.",
+        "Incorrect: Confidential customer contracts belong in restricted workspaces, never a broad company-wide quick-start folder.",
+        "Correct: Predictable region-and-date filenames make searching and retiring superseded policies effortless across 12 countries.",
+        "Incorrect: Customs and logistics regulations evolve constantly; frozen templates quickly yield non-compliant guidance.",
+        "Incorrect: Anonymous unvetted uploads erode trust across certified operational folders."
+      ],
+      "keyPoints": [
+        "template metadata",
+        "naming convention",
+        "global vs local",
+        "certified library"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-61",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Denominator error",
+        "Statistical literacy",
+        "HR analytics"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A childcare center network asks Claude to summarize an employee turnover spreadsheet. Claude reports that 'Center B has double the churn risk of Center A' because Center B lost 4 teachers while Center A lost 2—ignoring that Center B employs 80 teachers and Center A employs 20. What flaw did Claude miss?",
+      "options": [
+        "Using bar-chart descriptions instead of pie-chart descriptions when presenting small integer values below ten.",
+        "Relying on an outdated salary survey rather than multiplying Center A's departures by regional inflation indexes.",
+        "Confusing raw headcount totals with turnover rates by ignoring each center's underlying staffing denominator.",
+        "Failing to adjust teacher departure dates for leap years when comparing annual classroom scheduling calendars."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Comparing raw counts across unequal group sizes produces inverted conclusions (here Center A actually has 10% turnover vs. Center B's 5%). Always verify denominators and rates.",
+      "missingCheck": "Trap: Persuasive 'double the risk' wording often compares raw numerators without dividing by population size.",
+      "optionRationales": [
+        "Incorrect: Chart type prose does not correct a fundamental numerator-only comparison fallacy.",
+        "Incorrect: Regional inflation does not fix comparing raw departure counts across differently sized centers.",
+        "Correct: Dividing departures by staff size flips the conclusion—Center A's rate (10%) is actually double Center B's (5%).",
+        "Incorrect: Leap-year adjustments are irrelevant to basic headcount-normalized turnover rates."
+      ],
+      "keyPoints": [
+        "denominator error",
+        "raw count vs rate",
+        "statistical QA",
+        "turnover analysis"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-62",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Batching vs interactive",
+        "Workflow pacing",
+        "Insurance ops"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A regional health-plan operations team processes two very different workloads: real-time nurse hotline call notes needing instant summaries, and 600 monthly provider-credentialing files reviewed by next Friday. How should the workflow separate these two streams?",
+      "options": [
+        "Route live nurse notes through a fast low-latency interactive workflow and process non-urgent credentialing files in scheduled, audited batches.",
+        "Force both workloads into one shared single-threaded chat window operated sequentially by one coordinator during afternoon hours.",
+        "Process all 600 provider-credentialing files individually via frantic ad-hoc copy-paste sessions with no tracker or QA checklist.",
+        "Delay live nurse hotline summaries until month-end batch processing so all operational records finish at an identical calendar timestamp."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Effective workflow architecture matches processing mode to urgency: low-latency interactive paths for live operations, structured audited batches for high-volume back-office reviews.",
+      "missingCheck": "Trap: Treating real-time and next-week workloads identically either delays urgent care workflows or strips auditability from bulk reviews.",
+      "optionRationales": [
+        "Correct: Separating real-time summaries from scheduled credentialing batches optimizes speed, auditability, and cost for each SLA.",
+        "Incorrect: One sequential chat window creates an operational bottleneck and mixes unrelated patient and provider contexts.",
+        "Incorrect: Unstructured copy-paste runs risk skipped files, inconsistent extraction, and missed credentialing gaps.",
+        "Incorrect: Delaying live nurse notes until month-end destroys their clinical and operational value."
+      ],
+      "keyPoints": [
+        "real-time vs batch",
+        "SLA alignment",
+        "audited bulk review",
+        "workload separation"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-63",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Shadow IT",
+        "User enablement",
+        "Enterprise rollout"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An engineering-services firm discovers junior estimators are forwarding bid spreadsheets to unapproved free AI websites because the official Claude Enterprise rollout felt 'too slow to request access.' Which executive response reduces risk most effectively?",
+      "options": [
+        "Ignore the findings entirely because junior estimators rarely prepare bids valued above half a million dollars.",
+        "Send an aggressive all-staff warning threatening termination without simplifying the three-week IT ticket queue for approved access.",
+        "Streamline fast provisioning into Claude Enterprise with brief training on why unapproved tools are blocked.",
+        "Disable company internet access to every web domain containing the letters 'AI' while leaving personal smartphone tethering unaddressed."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Shadow AI usually reflects unmet workflow demand colliding with slow official onboarding. Making the secure path fast and practical beats punitive bans alone.",
+      "missingCheck": "Trap: Harsh threats without usable approved alternatives just drive shadow AI onto personal phones.",
+      "optionRationales": [
+        "Incorrect: Bid spreadsheets contain sensitive pricing strategy regardless of deal size and must stay governed.",
+        "Incorrect: Pure threats without fixing the slow ticket process push staff toward covert personal-device workarounds.",
+        "Correct: Removing provisioning friction and teaching practical safe habits channels real demand directly into governed Enterprise workspaces.",
+        "Incorrect: Brittle domain keyword blocks fail on tethering and block legitimate vendor documentation sites."
+      ],
+      "keyPoints": [
+        "shadow AI",
+        "fast provisioning",
+        "secure path",
+        "practical training"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-64",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Abstention & grounding",
+        "Policy assistant",
+        "Compliance QA"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A municipal housing authority builds a reusable prompt template for staff to answer tenant eligibility inquiries strictly from the approved 2026 Program Manual. Which three instructions prevent invented policy rules? (Select three.)",
+      "options": [
+        "Drop section headings from citations because internal reference codes confuse staff trying to read replies quickly.",
+        "Offer plausible statewide housing-program rules from general memory whenever the municipal manual lacks a paragraph on the topic.",
+        "Quote eligibility thresholds, income bands, and deadlines verbatim rather than paraphrasing them loosely from memory.",
+        "Answer ambiguously worded tenant questions with a confident 'Likely Eligible' estimate so callers feel reassured immediately.",
+        "Answer exclusively using excerpts from the uploaded 2026 Program Manual and cite the exact section heading for each rule stated.",
+        "When the manual does not address a tenant's specific situation, respond 'Not covered in 2026 Manual — escalate to Housing Specialist.'"
+      ],
+      "correctIndices": [
+        2,
+        4,
+        5
+      ],
+      "concept": "Strict grounded-Q&A prompts combine source-only restrictions, explicit abstention/escalation scripts, and verbatim quoting for numeric thresholds and deadlines.",
+      "missingCheck": "Trap: Helpful fallback guesses from general knowledge or 'Likely Eligible' reassurances mislead vulnerable applicants.",
+      "optionRationales": [
+        "Incorrect: Removing section citations eliminates quick staff verification before responding to tenants.",
+        "Incorrect: Mixing statewide general memory rules with municipal policy can give tenants inaccurate eligibility advice.",
+        "Correct: Verbatim quoting protects exact income bands, thresholds, and deadlines from subtle paraphrase drift.",
+        "Incorrect: Premature 'Likely Eligible' reassurances create false expectations and complaint risk.",
+        "Correct: Constraining answers strictly to the manual with section citations makes every policy reply auditable.",
+        "Correct: A fixed abstention-and-escalation sentence stops the model from filling policy gaps with plausible inventions."
+      ],
+      "keyPoints": [
+        "strict grounding",
+        "abstention script",
+        "verbatim thresholds",
+        "section citation"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-65",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Scope creep",
+        "Instruction adherence",
+        "Policy review"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An HOA property-management firm asks Claude to summarize only the parking rules from a 50-page community covenant. Claude returns a summary mixing parking limits with pet-weight rules and swimming-pool hours, calling them 'helpful bonus policies.' Why should the reviewer trim it?",
+      "options": [
+        "Scope creep adds unrequested clauses that confuse residents and introduce extra liability if non-requested policies changed recently.",
+        "Longer answers always exceed standard email delivery limits and automatically get blocked by residential spam filters.",
+        "Swimming-pool hours cannot be summarized accurately without running the entire covenant through an image-generation model first.",
+        "Community covenants legally prohibit summarizing pet rules unless a licensed veterinarian signs off on each paraphrased bullet."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Evaluating output means checking scope discipline as well as factual accuracy. Unrequested 'helpful extras' bloat deliverables and expose teams to unverified policy claims.",
+      "missingCheck": "Trap: 'Bonus' unrequested details often escape verification and create noise or accidental misinformation.",
+      "optionRationales": [
+        "Correct: Adding unrequested pet and pool rules wastes reader focus and introduces unverified terms outside the task scope.",
+        "Incorrect: A few extra bullets will not trigger email size limits or spam filters; relevance and accuracy are the issue.",
+        "Incorrect: Image models are unrelated to summarizing text-based covenant rules.",
+        "Incorrect: There is no legal rule requiring veterinarian review of HOA pet-policy summaries."
+      ],
+      "keyPoints": [
+        "scope discipline",
+        "unrequested extras",
+        "resident notice",
+        "verification burden"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-66",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Connector troubleshooting",
+        "Source trust",
+        "Retail ops"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A specialty grocery chain connects Claude to both its official Supplier Quality Portal and an informal warehouse Slack channel. Claude pulls a rumored recall date from Slack chat instead of the confirmed notice inside the Portal. What workflow change prevents this?",
+      "options": [
+        "Set a source-hierarchy rule making the official Portal authoritative and flagging Slack notes as unverified chatter.",
+        "Disconnect the official Supplier Quality Portal completely so Claude only reads real-time warehouse banter without conflicting documents.",
+        "Ask warehouse associates to stop mentioning suppliers anywhere in Slack so casual floor logistics never resemble policy updates.",
+        "Merge every Slack message automatically into the official Portal database so both channels carry identical legal authority."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "When Connectors span formal systems of record and informal chat channels, explicit source-hierarchy rules prevent unverified rumors from overriding authoritative operational records.",
+      "missingCheck": "Trap: Equal retrieval weight treats casual employee speculation as equivalent to confirmed regulatory or supplier notices.",
+      "optionRationales": [
+        "Correct: Declaring the Portal authoritative—and labeling chat mentions unverified—preserves operational clarity without breaking collaboration.",
+        "Incorrect: Removing the authoritative Portal leaves Claude grounded solely in rumors and informal messages.",
+        "Incorrect: Blocking legitimate floor coordination in Slack hurts operations without fixing source-ranking instructions.",
+        "Incorrect: Promoting unvetted chat messages into the official database corrupts the system of record."
+      ],
+      "keyPoints": [
+        "source hierarchy",
+        "system of record",
+        "informal chat risk",
+        "Connector governance"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-67",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Child safety",
+        "Youth data",
+        "K-12 education"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A youth robotics nonprofit wants to use Claude to help volunteer mentors draft weekly parent newsletters and simplify project instructions for middle-schoolers. Which two governance rules protect minors best? (Select two.)",
+      "options": [
+        "Prohibit entering students' full names, photos, school IDs, contact details, or behavioral records into AI prompts or shared chats.",
+        "Require an adult program coordinator to review all simplified project guides and parent newsletters for safety and age-appropriateness before sending.",
+        "Publish unedited chat threads containing volunteer planning discussions onto a public link to showcase AI adoption to donors.",
+        "Upload full rosters pairing student allergies with home addresses so Claude can personalize weekly parent meeting reminders.",
+        "Let middle-schoolers log directly into mentors' shared organizational Claude seats without parental notice or age-appropriate supervision."
+      ],
+      "correctIndices": [
+        0,
+        1
+      ],
+      "concept": "Programs serving minors enforce strict data minimization (zero student identifiers or sensitive records) plus mandatory adult review before youth- or parent-facing distribution.",
+      "missingCheck": "Trap: Sharing adult accounts, uploading student rosters, or publishing internal planning threads create severe child-privacy risks.",
+      "optionRationales": [
+        "Correct: Keeping student identifiers, photos, and health or behavioral records out of prompts upholds youth-privacy protections.",
+        "Correct: Adult review guarantees instructions remain physically safe, clear, and age-appropriate before distribution.",
+        "Incorrect: Publicly sharing internal planning threads exposes sensitive operational notes and volunteer information.",
+        "Incorrect: Allergy and home-address rosters are sensitive personal data completely unnecessary for drafting generic newsletters.",
+        "Incorrect: Unsupervised sharing of staff seats violates account rules, child-safety expectations, and parent consent standards."
+      ],
+      "keyPoints": [
+        "minor privacy",
+        "zero student PII",
+        "adult review",
+        "youth nonprofit"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-68",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "advanced",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Source-of-truth mismatch",
+        "Audit trail",
+        "Nonprofit finance"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An arts foundation board packet includes a Claude-written treasurer commentary stating reserve funds grew 14%. The attached audited balance sheet actually shows 11%, while an earlier unapproved draft memo listed 14%. How should the finance director handle this before distributing the packet?",
+      "options": [
+        "Keep 14% in the commentary because it matches the upbeat narrative tone of the foundation's annual fundraising gala brochure.",
+        "Leave both numbers untouched without explanation so board trustees can debate which percentage feels more realistic during the vote.",
+        "Correct the commentary to 11% per the audited balance sheet, remove the unapproved draft from active context, and note the audit source.",
+        "Average the two conflicting numbers and publish 12.5% as a conservative compromise figure until next year's board retreat."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "When multiple documents conflict, authoritative audited records supersede preliminary drafts. Reviewers must reconcile to the verified source of truth and purge stale drafts from context.",
+      "missingCheck": "Trap: Averaging conflicting financial figures fabricates a third number supported by neither document.",
+      "optionRationales": [
+        "Incorrect: Fundraising optimism never justifies reporting unapproved draft figures over audited financial statements.",
+        "Incorrect: Circulating contradictory reserve figures undermines board confidence and fiduciary governance.",
+        "Correct: Aligning to the audited statement (11%), citing it explicitly, and removing the draft memo restores reporting integrity.",
+        "Incorrect: Averaging 11% and 14% produces an invented 12.5% figure with zero accounting basis."
+      ],
+      "keyPoints": [
+        "audited source of truth",
+        "conflicting drafts",
+        "never average errors",
+        "fiduciary review"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-69",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "intermediate",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Human factors",
+        "Review fatigue",
+        "Logistics QA"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A customs-brokerage team reviews 120 Claude-assisted tariff-classification memos per day. Managers notice late-afternoon reviewers rubber-stamp drafts with subtle harmonized-code errors due to fatigue. Which two workflow redesigns directly mitigate review fatigue? (Select two.)",
+      "options": [
+        "Turn off supervisor spot-checks completely once afternoon approval speed exceeds 30 memos per hour.",
+        "Surface exact citations and flag low-confidence items so reviewers focus attention on the riskiest memos.",
+        "Remove warning flags and lengthen every memo to three single-spaced pages so reviewers feel pressured to read faster.",
+        "Cap continuous review blocks with breaks and insert known-error checks to track actual catch rates.",
+        "Tie reviewer performance bonuses solely to raw daily memo approval counts regardless of downstream customs penalties."
+      ],
+      "correctIndices": [
+        1,
+        3
+      ],
+      "concept": "Sustainable human-in-the-loop oversight reduces cognitive strain by highlighting high-risk exceptions, pairing evidence directly beside claims, rotating reviewers, and tracking real catch rates.",
+      "missingCheck": "Trap: Volume-based bonuses and dense unhighlighted walls of text actively train reviewers to rubber-stamp errors.",
+      "optionRationales": [
+        "Incorrect: Removing spot-checks right when speed spikes eliminates visibility into approval-fatigue failures.",
+        "Correct: Surfacing rationale links and uncertainty flags directs sharp human attention toward borderline high-risk classifications.",
+        "Incorrect: Longer unhighlighted memos worsen eye fatigue and bury subtle classification discrepancies.",
+        "Correct: Rotation breaks preserve alertness while calibration checks detect silent rubber-stamping before customs fines hit.",
+        "Incorrect: Volume-only bonuses incentivize speed over accuracy and sharply elevate penalty risk."
+      ],
+      "keyPoints": [
+        "review fatigue",
+        "risk highlighting",
+        "calibration checks",
+        "rotation breaks"
+      ]
+    },
+    {
+      "id": "CCAO-F-S07-70",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 3,
+      "slot": "full_mock",
+      "setNumber": 7,
+      "difficulty": "beginner",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Email QA",
+        "Pre-send checklist",
+        "Customer trust"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A residential solar installer lets project coordinators draft customer permit-status emails with Claude. Which two items belong on every coordinator's quick pre-send check before hitting Send? (Select two.)",
+      "options": [
+        "Verify that the email contains at least four paragraphs and two rhetorical questions to appear thorough to homeowners.",
+        "Run a quick poll asking neighboring coordinators whether the customer's surname sounds common before looking up the job record.",
+        "Confirm that no placeholder brackets like [Insert Date] and no unapproved warranty or rebate promises slipped into the message.",
+        "Check that Claude's internal reasoning note recommending which model tier to buy next quarter is pasted in the email footer.",
+        "Verify exact customer name, property address, permit ID, and scheduled inspection date against the live CRM job record."
+      ],
+      "correctIndices": [
+        2,
+        4
+      ],
+      "concept": "Fast operational QA checklists verify dynamic account facts (names, IDs, dates), scan for leftover template placeholders, and catch unapproved commercial commitments.",
+      "missingCheck": "Trap: Template brackets like [Insert Date] and invented rebate promises break customer trust instantly when missed.",
+      "optionRationales": [
+        "Incorrect: Forced length and rhetorical questions dilute clarity for homeowners simply waiting on permit dates.",
+        "Incorrect: Informal guesses about names are meaningless compared to verifying the actual CRM record.",
+        "Correct: Catching placeholder brackets and unauthorized warranty or rebate claims prevents costly disputes and embarrassment.",
+        "Incorrect: Internal workflow notes or vendor comments should never appear in customer-facing communications.",
+        "Correct: Checking live CRM identifiers and dates ensures the homeowner receives accurate job-specific status details."
+      ],
+      "keyPoints": [
+        "pre-send checklist",
+        "CRM verification",
+        "placeholder scan",
+        "unapproved promises"
+      ]
+    }
+  ]
+}

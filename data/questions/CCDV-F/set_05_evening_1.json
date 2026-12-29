@@ -1,0 +1,611 @@
+{
+  "cert": "CCDV-F",
+  "setNumber": 5,
+  "title": "Evening Deep-Dive 1: Production Tradeoffs",
+  "slot": "evening",
+  "day": 1,
+  "difficulty": "advanced",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCDV-F-S05-01",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Streaming",
+        "AbortController"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A chat gateway streams Claude responses to thousands of mobile clients. When a user closes the app mid-generation, the backend keeps reading the upstream Anthropic SSE stream until `message_stop`, burning output tokens nobody sees. What fix stops wasted spend immediately?",
+      "options": [
+        "Raise `max_tokens` higher so abandoned streams hit rate limits faster and cancel themselves.",
+        "Propagate client disconnect events to abort the upstream SDK stream via `AbortController` or close().",
+        "Lower the upstream socket timeout globally to 100 milliseconds for all streaming requests.",
+        "Buffer the complete assistant message in memory before forwarding the first byte to mobile."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Wiring downstream HTTP disconnects to cancel the upstream Messages API stream stops further token generation and releases server connection slots promptly.",
+      "missingCheck": "Cancel upstream streaming requests on client disconnect while still logging partial tokens delivered so far.",
+      "optionRationales": [
+        "Incorrect: Increasing `max_tokens` maximizes wasted spend instead of terminating abandoned generations.",
+        "Correct: Aborting the upstream stream on disconnect halts unnecessary token generation and frees backend sockets.",
+        "Incorrect: A 100 ms global timeout prematurely terminates legitimate active streams before first tokens arrive.",
+        "Incorrect: Full buffering eliminates streaming responsiveness and still burns tokens on disconnected clients."
+      ],
+      "keyPoints": [
+        "AbortController",
+        "disconnect",
+        "streaming cost"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-02",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Microsoft Foundry",
+        "Cloud governance"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An Azure-standardized bank requires Entra ID Managed Identity authentication, drawing down its existing Microsoft Azure Consumption Commitment (MACC), and pairing Claude deployments with Azure AI Content Safety. Which platform path meets all three mandates natively?",
+      "options": [
+        "Deploying Claude through Microsoft Foundry using Entra ID and Azure AI Content Safety.",
+        "Routing bank traffic to Anthropic Direct API authenticated strictly with a static API key.",
+        "Provisioning an Amazon Bedrock cross-region profile tied to AWS EDP commit billing.",
+        "Self-hosted browser extensions sending personal API keys over shared VPN proxies."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Microsoft Foundry (formerly Azure AI Foundry) integrates Claude with Entra ID / Managed Identity, MACC spend commitments, and Azure AI Content Safety guardrails.",
+      "missingCheck": "Align cloud platform selection with existing identity federation, commit-spend contracts, and native safety suites.",
+      "optionRationales": [
+        "Correct: Microsoft Foundry natively satisfies Entra ID auth, MACC drawdown, and Azure AI Content Safety.",
+        "Incorrect: Direct API uses `ANTHROPIC_API_KEY` and does not consume Azure MACC commitments directly.",
+        "Incorrect: Amazon Bedrock serves AWS-native IAM/EDP environments rather than Azure Entra ID and MACC.",
+        "Incorrect: Personal API keys in browser extensions violate enterprise security, identity, and MACC requirements."
+      ],
+      "keyPoints": [
+        "Microsoft Foundry",
+        "Entra ID",
+        "MACC"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-03",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Files API",
+        "Lifecycle management"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "An enterprise contract-analysis service uploads thousands of confidential PDFs through the Files API each week. Which TWO operational practices keep storage tidy, compliant, and resilient to stale `file_id` errors?",
+      "options": [
+        "Handle missing/deleted file errors cleanly by re-uploading from authorized durable storage.",
+        "Embed tenant `file_id` strings inside client-side public URLs with no authorization checks.",
+        "Track `file_id` ownership per tenant and delete files explicitly when workspaces purge data.",
+        "Assume uploaded files automatically sync instantaneously across unrelated API workspaces.",
+        "Keep every uploaded tenant PDF indefinitely inside one global shared bucket across clients."
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "concept": "Files API assets are workspace-scoped and should be tracked per tenant for explicit deletion, compliance retention, and graceful re-upload if evicted or deleted.",
+      "missingCheck": "Pair Files API references with tenant-level ownership records and cleanup jobs to avoid orphaned documents or broken IDs.",
+      "optionRationales": [
+        "Correct: Backing up source docs in durable storage enables clean recovery if a `file_id` expires or is deleted.",
+        "Incorrect: Exposing `file_id` references in public unauthenticated URLs creates unauthorized access risk.",
+        "Correct: Tenant-scoped tracking and explicit deletion uphold data-retention policies and prevent cross-tenant leaks.",
+        "Incorrect: Files uploaded in one workspace are isolated and do not automatically replicate across others.",
+        "Incorrect: Sharing confidential documents globally without tenant isolation violates privacy and access controls."
+      ],
+      "keyPoints": [
+        "Files API",
+        "tenant isolation",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-04",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Agents and Workflows",
+      "topics": [
+        "Agentic budgets",
+        "Circuit breakers"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A production coding agent occasionally gets stuck alternating between two failing linter fixes for 60 turns, burning $18 on a single ticket. Which layered control stops runaway agent loops deterministically without harming normal complex tasks?",
+      "options": [
+        "Switch the agent from Sonnet to `claude-fable-5-2` so infinite loops run more carefully.",
+        "Disable linter error feedback so the agent always reports tests passing on turn one.",
+        "Enforce max turns, cumulative token/cost budgets, and repeated-error loop detection.",
+        "Remove the retry loop completely so the agent can execute at most one single tool call."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Production agent loops require hard resource bounds (max steps, wall-clock timeout, token/cost cap) plus cycle detection when identical errors repeat without progress.",
+      "missingCheck": "Always combine step limits with cost budgets and no-progress circuit breakers before launching autonomous loops.",
+      "optionRationales": [
+        "Incorrect: Escalating to a pricier model amplifies runaway costs if loop termination safeguards are missing.",
+        "Incorrect: Hiding real linter failures ships broken code rather than solving runaway retry loops.",
+        "Correct: Hard turn/spend caps plus repeated-error detection halt unproductive loops cleanly while allowing real work.",
+        "Incorrect: Restricting to one tool call destroys legitimate multi-step agent debugging capabilities."
+      ],
+      "keyPoints": [
+        "circuit breaker",
+        "token budget",
+        "loop detection"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-05",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Agents and Workflows",
+      "topics": [
+        "Agent SDK",
+        "Subagent permissions"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An Agent SDK orchestrator coordinates a `researcher` subagent (reads docs and logs) and a `deployer` subagent (triggers staging rollouts). Giving both subagents identical broad write tools creates risk. What principle should govern tool assignment?",
+      "options": [
+        "Allow the `researcher` subagent to rewrite `deployer` permissions dynamically at runtime.",
+        "Grant identical production deploy tools to every subagent for simpler YAML templates.",
+        "Assign minimal role-scoped tool allowlists so `researcher` remains strictly read-only.",
+        "Deny all tools to both subagents and ask the user to paste terminal logs manually."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "In multi-agent architectures, each subagent should receive only the narrowest tools required for its role—isolating high-privilege write actions away from untrusted exploration.",
+      "missingCheck": "Apply least privilege per subagent so a prompt injection inside read-heavy exploration cannot trigger deployment tools.",
+      "optionRationales": [
+        "Incorrect: Self-elevating permissions defeats least-privilege isolation entirely.",
+        "Incorrect: Broad shared permissions let compromised external content in research invoke staging deploys.",
+        "Correct: Keeping `researcher` strictly read-only contains injection blast radius away from deployment actions.",
+        "Incorrect: Removing every tool destroys automated orchestration value completely."
+      ],
+      "keyPoints": [
+        "least privilege",
+        "subagent scoping",
+        "Agent SDK"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-06",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Agents and Workflows",
+      "topics": [
+        "PreToolUse hooks",
+        "Audit & transformation"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A platform team writes custom Python `PreToolUse` and `PostToolUse` hooks for an internal Agent SDK coding workflow. Which TWO capabilities are valid, high-leverage uses of these hook stages?",
+      "options": [
+        "Using `PostToolUse` to retroactively undo an external `DELETE` HTTP call already sent.",
+        "Using `PostToolUse` to append structured telemetry or redact secrets before logging.",
+        "Using `PostToolUse` to bypass server-side RBAC checks on downstream cloud APIs.",
+        "Using `PreToolUse` to fine-tune model weights permanently whenever a tool call fails.",
+        "Using `PreToolUse` to deny writes targeting protected migration or credential paths."
+      ],
+      "correctIndices": [
+        1,
+        4
+      ],
+      "concept": "`PreToolUse` enforces synchronous pre-execution gates (allow/deny/modify inputs), while `PostToolUse` observes, sanitizes, validates, or logs results after execution completes.",
+      "missingCheck": "Place preventive blocks in `PreToolUse`; reserve `PostToolUse` for telemetry, redaction, and follow-up validation.",
+      "optionRationales": [
+        "Incorrect: Once an irreversible external HTTP `DELETE` completes, `PostToolUse` cannot un-send it.",
+        "Correct: `PostToolUse` safely captures audit telemetry and scrubs secrets from tool outputs before propagation.",
+        "Incorrect: Hooks must reinforce—never bypass—downstream API authorization boundaries.",
+        "Incorrect: Hooks run deterministic host code and never alter or fine-tune Claude model weights.",
+        "Correct: `PreToolUse` prevents unauthorized file writes before the underlying tool touches disk."
+      ],
+      "keyPoints": [
+        "PreToolUse",
+        "PostToolUse",
+        "hook lifecycle"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-07",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Prompt and Context Engineering",
+      "topics": [
+        "Prompt Caching",
+        "Cache invalidation"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A developer keeps the system prompt and 30,000-token reference handbook byte-for-byte identical, yet cache reads suddenly drop to 0% after toggling `tool_choice` and editing one tool description conditionally per request. Why did the entire cache miss?",
+      "options": [
+        "Changing `tool_choice` compresses the handbook into binary base64 tokens silently on the server.",
+        "Prompt Caching ignores `system` blocks automatically whenever more than two tools are attached.",
+        "Anthropic disables Prompt Caching completely once a reference handbook exceeds 10,000 tokens.",
+        "`tools` sits at the start of the cached prefix, so changing tool definitions invalidates downstream blocks."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Because the prompt cache key builds sequentially (`tools` -> `system` -> `messages`), modifying any tool definition or schema early in the request invalidates the entire cached prefix after it.",
+      "missingCheck": "Stabilize tool lists, descriptions, and key ordering globally before caching large `system` or document blocks.",
+      "optionRationales": [
+        "Incorrect: `tool_choice` does not re-encode document blocks into binary base64.",
+        "Incorrect: Having more than two tools is fully compatible with Prompt Caching as long as definitions stay stable.",
+        "Incorrect: Large handbooks well above 10,000 tokens are ideal Prompt Caching candidates, not disqualified.",
+        "Correct: Any edit inside `tools` alters the prefix root and invalidates subsequent `system` and `messages` caches."
+      ],
+      "keyPoints": [
+        "cache invalidation",
+        "tools prefix",
+        "stability"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-08",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Prompt and Context Engineering",
+      "topics": [
+        "Long context",
+        "Document ordering"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A compliance analyst submits 120,000 tokens of policy PDFs alongside a nuanced question. Putting the question buried before the PDFs and omitting document titles causes missed cross-references. Which prompt layout improves long-context retrieval?",
+      "options": [
+        "Repeat the question inside every third PDF page so headings interrupt document tables.",
+        "Place tagged, titled documents at the top and put the specific question and instructions last.",
+        "Shuffle page order across attached PDFs so Claude scans paragraphs more attentively.",
+        "Strip all document titles and paste every paragraph merged into one continuous block."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "In very long contexts, placing clearly tagged, titled reference documents first and placing the user query plus task instructions at the end markedly boosts grounding and recall.",
+      "missingCheck": "Preserve clear source labels and end long-context prompts with the exact question and output criteria.",
+      "optionRationales": [
+        "Incorrect: Injecting repeated questions inside PDF pages breaks tables and invalidates cached document prefixes.",
+        "Correct: Structured source documents upfront followed by the focused query at the end optimizes attention and caching.",
+        "Incorrect: Scrambling page order destroys chronological flow and breaks multi-page clauses.",
+        "Incorrect: Removing titles and boundaries makes cross-document attribution and table parsing much harder."
+      ],
+      "keyPoints": [
+        "long context",
+        "query at end",
+        "document tags"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-09",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Model Selection and Optimization",
+      "topics": [
+        "Adaptive Thinking",
+        "effort tuning"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A real-time IDE autocomplete helper switched its `effort` parameter from `medium` to `max`, causing p95 response times to jump from 1.2s to 11s and billable output tokens to triple while autocomplete acceptance barely moved. What is the right action?",
+      "options": [
+        "Drop `effort` to `low` (or `medium` on hard edits) after benchmarking acceptance vs. latency.",
+        "Route every keystroke completion to `claude-fable-5-2` for maximum coding precision.",
+        "Keep `effort: \"max\"` and double `max_tokens` so completions never stop reasoning early.",
+        "Disable streaming SSE so users stare at a blank editor until all thinking finishes."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Thinking tokens count toward latency and output billing; `effort: \"max\"` should be reserved for hard multi-step reasoning where eval metrics prove clear ROI over `low` or `medium`.",
+      "missingCheck": "Benchmark acceptance/accuracy across `low`/`medium`/`high`/`max` effort levels instead of defaulting blindly to `max`.",
+      "optionRationales": [
+        "Correct: Profiling quality versus latency lets you right-size `effort` to meet interactive SLA budgets.",
+        "Incorrect: Sending keystroke autocomplete to Fable inflates cost and latency even further.",
+        "Incorrect: Raising `max_tokens` at `max` effort worsens both latency and cost without proving acceptance gains.",
+        "Incorrect: Disabling streaming worsens perceived IDE responsiveness drastically."
+      ],
+      "keyPoints": [
+        "effort: max",
+        "p95 latency",
+        "benchmarking"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-10",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Model Selection and Optimization",
+      "topics": [
+        "Model tiering",
+        "Context compaction"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "An engineering workflow uses `claude-opus-5-6` as its main coding strategist across long multi-hour refactors, creating large tool-output histories. Which TWO hybrid-model optimizations cut cost without lowering final architecture quality?",
+      "options": [
+        "Ask `claude-opus-5-6` to manually sort every 500-line raw log file verbatim in thinking.",
+        "Replace unit-test execution with repeated `claude-fable-5-2` mental code simulations.",
+        "Use `claude-haiku-5-5` to compact stale tool outputs and classify routing subtasks.",
+        "Send identical uncompacted 150K logs repeatedly to `claude-opus-5-6` with caching turned off.",
+        "Reserve `claude-opus-5-6` for architectural synthesis and hard cross-file reasoning turns."
+      ],
+      "correctIndices": [
+        2,
+        4
+      ],
+      "concept": "Pairing a fast, inexpensive model (`claude-haiku-5-5`) for compression, filtering, and routing with `claude-opus-5-6` for high-leverage reasoning dramatically reduces total spend.",
+      "missingCheck": "Offload high-volume mechanical subtasks from Opus/Fable onto Haiku/Sonnet and keep expensive tokens focused on decisions.",
+      "optionRationales": [
+        "Incorrect: Paying Opus output rates to sort verbose logs wastes budget on deterministic preprocessing.",
+        "Incorrect: Mental simulation on Fable is slower, pricier, and less reliable than running real unit tests.",
+        "Correct: Offloading compaction and triage to Haiku trims token spend sharply before expensive reasoning turns.",
+        "Incorrect: Disabling caching while resending 150K uncompacted logs multiplies unnecessary input charges.",
+        "Correct: Concentrating Opus on tough architectural calls maximizes quality per dollar spent."
+      ],
+      "keyPoints": [
+        "Haiku compaction",
+        "Opus synthesis",
+        "hybrid routing"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-11",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Eval, Testing, and Debugging",
+      "topics": [
+        "Debugging",
+        "Groundedness"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A RAG assistant occasionally invents plausible-sounding SLA penalty numbers absent from retrieved PDFs. Enabling Citations improves traceability, yet some claims still appear without backing spans. What debugging check isolates hallucinated claims automatically?",
+      "options": [
+        "Increase response length targets so the model repeats PDF disclaimers more frequently.",
+        "Remove the Citations flag so answers look uniformly authoritative in the web interface.",
+        "Lower the retriever top-k from 10 down to 1 so fewer distractors appear, skipping checks.",
+        "Flag any factual sentence lacking a supporting citation span or failing entailment grading."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Detecting unsupported claims requires checking both citation coverage (did the claim bind to a source span?) and entailment (does the cited passage actually support the claim?).",
+      "missingCheck": "Audit both un-cited assertions and mis-cited passages during offline RAG evaluations and runtime QA sampling.",
+      "optionRationales": [
+        "Incorrect: Longer answers often introduce more unsupported statements rather than improving factual fidelity.",
+        "Incorrect: Hiding citations conceals hallucinations instead of measuring or fixing groundedness.",
+        "Incorrect: Cutting retrieval to top-1 increases missing-context errors and still lacks hallucination detection.",
+        "Correct: Combining citation-presence checks with entailment verification directly catches invented numbers."
+      ],
+      "keyPoints": [
+        "groundedness",
+        "entailment",
+        "citation coverage"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-12",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Tools and MCPs",
+      "topics": [
+        "Remote MCP",
+        "OAuth scoping"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A multi-tenant SaaS app hosts a remote HTTP MCP server exposing customer CRM records to Claude agents. Using one shared admin API token inside the server leaks Tenant A records when Tenant B asks broad queries. What auth design fixes this?",
+      "options": [
+        "Pass caller-scoped OAuth/user tokens so the MCP server enforces tenant RBAC on every query.",
+        "Expose separate unauthenticated port numbers per tenant on the public load balancer.",
+        "Add a polite system prompt line asking Claude never to mention other tenants' names.",
+        "Obfuscate customer UUIDs by reversing string characters before returning JSON responses."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Remote multi-tenant MCP servers must avoid ambient admin credentials (confused-deputy vulnerability) by propagating per-user scoped OAuth tokens and enforcing tenant RBAC server-side.",
+      "missingCheck": "Enforce authorization on the MCP server using caller identity claims—never rely on prompt rules for tenant isolation.",
+      "optionRationales": [
+        "Correct: Caller-scoped tokens and server-side RBAC prevent cross-tenant access even under prompt injection.",
+        "Incorrect: Unauthenticated public ports expose tenant records directly to the entire internet.",
+        "Incorrect: Prompt instructions cannot substitute for strict server-side multi-tenant access controls.",
+        "Incorrect: Reversing UUID strings still exposes confidential CRM record contents completely."
+      ],
+      "keyPoints": [
+        "OAuth scoping",
+        "confused deputy",
+        "tenant RBAC"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-13",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Claude Code",
+      "topics": [
+        "CLAUDE.md",
+        "Hierarchy"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A large organization uses Claude Code across a polyglot monorepo containing a Go API service and a React frontend. Which TWO practices keep `CLAUDE.md` guidance crisp, accurate, and maintainable at scale?",
+      "options": [
+        "Keep root `CLAUDE.md` focused on repo-wide rules and place service-specific rules in sub-directory `CLAUDE.md` files.",
+        "Commit developer-specific local machine paths like `C:\\Users\\alex\\secrets` into root `CLAUDE.md`.",
+        "Paste the entire 50-page HR onboarding manual directly into the root `CLAUDE.md` file.",
+        "Trim obsolete instructions regularly and point to authoritative docs instead of dumping huge guides inline.",
+        "Store duplicate conflicting test commands across six unrelated markdown files without linking."
+      ],
+      "correctIndices": [
+        0,
+        3
+      ],
+      "concept": "Hierarchical `CLAUDE.md` scoping keeps context lean: universal rules live at the root, package-specific commands live in subdirectories, and instructions stay concise to prevent drift.",
+      "missingCheck": "Prune stale `CLAUDE.md` entries and separate local personal preferences (`CLAUDE.local.md`) from team-committed files.",
+      "optionRationales": [
+        "Correct: Scoped root plus subdirectory `CLAUDE.md` files load relevant Go or React rules only when needed.",
+        "Incorrect: Hardcoded personal paths break for teammates and risk leaking sensitive path metadata.",
+        "Incorrect: Massive unrelated HR manuals waste context window budget and dilute technical conventions.",
+        "Correct: Concise, current guidance prevents instruction overload and reduces contradictory behavior.",
+        "Incorrect: Conflicting test commands confuse Claude Code and cause flaky edit/verify loops."
+      ],
+      "keyPoints": [
+        "CLAUDE.md hierarchy",
+        "monorepo",
+        "concise context"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-14",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Claude Code",
+      "topics": [
+        "CI/CD",
+        "Headless JSON"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A CI pipeline runs headless Claude Code (`-p`) to inspect PR diffs for security flaws and post structured annotations via a GitHub Action script. Which combination gives the pipeline both safety and machine-parseable output?",
+      "options": [
+        "Ask Claude to commit unreviewed fixes directly onto `main` whenever tests fail locally.",
+        "Run with explicit `--allowedTools` plus `--output-format json` (and schema validation).",
+        "Pipe PR diff straight into an interactive shell session with `sudo` credentials cached.",
+        "Run with `--dangerously-skip-permissions` and scrape ANSI terminal colors with `awk`."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Headless CI workflows should pair `-p` with least-privilege `--allowedTools` restrictions and structured `--output-format json` output for reliable downstream automation.",
+      "missingCheck": "Restrict CI agent tool permissions strictly and parse structured JSON rather than fragile prose or ANSI output.",
+      "optionRationales": [
+        "Incorrect: Auto-committing unreviewed fixes to `main` bypasses code review and risks production outages.",
+        "Correct: Scoped `--allowedTools` plus structured JSON output delivers safe, deterministic CI integration.",
+        "Incorrect: Caching `sudo` in an interactive PR-review session violates runner isolation and hangs CI.",
+        "Incorrect: Skipping permissions in CI enables malicious PR content to run arbitrary commands on runners."
+      ],
+      "keyPoints": [
+        "--allowedTools",
+        "--output-format json",
+        "CI safety"
+      ]
+    },
+    {
+      "id": "CCDV-F-S05-15",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "evening",
+      "setNumber": 5,
+      "difficulty": "advanced",
+      "domain": "Security and Safety",
+      "topics": [
+        "MCP supply chain",
+        "Trust boundaries"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "Engineers ask to install a third-party open-source MCP server fetched from a public package registry directly onto corporate laptops. Which TWO controls mitigate supply-chain and tool-poisoning risks?",
+      "options": [
+        "Auto-update every MCP server globally to `@latest` on login with full AWS admin env vars.",
+        "Pin verified versions after reviewing tool descriptions and source code for hidden instructions.",
+        "Grant third-party MCP servers unrestricted read access to `~/.ssh` and browser cookie stores.",
+        "Run unvetted community servers under minimal sandboxed permissions with explicit secret isolation.",
+        "Blindly trust external tool description strings because MCP hides them from prompt injection."
+      ],
+      "correctIndices": [
+        1,
+        3
+      ],
+      "concept": "MCP tool descriptions enter the model context verbatim, creating tool-poisoning and rug-pull risks; review and pin trusted versions and isolate server processes from host secrets.",
+      "missingCheck": "Audit external MCP server descriptions and permissions just as rigorously as installing privileged CI dependencies.",
+      "optionRationales": [
+        "Incorrect: Auto-updating to `@latest` with admin credentials turns any upstream hijack into full compromise.",
+        "Correct: Code review and version pinning defend against malicious updates and hidden instructions in tool metadata.",
+        "Incorrect: Unrestricted SSH and cookie access allows instant credential theft from developer machines.",
+        "Correct: Process sandboxing and stripping unrelated secrets limit damage if an external MCP server is compromised.",
+        "Incorrect: Tool descriptions are part of the prompt surface and can carry malicious prompt-injection instructions."
+      ],
+      "keyPoints": [
+        "tool poisoning",
+        "version pinning",
+        "secret isolation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,609 @@
+{
+  "cert": "CCDV-F",
+  "setNumber": 1,
+  "title": "Morning Warmup 1: Developer Foundations",
+  "slot": "morning",
+  "day": 1,
+  "difficulty": "beginner",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCDV-F-S01-01",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Messages API",
+        "stop_reason"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A Python backend calls `client.messages.create()` to generate product descriptions for an e-commerce catalog. Occasionally, the returned text ends mid-sentence without throwing any HTTP error. Which response field should the engineer inspect first to confirm whether the output was cut off by a token limit?",
+      "options": [
+        "Inspect `response.stop_reason` to check whether its value equals `\"max_tokens\"`.",
+        "Inspect `response.usage.input_tokens` to see whether it exceeded the model limit.",
+        "Inspect `response.type` to check whether the payload returned as `\"truncated\"`.",
+        "Inspect `response.role` to confirm whether the server switched to a partial turn."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "When the Messages API returns HTTP 200 with incomplete text, `stop_reason` distinguishes normal completion (`\"end_turn\"`) from length truncation (`\"max_tokens\"`).",
+      "missingCheck": "Check `stop_reason` on every Messages API response before assuming the generated text is complete.",
+      "optionRationales": [
+        "Correct: `stop_reason` explicitly reports `\"max_tokens\"` when generation stops because the configured `max_tokens` ceiling was reached.",
+        "Incorrect: `usage.input_tokens` counts prompt tokens sent, not whether the assistant output hit its output ceiling.",
+        "Incorrect: `type` is `\"message\"` for normal responses; the API does not emit a `\"truncated\"` message type.",
+        "Incorrect: `role` on a Messages API response is always `\"assistant\"` and does not indicate output truncation."
+      ],
+      "keyPoints": [
+        "stop_reason",
+        "max_tokens",
+        "truncation"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-02",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Streaming",
+        "SSE events"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A developer is building a live chat UI using Messages API streaming so users see tokens immediately as Claude writes. Which server-sent event carries each incremental chunk of generated assistant text for display in the browser?",
+      "options": [
+        "`message_start` containing the initialized token stream buffer for each turn.",
+        "`content_block_delta` carrying a `text_delta` payload with each new fragment.",
+        "`content_block_start` publishing the complete assistant text block up front.",
+        "`message_stop` delivering the finalized response buffer after generation ends."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Messages API SSE streaming emits `message_start`, `content_block_start`, repeated `content_block_delta` chunks, `content_block_stop`, `message_delta`, and `message_stop`.",
+      "missingCheck": "Parse `content_block_delta` events and filter for `delta.type == \"text_delta\"` when rendering incremental text.",
+      "optionRationales": [
+        "Incorrect: `message_start` provides message metadata like `id`, `model`, and initial usage rather than generated text chunks.",
+        "Correct: Each `content_block_delta` event with `text_delta` delivers the next incremental slice of assistant text for live rendering.",
+        "Incorrect: `content_block_start` opens a new empty content block metadata header before its incremental deltas arrive.",
+        "Incorrect: `message_stop` signals the end of the SSE stream and carries no text fragments to display."
+      ],
+      "keyPoints": [
+        "SSE",
+        "content_block_delta",
+        "text_delta"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-03",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Applications and Integration",
+      "topics": [
+        "Retries",
+        "Error handling"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A nightly integration job sends concurrent requests to the Messages API and occasionally encounters transient failures during traffic spikes. Which TWO HTTP status codes are appropriate to retry automatically using exponential backoff with jitter?",
+      "options": [
+        "HTTP 404 indicating the requested model identifier does not exist.",
+        "HTTP 429 indicating the client exceeded workspace rate limits.",
+        "HTTP 401 indicating a missing or revoked Anthropic API credential.",
+        "HTTP 529 indicating temporary API overload on Anthropic servers.",
+        "HTTP 400 indicating a malformed request payload or invalid schema."
+      ],
+      "correctIndices": [
+        1,
+        3
+      ],
+      "concept": "Only transient capacity or throttling responses—such as 429 (rate limit) and 529 (overloaded)—benefit from exponential backoff retries; 4xx client errors fail deterministically.",
+      "missingCheck": "Classify status codes into retryable transient failures versus permanent configuration bugs before looping.",
+      "optionRationales": [
+        "Incorrect: HTTP 404 reflects a wrong path or model ID and will never succeed through repeated retries.",
+        "Correct: HTTP 429 is a transient rate-limit response that succeeds after respecting `retry-after` or backing off exponentially.",
+        "Incorrect: HTTP 401 signals an authentication issue that requires updating credentials rather than retrying.",
+        "Correct: HTTP 529 indicates temporary server overload and should be retried with exponential backoff and jitter.",
+        "Incorrect: HTTP 400 is a deterministic client validation error that will keep failing identically until the request body is fixed."
+      ],
+      "keyPoints": [
+        "429",
+        "529",
+        "exponential backoff"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-04",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Agents and Workflows",
+      "topics": [
+        "Agentic loops",
+        "stop_reason"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A junior engineer writes a tool-using assistant loop that calls a single function, appends its output, and immediately returns whatever Claude says next. When a user asks a question requiring two sequential lookups, the app breaks. What condition should control the loop termination?",
+      "options": [
+        "Exit the loop immediately as soon as any text block appears alongside tool calls.",
+        "Loop for a fixed count of three iterations regardless of the response content.",
+        "Stop the loop once the message history array exceeds four user-role entries.",
+        "Continue calling the API while `stop_reason` is `\"tool_use\"` and a safety cap holds."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "An agentic tool-use loop executes requested tools and re-invokes the model until `stop_reason` is no longer `\"tool_use\"`, bounded by a max-iteration safeguard.",
+      "missingCheck": "Drive loop continuation from `stop_reason == \"tool_use\"` rather than assuming a fixed single tool turn.",
+      "optionRationales": [
+        "Incorrect: Claude frequently emits explanatory text alongside a `tool_use` block, so text presence does not mean the turn is finished.",
+        "Incorrect: Hardcoding three iterations wastes calls on simple queries and truncates legitimate four-step workflows.",
+        "Incorrect: Counting user-role entries ignores consecutive assistant/tool turns and can cut off valid multi-step reasoning.",
+        "Correct: Checking `stop_reason == \"tool_use\"` handles any number of chained tool calls cleanly while a cap prevents runaway loops."
+      ],
+      "keyPoints": [
+        "tool_use",
+        "agentic loop",
+        "max iterations"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-05",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Agents and Workflows",
+      "topics": [
+        "Agent SDK",
+        "Workflows"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A team needs to automate classifying incoming bug reports, pulling linked logs from one REST endpoint, and posting a draft triage note. Which architectural choice fits a simple, predictable three-step process with lowest debugging overhead?",
+      "options": [
+        "A self-modifying meta-agent that generates and deploys new Python microservices.",
+        "An unconstrained open-ended loop giving the model direct production shell access.",
+        "A deterministic prompt-chaining workflow invoking Claude at each structured stage.",
+        "A fleet of four autonomous peer agents negotiating tasks over a shared queue."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "When steps and transitions are known ahead of time, deterministic workflows (chaining, routing) are simpler, cheaper, and more reliable than autonomous multi-agent loops.",
+      "missingCheck": "Choose the simplest orchestration pattern that satisfies the task requirements before adopting multi-agent autonomy.",
+      "optionRationales": [
+        "Incorrect: Generating and deploying code dynamically creates severe operational risk and complexity for basic bug triage.",
+        "Incorrect: Unconstrained shell access violates least privilege and invites unpredictable actions on a straightforward workflow.",
+        "Correct: Deterministic prompt chaining executes each well-defined stage predictably with clear observability and easy testing.",
+        "Incorrect: Peer-agent negotiation adds latency, token cost, and non-deterministic failure modes unnecessary for a fixed sequence."
+      ],
+      "keyPoints": [
+        "prompt chaining",
+        "workflow vs agent",
+        "predictability"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-06",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Agents and Workflows",
+      "topics": [
+        "Agent SDK",
+        "PreToolUse hooks"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A developer building an internal repository assistant with the Claude Agent SDK wants to block any attempt to execute destructive file-deletion commands before the shell tool runs. Which SDK mechanism provides deterministic pre-execution interception?",
+      "options": [
+        "Raising the model `temperature` setting so the agent explores safer alternatives.",
+        "Adding a polite reminder inside the user prompt asking Claude to avoid deletions.",
+        "Logging tool outputs inside a `PostToolUse` hook after the command has executed.",
+        "Registering a `PreToolUse` hook that inspects tool inputs and denies risky calls."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Agent SDK `PreToolUse` hooks run deterministic code right before a tool executes, enabling reliable allow/deny gates independent of model compliance.",
+      "missingCheck": "Enforce hard safety boundaries in `PreToolUse` hooks rather than relying solely on prompt instructions.",
+      "optionRationales": [
+        "Incorrect: Raising temperature increases randomness rather than adding any deterministic safety enforcement.",
+        "Incorrect: Prompt reminders are probabilistic guardrails and can be bypassed by ambiguity or prompt injection.",
+        "Incorrect: `PostToolUse` executes only after the command has already run, which is too late to prevent file deletion.",
+        "Correct: `PreToolUse` hooks intercept the pending tool call and its parameters before execution, allowing deterministic blocking."
+      ],
+      "keyPoints": [
+        "PreToolUse",
+        "Agent SDK",
+        "deterministic gate"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-07",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Prompt and Context Engineering",
+      "topics": [
+        "Structured Outputs",
+        "JSON schema"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A billing microservice parses invoice fields returned by Claude into a strictly typed database table. Regex extraction fails whenever Claude adds conversational prose around the JSON block. What is the most reliable API feature to guarantee valid schema-compliant JSON?",
+      "options": [
+        "Appending an instruction in uppercase asking Claude never to include greeting text.",
+        "Enabling Structured Outputs with a strict JSON schema defining required fields.",
+        "Requesting markdown code fences in the system prompt and trimming extra lines.",
+        "Setting `stop_sequences` to halt generation at the first closing curly brace."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Structured Outputs constrains decoding against a strict JSON schema, eliminating prose wrappers, missing required keys, and invalid field types at the API layer.",
+      "missingCheck": "Use schema-enforced Structured Outputs for machine-consumed payloads instead of brittle string parsing.",
+      "optionRationales": [
+        "Incorrect: Uppercase emphasis does not provide formal structural guarantees when feeding typed downstream services.",
+        "Correct: Strict JSON schema Structured Outputs enforces exact keys, types, and valid JSON syntax during generation.",
+        "Incorrect: Prompt-only formatting instructions can still occasionally include unexpected prose or omit required keys.",
+        "Incorrect: Stopping at the first `}` truncates nested JSON objects immediately and produces malformed syntax."
+      ],
+      "keyPoints": [
+        "Structured Outputs",
+        "JSON schema",
+        "strict"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-08",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Prompt and Context Engineering",
+      "topics": [
+        "Prompt Caching",
+        "Prefix ordering"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A documentation Q&A endpoint attaches a large 60-page API reference, static tool definitions, and a unique user question to every request. Which TWO practices ensure Prompt Caching achieves high cache hit rates across different users?",
+      "options": [
+        "Order static tools, system prompt, and reference docs ahead of dynamic input.",
+        "Append the user question inside the system prompt before the reference documents.",
+        "Place a unique request timestamp at the top of the system prompt for tracing.",
+        "Randomize the JSON key ordering inside tool schemas on each outgoing API call.",
+        "Place `cache_control` breakpoints on the stable prefix blocks that stay identical."
+      ],
+      "correctIndices": [
+        0,
+        4
+      ],
+      "concept": "Prompt Caching matches exact prefixes in the order `tools` -> `system` -> `messages`; any dynamic content before a breakpoint invalidates the cached prefix.",
+      "missingCheck": "Keep volatile values (timestamps, user IDs, queries) strictly after the last `cache_control` breakpoint.",
+      "optionRationales": [
+        "Correct: Keeping stable tools, system rules, and reference docs first preserves an identical reusable prefix across users.",
+        "Incorrect: Putting the unique user question before the reference docs invalidates caching for all documents after it.",
+        "Incorrect: A changing timestamp at the start alters the prefix hash on every request and causes 100% cache misses.",
+        "Incorrect: Randomizing key ordering changes serialized bytes in the prefix and immediately breaks cache hits.",
+        "Correct: Marking stable prefix blocks with `cache_control` tells the API where reusable cached segments end."
+      ],
+      "keyPoints": [
+        "cache_control",
+        "prefix order",
+        "cache hit"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-09",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Model Selection and Optimization",
+      "topics": [
+        "Model tiering",
+        "Cost optimization"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A SaaS startup routes 800,000 incoming support messages per day solely to tag each ticket into one of eight fixed categories under a tight latency SLA. Which 2026 Claude model provides the best balance of cost efficiency and speed?",
+      "options": [
+        "`claude-opus-5-6` with maximum adaptive thinking effort enabled on each ticket.",
+        "`claude-haiku-5-5` tuned for fast, low-cost high-volume classification tasks.",
+        "`claude-sonnet-5-6` running with full tool-calling loops for every single email.",
+        "`claude-fable-5-2` configured for deep multi-step reasoning over short labels."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "`claude-haiku-5-5` ($0.10/$0.50 per MTok) is designed for high-volume, latency-sensitive classification, routing, and lightweight extraction workloads.",
+      "missingCheck": "Match task complexity and volume to the smallest model tier that meets accuracy targets before scaling up.",
+      "optionRationales": [
+        "Incorrect: `claude-opus-5-6` with maximum effort costs orders of magnitude more and adds unnecessary latency for simple tagging.",
+        "Correct: `claude-haiku-5-5` delivers the fastest latency and lowest per-token cost ideal for high-volume ticket routing.",
+        "Incorrect: `claude-sonnet-5-6` costs 20x more per token than Haiku and does not need tool loops to classify fixed labels.",
+        "Incorrect: `claude-fable-5-2` is the premium deep-reasoning tier meant for complex verification rather than high-volume labeling."
+      ],
+      "keyPoints": [
+        "claude-haiku-5-5",
+        "classification",
+        "latency"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-10",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Model Selection and Optimization",
+      "topics": [
+        "Batch API",
+        "Async workloads"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An analytics pipeline summarizes 50,000 archived customer call transcripts every Sunday night, and results are only read Monday morning. Which Messages API offering cuts inference cost significantly without changing prompt quality?",
+      "options": [
+        "Streaming SSE endpoint keeping fifty parallel HTTP sockets open all night.",
+        "Synchronous `messages.create()` calls with `max_tokens` cut to half its size.",
+        "Computer Use API driving a headless browser to submit each transcript manually.",
+        "Message Batches API processing jobs asynchronously within a 24-hour window."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "The Message Batches API processes non-urgent bulk workloads asynchronously (typically within 24 hours) at a substantial discount versus synchronous requests.",
+      "missingCheck": "Route overnight and offline bulk processing to the Batch API rather than paying synchronous rates.",
+      "optionRationales": [
+        "Incorrect: Streaming SSE changes response delivery latency for interactive UIs and offers no bulk pricing discount.",
+        "Incorrect: Halving `max_tokens` risks truncating summaries and degrades output quality instead of optimizing billing mode.",
+        "Incorrect: Computer Use introduces browser overhead and cost with zero benefit for pure text summarization.",
+        "Correct: The Batch API provides deep cost savings for large asynchronous jobs that tolerate up to a 24-hour completion window."
+      ],
+      "keyPoints": [
+        "Batch API",
+        "24h window",
+        "cost discount"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-11",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Eval, Testing, and Debugging",
+      "topics": [
+        "Eval datasets",
+        "Assertions"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A developer updates a system prompt for a refund-policy chatbot and wants to verify it did not break existing behavior before deploying. What is the strongest baseline practice to catch regressions early?",
+      "options": [
+        "Checking whether average HTTP latency dropped compared with the prior deploy.",
+        "Asking Claude in one ad-hoc chat whether the rewritten prompt sounds clearer.",
+        "Running a versioned golden eval dataset with automated assertions in CI pipelines.",
+        "Reading three random live conversations manually after the change hits production."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "A curated golden evaluation dataset with deterministic assertions lets teams measure regressions objectively across prompt and model changes before release.",
+      "missingCheck": "Pair every prompt edit with repeatable offline evaluation cases instead of relying on ad-hoc spot checks.",
+      "optionRationales": [
+        "Incorrect: Faster response latency gives no assurance that policy answers stayed accurate or compliant.",
+        "Incorrect: Self-critiquing prompt prose does not verify factual accuracy or edge-case behavior on real inputs.",
+        "Correct: Running versioned test cases with automated assertions before release catches regressions systematically.",
+        "Incorrect: Sampling three conversations after launch detects failures too late and lacks statistical consistency."
+      ],
+      "keyPoints": [
+        "golden dataset",
+        "assertions",
+        "regression"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-12",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Eval, Testing, and Debugging",
+      "topics": [
+        "LLM-as-a-judge",
+        "Grading"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A QA team builds an automated eval suite containing 500 open-ended email drafts alongside JSON formatting checks. Which evaluation approach accurately checks both exact schema rules and subjective tone quality?",
+      "options": [
+        "Using deterministic code assertions for format and rubric-based LLM judging for tone.",
+        "Using an LLM judge alone to verify byte-exact JSON syntax and UUID formatting.",
+        "Computing raw string-equality matches against a single gold-standard email draft.",
+        "Using regex matches alone to score politeness, clarity, and persuasive nuance."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Hybrid evaluation applies fast deterministic assertions for objective constraints (JSON, IDs, enums) and rubric-guided LLM-as-a-judge for nuanced qualities like tone.",
+      "missingCheck": "Reserve LLM-as-a-judge for subjective dimensions while keeping structural checks strictly in deterministic code.",
+      "optionRationales": [
+        "Correct: Combining code checks for strict formatting with a rubric-backed judge for tone gives fast, accurate coverage.",
+        "Incorrect: Relying on an LLM judge for exact syntax checks wastes tokens and introduces false positives.",
+        "Incorrect: Exact string matching unfairly penalizes valid email phrasings that differ slightly in wording.",
+        "Incorrect: Regular expressions cannot reliably evaluate nuanced tone, empathy, or contextual clarity."
+      ],
+      "keyPoints": [
+        "deterministic checks",
+        "LLM-as-a-judge",
+        "rubric"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-13",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Tools and MCPs",
+      "topics": [
+        "MCP",
+        "Primitives"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A developer is integrating a Model Context Protocol (MCP) server into an internal developer portal. Which THREE core server-side primitives are defined by the MCP specification for exposing capabilities to clients?",
+      "options": [
+        "Checkpoints persisting GPU weights across distributed inference workers.",
+        "Resources providing read-only structured data or document context via URIs.",
+        "Hypervisors isolating virtual machine network interfaces per tenant.",
+        "Prompts supplying reusable templated workflows and argument definitions.",
+        "Shaders compiling vector-index embeddings directly inside browser clients.",
+        "Tools representing callable functions that perform actions or queries."
+      ],
+      "correctIndices": [
+        1,
+        3,
+        5
+      ],
+      "concept": "MCP servers expose three standard capability primitives: Tools (executable actions), Resources (readable URI-addressed context), and Prompts (reusable templates).",
+      "missingCheck": "Distinguish between Tools (actions), Resources (read-only context), and Prompts (templates) when designing an MCP server.",
+      "optionRationales": [
+        "Incorrect: GPU weight checkpoints belong to model training infrastructure, not the MCP specification.",
+        "Correct: Resources expose read-only files, schemas, or records addressed by URI for context loading.",
+        "Incorrect: Hypervisors manage virtualization at the OS layer rather than defining MCP capabilities.",
+        "Correct: Prompts expose parameterized reusable prompt templates curated by the server.",
+        "Incorrect: Shaders are graphics-pipeline programs unrelated to Model Context Protocol servers.",
+        "Correct: Tools let the model invoke parameterized functions and return structured execution results."
+      ],
+      "keyPoints": [
+        "MCP",
+        "tools",
+        "resources",
+        "prompts"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-14",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Claude Code",
+      "topics": [
+        "CLAUDE.md",
+        "Project conventions"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A team adopts Claude Code across a TypeScript monorepo, and developers keep repeating the same build command, test runner flags, and import-style rules in every session. Where should those shared rules be committed?",
+      "options": [
+        "Inside a version-controlled `CLAUDE.md` file placed at the repository root.",
+        "Inside a temporary `.env.local` file excluded from source control tracking.",
+        "Inside the repository root `README.md` mixed beneath marketing screenshots.",
+        "Inside a personal clipboard snippet pasted manually at each prompt start."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "`CLAUDE.md` automatically loads persistent project conventions, build/test commands, and architectural rules into Claude Code sessions for every contributor.",
+      "missingCheck": "Commit shared engineering conventions in `CLAUDE.md` rather than repeating them orally per session.",
+      "optionRationales": [
+        "Correct: Committing `CLAUDE.md` shares consistent commands and style rules automatically across the whole team.",
+        "Incorrect: `.env.local` is gitignored and reserved for environment variables, not shared coding instructions.",
+        "Incorrect: `README.md` is not prioritized specifically as Claude Code's structured project instruction file.",
+        "Incorrect: Manual clipboard snippets drift between teammates and are easy to forget in new sessions."
+      ],
+      "keyPoints": [
+        "CLAUDE.md",
+        "monorepo",
+        "persistent context"
+      ]
+    },
+    {
+      "id": "CCDV-F-S01-15",
+      "cert": "CCDV-F",
+      "week": 2,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Security and Safety",
+      "topics": [
+        "Secrets handling",
+        "API keys"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A frontend engineer prototypes a web app that sends customer queries to Claude directly from React components running in the user's browser. Before shipping to production, what critical security fix is required?",
+      "options": [
+        "Store the key inside browser `localStorage` and delete it right after page refresh.",
+        "Rename the environment variable from `ANTHROPIC_API_KEY` to `PUBLIC_CLAUDE_TOKEN_KEY`.",
+        "Move API calls behind a server-side endpoint that reads `ANTHROPIC_API_KEY` from secrets.",
+        "Base64-encode the `ANTHROPIC_API_KEY` value inside the compiled frontend JavaScript bundle."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "API keys shipped to client-side bundles or browsers are trivially extracted via DevTools; all Anthropic API calls must proxy through a trusted backend.",
+      "missingCheck": "Never embed `ANTHROPIC_API_KEY` in client-side code, public repos, or browser storage.",
+      "optionRationales": [
+        "Incorrect: Any token stored in `localStorage` is readable by end users and vulnerable to XSS exfiltration.",
+        "Incorrect: Renaming an exposed variable does not hide its value from anyone inspecting network traffic or source maps.",
+        "Correct: Proxying through a backend keeps the API key strictly in server-side secret storage and enables auth/rate limits.",
+        "Incorrect: Base64 encoding is reversible in seconds and offers zero protection against credential theft."
+      ],
+      "keyPoints": [
+        "ANTHROPIC_API_KEY",
+        "backend proxy",
+        "secrets"
+      ]
+    }
+  ]
+}

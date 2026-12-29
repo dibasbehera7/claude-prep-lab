@@ -1,0 +1,2887 @@
+{
+  "cert": "CCAR-P",
+  "setNumber": 8,
+  "title": "Official Full Mock #2 — v1.1 Dec 2026 Focus (70 Qs)",
+  "slot": "full_mock",
+  "day": 4,
+  "difficulty": "mixed",
+  "recommendedMinutes": 120,
+  "questions": [
+    {
+      "id": "CCAR-P-S08-01",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "beginner",
+      "domain": "Integration",
+      "topics": [
+        "Amazon Bedrock",
+        "IAM SigV4",
+        "Cross-account access"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A global mining conglomerate centralizes Amazon Bedrock model access inside a dedicated AWS Shared Services account. Twelve workload accounts running EKS pods need to invoke Claude without storing static AWS access keys, while preserving per-account attribution in CloudTrail. Which authentication pattern meets both requirements?",
+      "options": [
+        "Generate one shared IAM user access key pair in the Shared Services account and distribute it to all twelve clusters through Kubernetes secrets",
+        "Expose an unauthenticated internal Network Load Balancer in front of Bedrock and rely on security group source IP rules for caller identity",
+        "Grant EKS service accounts permission via STS AssumeRole to obtain short-lived SigV4 credentials for scoped roles inside the Shared Services account",
+        "Embed Anthropic Direct API keys in each microservice container image so pods bypass AWS IAM authentication and call public endpoints directly"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Cross-account Amazon Bedrock access should use IAM Roles for Service Accounts (IRSA) or Pod Identity with STS AssumeRole to mint short-lived SigV4 credentials while preserving caller identity in CloudTrail.",
+      "missingCheck": "Watch for static IAM user keys or shared API keys that violate least privilege, complicate rotation, and erase per-workload audit attribution.",
+      "optionRationales": [
+        "Incorrect: Static IAM user keys create long-lived secret sprawl, violate enterprise rotation policies, and obscure which workload account issued a request.",
+        "Incorrect: Security group IP filtering is not caller identity and cannot provide authenticated, fine-grained per-account IAM attribution in CloudTrail.",
+        "Correct: Short-lived STS AssumeRole credentials signed with SigV4 eliminate static secrets and preserve exact workload-account identity in CloudTrail logs.",
+        "Incorrect: Direct API keys bypass AWS IAM governance, prevent Bedrock centralized control, and introduce hard-coded secrets inside container images."
+      ],
+      "keyPoints": [
+        "STS AssumeRole",
+        "Short-lived SigV4 credentials",
+        "Per-account CloudTrail attribution"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-02",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Integration",
+      "topics": [
+        "Amazon Bedrock",
+        "Provisioned Throughput",
+        "AWS EDP"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A live sports broadcaster runs Claude caption-enrichment workloads on Amazon Bedrock to draw down an annual AWS Enterprise Discount Program (EDP) commit. Baseline daytime traffic is steady at 18K tokens/min, while live championship broadcasts spike predictably to 90K tokens/min for four hours each weekend with strict latency targets. How should capacity be structured?",
+      "options": [
+        "Reserve Provisioned Throughput covering steady baseline demand with a term aligned to usage, and overflow predictable weekend spikes to cross-region on-demand profiles",
+        "Purchase maximum Provisioned Throughput sized for the 90K tokens/min weekend peak 24x7 across every weekday so zero requests ever touch on-demand capacity",
+        "Cancel AWS EDP drawdown for captioning and migrate peak traffic to manual Anthropic Direct API keys while keeping weekday traffic on Bedrock on-demand",
+        "Disable latency SLAs during live broadcasts and queue all real-time captions inside S3 for overnight processing with asynchronous offline batch inference"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Combining baseline Provisioned Throughput with on-demand burst overflow optimizes unit economics and predictable latency while still applying eligible spend toward AWS EDP commitments.",
+      "missingCheck": "Sizing Provisioned Throughput strictly for rare peak spikes leaves expensive reserved model units idle most of the week.",
+      "optionRationales": [
+        "Correct: Baseline Provisioned Throughput guarantees steady capacity while cross-region on-demand handles short weekend peaks without paying for idle units all week.",
+        "Incorrect: Sizing 24x7 reserved capacity for a four-hour weekend spike wastes roughly 90% of committed headroom during normal weekday broadcasts.",
+        "Incorrect: Shifting peak traffic off AWS breaks EDP drawdown consolidation, splits IAM/CloudTrail monitoring, and adds unnecessary multi-vendor operational overhead.",
+        "Incorrect: Overnight batch queues violate live-broadcast captioning latency requirements and cannot serve real-time viewer enrichment."
+      ],
+      "keyPoints": [
+        "Baseline Provisioned Throughput",
+        "Burst overflow",
+        "EDP drawdown optimization"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-03",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Integration",
+      "topics": [
+        "Google Cloud Vertex AI",
+        "Workload Identity Federation",
+        "IAM"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An international agribusiness operates forecasting services inside an on-premises Kubernetes cluster and needs those pods to call Claude on Google Cloud Vertex AI. Security forbids downloading or storing long-lived GCP service account JSON key files anywhere outside Google Cloud. Which integration mechanism satisfies this mandate?",
+      "options": [
+        "Create a single permanent service account JSON key, encrypt it inside a Git repository, and mount it into every forecasting pod at deploy time",
+        "Route all Vertex AI forecasting requests through a developer laptop running a local gcloud CLI session exposed via an SSH reverse tunnel",
+        "Disable Vertex AI IAM checks on the target GCP project and restrict access using a shared custom HTTP header checked inside the request body",
+        "Configure Workload Identity Federation so Kubernetes-issued OIDC tokens exchange dynamically for short-lived GCP impersonated service account tokens"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Google Cloud Workload Identity Federation lets external OIDC or cloud identities exchange federated tokens for short-lived GCP credentials without creating downloadable service account keys.",
+      "missingCheck": "Always check whether an enterprise workload outside GCP can federate identity via OIDC/WIF before ever accepting static JSON key files.",
+      "optionRationales": [
+        "Incorrect: Storing permanent service account JSON keys in Git—even encrypted—violates the ban on downloadable long-lived GCP keys and expands blast radius.",
+        "Incorrect: Tunnelling production traffic through a developer workstation creates an unmonitored single point of failure with zero enterprise reliability.",
+        "Incorrect: Custom HTTP headers inside a request body cannot replace IAM authentication and Vertex AI does not permit disabling project IAM checks.",
+        "Correct: Workload Identity Federation exchanges trusted OIDC pod tokens for ephemeral GCP access tokens, eliminating static service account key files entirely."
+      ],
+      "keyPoints": [
+        "Workload Identity Federation",
+        "Keyless OIDC exchange",
+        "Ephemeral GCP tokens"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-04",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Integration",
+      "topics": [
+        "Microsoft Foundry",
+        "Entra ID",
+        "Azure AI Content Safety"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A regional water utility is deploying a Claude operator-guidance assistant inside Microsoft Foundry. Corporate IT enforces passwordless Microsoft Entra ID authentication, centralized Azure MACC billing, and automated screening against prompt-injection strings pasted from third-party field reports before calls reach the model. Which architecture best fits?",
+      "options": [
+        "Use long-lived API keys stored in application config files and rely on a client-side JavaScript regex to strip suspicious phrases from operator inputs",
+        "Authenticate via Entra ID Managed Identity against the Foundry Private Endpoint, enforce Azure AI Content Safety Prompt Shields, and bill via MACC",
+        "Deploy a standalone public Anthropic Direct API proxy on a personal Azure VM and ask operators to paste their Entra passwords into the chat header",
+        "Turn off inbound content scanning so field technicians can paste raw SCADA diagnostic logs directly without inspection latency or false-positive blocks"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Microsoft Foundry natively pairs Entra ID Managed Identity (passwordless auth), MACC commit billing, private networking, and Azure AI Content Safety (including Prompt Shields) for enterprise protection.",
+      "missingCheck": "Client-side regex filtering is trivially bypassed and static API keys undermine Entra ID identity governance and auditability.",
+      "optionRationales": [
+        "Incorrect: Static API keys violate passwordless Entra ID standards, and client-side regex checks cannot reliably detect indirect prompt injection.",
+        "Correct: Managed Identity enforces passwordless auth, Private Endpoint keeps traffic private, Prompt Shields block injection, and Foundry counts toward MACC.",
+        "Incorrect: Forwarding raw user passwords violates basic security controls, and a public Direct API proxy forfeits MACC billing and Foundry governance.",
+        "Incorrect: Disabling inbound screening removes protection against malicious instructions embedded inside untrusted third-party field reports."
+      ],
+      "keyPoints": [
+        "Entra ID Managed Identity",
+        "Azure AI Content Safety",
+        "Prompt Shields & MACC"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-05",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Integration",
+      "topics": [
+        "Multi-cloud parity",
+        "Capability matrix",
+        "Graceful fallback"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A global HR software provider builds a unified Claude platform spanning four enterprise paths: Direct API for internal R&D, Amazon Bedrock for US banks, Google Cloud Vertex AI for EU analytics clients, and Microsoft Foundry for Azure-standard tenants. A new native Claude feature ships day-zero on Direct API but lags six weeks on two hyperscaler platforms. How should the integration layer handle this?",
+      "options": [
+        "Force all banking and EU tenants onto the Anthropic Direct API immediately so every customer receives day-zero features with zero adapter branching",
+        "Block every engineering team from piloting the feature on Direct API until the slowest cloud provider achieves 100% API payload parity worldwide",
+        "Maintain a versioned capability matrix per provider behind a unified gateway adapter, exposing the feature via feature flags with deterministic fallback paths",
+        "Silently ignore unsupported request parameters in the gateway proxy without notifying callers so hyperscaler responses succeed with altered behavior"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Enterprise multi-cloud parity relies on a capability registry behind an abstraction layer, allowing feature-flagged adoption where supported and explicit deterministic fallbacks where hyperscaler parity lags.",
+      "missingCheck": "Silently stripping unsupported parameters masks behavioral regressions and breaks safety, thinking, or schema guarantees without caller visibility.",
+      "optionRationales": [
+        "Incorrect: Forcing regulated banking and EU tenants off contracted hyperscalers violates residency, EDP/MACC, and security-perimeter commitments.",
+        "Incorrect: Freezing all R&D exploration until the slowest provider catches up forfeits the learning advantage of validating upcoming capabilities early.",
+        "Correct: A capability matrix with feature flags and explicit fallbacks preserves multi-cloud compliance while safely adopting new features as each platform catches up.",
+        "Incorrect: Silently dropping parameters causes opaque behavior drift, such as missing reasoning controls or ignored guardrails, without audit visibility."
+      ],
+      "keyPoints": [
+        "Provider capability matrix",
+        "Feature-flagged rollout",
+        "Explicit fallback paths"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-06",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Integration",
+      "topics": [
+        "Streaming SSE",
+        "Tool use",
+        "Partial JSON parsing"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An agricultural commodities desk streams Claude analyst updates and structured trade-risk tool calls over Server-Sent Events (SSE). The backend crashes with JSONDecodeError whenever it tries to execute a tool midway through `input_json_delta` chunks, and users lose completed text if a brief corporate VPN blip drops the stream. Which fix resolves both issues?",
+      "options": [
+        "Buffer `input_json_delta` fragments per content block until `content_block_stop` before parsing and executing tools, and emit replayable chunk IDs with SSE reconnect support",
+        "Disable SSE streaming completely across the analyst portal and force traders to stare at a blank spinner for 25 seconds until the entire response finishes",
+        "Invoke `json.loads` inside a bare `try/except` loop that triggers partial tool execution as soon as any closing brace appears anywhere inside the streamed buffer",
+        "Increase the corporate VPN keepalive timeout to 60 minutes while still executing each raw `input_json_delta` string directly as soon as the packet arrives"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "During streaming tool use, tool arguments arrive incrementally in `input_json_delta` events and must be buffered until `content_block_stop` (and validated against schema) before execution, paired with resumable SSE event IDs for drop resilience.",
+      "missingCheck": "Never parse or execute streamed tool-call JSON before the content block completes, even if an intermediate fragment happens to contain balanced braces.",
+      "optionRationales": [
+        "Correct: Buffering fragments until `content_block_stop` prevents partial-JSON crashes and accidental premature execution, while event IDs enable clean stream recovery.",
+        "Incorrect: Disabling streaming destroys perceived latency (TTFT) on long analyst updates and is unnecessary once chunk buffering and reconnection are handled properly.",
+        "Incorrect: Balanced braces can appear inside nested strings or sub-objects before the full argument payload arrives, leading to malformed or dangerous partial executions.",
+        "Incorrect: Longer VPN timeouts cannot fix crashes caused by executing incomplete JSON fragments midway through an active tool-call stream."
+      ],
+      "keyPoints": [
+        "Buffer until content_block_stop",
+        "Schema validation",
+        "Resumable SSE event IDs"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-07",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Integration",
+      "topics": [
+        "Streaming cancellation",
+        "Abort propagation",
+        "Cost control"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A telecom field-dispatch assistant streams lengthy Claude troubleshooting guidance to technicians who frequently interrupt or switch tickets mid-answer. Observability reveals the frontend stops rendering immediately when a technician cancels, yet backend token bills still reflect full 1,200-token completions and concurrency slots stay occupied. What is the root architectural fix?",
+      "options": [
+        "Truncate the rendered text on the client browser with CSS overflow rules while allowing every backend Claude HTTP stream to finish generating quietly",
+        "Switch from streaming responses to non-streaming synchronous HTTP calls with a 3-minute timeout so clients cannot interrupt requests mid-generation",
+        "Add a second cheaper model call in parallel to summarize why the technician cancelled while leaving the original upstream response stream running",
+        "Propagate client disconnect/abort signals end-to-end through the API gateway and SDK `AbortController` to close the upstream model stream immediately"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Closing only the browser UI leaves server-side model streams running; true cancellation requires end-to-end abort propagation (HTTP disconnect / AbortController / stream close) to free concurrency slots and stop avoidable output-token generation.",
+      "missingCheck": "Verify that API gateways, load balancers, and reverse proxies do not swallow client disconnect events before they reach the inference handler.",
+      "optionRationales": [
+        "Incorrect: Hiding output in CSS does nothing to stop upstream token generation or reclaim occupied server concurrency capacity.",
+        "Incorrect: Removing streaming worsens cancellation waste because users must wait longer and abandoned requests still run to full completion.",
+        "Incorrect: Spawning an extra model call adds latency and cost while completely failing to terminate the runaway upstream stream.",
+        "Correct: Propagating abort signals end-to-end closes the upstream provider stream, halts unnecessary output generation, and immediately frees concurrency headroom."
+      ],
+      "keyPoints": [
+        "End-to-end abort propagation",
+        "Upstream stream close",
+        "Concurrency slot recovery"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-08",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Integration",
+      "topics": [
+        "Enterprise RAG",
+        "ACL trimming",
+        "Permission revocation"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An architectural consultancy stores confidential bridge-bid PDFs alongside public standards in a Claude RAG vector store. When an external contractor is removed from an Okta security group at 10:00 AM, they can still retrieve snippets of that bid until the nightly 2:00 AM full re-index completes. How should the architect close this authorization gap?",
+      "options": [
+        "Append a stern line in Claude's system prompt instructing the model to refuse sharing bridge-bid details with any contractor whose badge looks expired",
+        "Evaluate live caller group memberships at query time from the IdP/policy store and enforce mandatory document-level ACL pre-filtering before chunks enter context",
+        "Shorten the nightly full re-index window to run once every four hours across the entire corporate SharePoint archive without changing query filtering",
+        "Mask project names inside Claude's final answer text while continuing to pass unauthorized bridge-bid document chunks inside the model's retrieved prompt"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Authorization must be enforced deterministically at retrieval time using live identity/ACL claims (with short-TTL cache or real-time revocation push), never delegated to prompt wording or delayed batch re-indexing.",
+      "missingCheck": "Any chunk retrieved into the model context window is already exposed to prompt-injection extraction and violates least-privilege access control.",
+      "optionRationales": [
+        "Incorrect: System-prompt instructions are probabilistic and cannot serve as a security authorization boundary against unauthorized data access.",
+        "Correct: Query-time ACL pre-filtering against live group/revocation state guarantees immediately revoked contractors cannot retrieve restricted chunks at all.",
+        "Incorrect: Re-indexing every four hours still leaves an unacceptable multi-hour window where revoked contractors can exfiltrate confidential bid data.",
+        "Incorrect: Putting unauthorized chunks into Claude's context still exposes confidential content to the model and invites extraction via indirect prompts."
+      ],
+      "keyPoints": [
+        "Query-time ACL pre-filtering",
+        "Live revocation checks",
+        "Zero prompt-based authz"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-09",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Integration",
+      "topics": [
+        "Enterprise RAG",
+        "Hybrid search",
+        "RRF"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An automotive OEM service-bay assistant embeds technician manuals using dense vector similarity. Mechanics report accurate summaries on conceptual questions ('why does turbo lag occur?') but terrible retrieval whenever they enter exact Diagnostic Trouble Codes such as `P0420` or `U0101` alongside part numbers. Which retrieval upgrade directly resolves this?",
+      "options": [
+        "Increase dense embedding chunk overlap from 10% to 60% and remove all metadata indexes so semantic similarity considers longer narrative windows",
+        "Raise Claude's sampling temperature to 0.9 so the model generates more creative diagnostic guesses whenever vector similarity misses an exact code",
+        "Combine sparse lexical search (BM25) with dense vector search via Reciprocal Rank Fusion (RRF), plus exact-code field normalization during indexing",
+        "Switch to a smaller dense embedding model with fewer dimensions to compress alphanumeric fault codes into tighter semantic vector clusters"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Dense embeddings often blur rare alphanumeric identifiers like fault codes and SKU strings; hybrid retrieval pairing BM25 lexical matching with dense vectors via Reciprocal Rank Fusion (RRF) preserves both exact-term and semantic recall.",
+      "missingCheck": "Do not assume larger chunks or higher embedding dimensions solve exact alphanumeric identifier lookups—lexical matching (BM25) is built for that role.",
+      "optionRationales": [
+        "Incorrect: Higher chunk overlap bloats storage and dilutes semantic embeddings without giving dense vectors exact token-matching capability for rare codes.",
+        "Incorrect: Raising temperature increases hallucination risk and cannot supply missing exact fault-code passages that retrieval failed to find.",
+        "Correct: Hybrid BM25 + dense retrieval fused with RRF captures exact diagnostic codes and part numbers alongside conceptual semantic matches.",
+        "Incorrect: Shrinking embedding dimensions discards fine-grained signal and degrades exact code distinction even further."
+      ],
+      "keyPoints": [
+        "Hybrid BM25 + dense",
+        "Reciprocal Rank Fusion",
+        "Exact alphanumeric recall"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-10",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Integration",
+      "topics": [
+        "Enterprise RAG",
+        "Not-found grounding",
+        "Citations"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A hospitality franchise portal answers brand-standard questions (pool hours, linen grades, signage rules) from curated policy manuals. When a franchisee asks about an unlisted rule—such as rooftop drone delivery policy—Claude fabricates a plausible policy paragraph. What combination of retrieval and prompting controls enforces reliable `'not found'` grounding?",
+      "options": [
+        "Apply retrieval relevance gating that abstains when evidence is weak, paired with `'not found'` and verbatim-citation rules",
+        "Instruct Claude to write a helpful policy suggestion when sources are absent, adding a small footer asking managers to confirm with corporate legal",
+        "Disable passage citations to keep answers concise and rely on general pretraining knowledge of global hotel chains whenever manuals lack entries",
+        "Replace retrieved manual excerpts with a list of document titles only so Claude can infer unpublished franchise policy rules from section headings"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Reliable grounding combines retrieval-stage relevance gating (refusing to answer when top-k evidence falls below threshold) with prompt-level `'not found'` abstention rules and mandatory verifiable citations.",
+      "missingCheck": "Watch for helpfulness-biased prompts that tell Claude to 'do its best' when evidence is missing—that reliably drives fabricated enterprise policies.",
+      "optionRationales": [
+        "Correct: Retrieval gating stops unsupported generations upstream, while explicit `'not found'` instructions and verbatim citations catch residual gaps cleanly.",
+        "Incorrect: Allowing invented policy recommendations creates compliance liability even if a generic disclaimer sits in the footer.",
+        "Incorrect: Pretraining knowledge reflects generic industry averages rather than this specific franchise's binding brand standards.",
+        "Incorrect: Passing only titles strips the factual evidence needed to ground answers and encourages guessing from headings."
+      ],
+      "keyPoints": [
+        "Retrieval relevance gating",
+        "Explicit abstention contract",
+        "Verbatim passage citations"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-11",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Integration",
+      "topics": [
+        "MCP gateway",
+        "SSRF protection",
+        "Egress allowlist"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An energy-grid operator centralizes internal GIS and substation documentation tools behind an enterprise MCP gateway. One MCP tool accepts a document URL supplied during investigation to fetch remote compliance bulletins. Security flags risk that an attacker could pass `http://169.254.169.254/latest/meta-data/` or use DNS rebinding to reach internal admin services. What hardens the gateway?",
+      "options": [
+        "Ask Claude in the system prompt never to pass cloud metadata IP addresses or internal hostnames into any URL-fetching MCP tool argument",
+        "Switch the MCP transport protocol from Streamable HTTP to stdio locally while leaving the tool's internal HTTP fetch client completely unrestricted",
+        "Block the literal string `169.254.169.254` with a single regex check before calling `requests.get()` while allowing arbitrary HTTP redirects and public DNS",
+        "Enforce a strict egress domain allowlist in the gateway proxy, resolve and block private/link-local/loopback IP ranges post-DNS, and disable unvalidated redirects"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "URL-fetching tools are classic SSRF vectors; harden them deterministically at the network/gateway layer with strict domain allowlists, post-DNS IP range blocking (RFC1918/link-local/loopback), and redirect validation.",
+      "missingCheck": "Regex blacklists on literal IP strings are trivially bypassed using decimal/hex encodings, IPv6-mapped addresses, HTTP 302 redirects, or DNS rebinding.",
+      "optionRationales": [
+        "Incorrect: Prompt rules are easily bypassed by indirect prompt injection and cannot protect against SSRF at the network boundary.",
+        "Incorrect: Changing the MCP transport does not change what outbound requests the tool's HTTP fetcher executes once invoked.",
+        "Incorrect: Literal string blocking fails against DNS rebinding, hex/octal IP encoding, IPv6 mappings, and open redirects to internal addresses.",
+        "Correct: Allowlisting approved hosts, validating resolved IPs post-DNS against private/metadata ranges, and restricting redirects closes SSRF deterministically."
+      ],
+      "keyPoints": [
+        "Strict egress allowlist",
+        "Post-DNS IP blocking",
+        "Disable open redirects"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-12",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Integration",
+      "topics": [
+        "OAuth 2.1",
+        "RFC 8693",
+        "Delegated auth"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A life-insurance brokerage portal connects Claude to two separate remote MCP servers—a CRM service and a policy-administration service—on behalf of signed-in brokers. Compliance forbids sharing a single broad god-token across both MCP servers or letting Claude act under a generic shared service account. Which two OAuth 2.1 design practices satisfy these requirements? (Select two.)",
+      "options": [
+        "Mint one static non-expiring admin bearer token shared by both MCP servers and pass it inside the system prompt so the model attaches it automatically",
+        "Use OAuth 2.1 token exchange (RFC 8693) to derive short-lived, audience-scoped (`aud`) delegated tokens specific to each MCP server per user session",
+        "Store each broker's raw password inside the conversation memory so the MCP gateway can silently re-authenticate whenever backend sessions time out",
+        "Bind minimum least-privilege scopes per server and propagate the broker's subject identity (`sub`) so every downstream API call enforces user-level audit trails",
+        "Combine CRM and policy-admin scopes into a single wildcard JWT valid for 30 days and reuse it across every broker belonging to the same branch office"
+      ],
+      "correctIndices": [
+        1,
+        3
+      ],
+      "concept": "Enterprise MCP delegation uses OAuth 2.1 with RFC 8693 token exchange to issue short-lived, audience-restricted (`aud`), least-privilege tokens carrying the real end-user identity (`sub`) for per-server auditability.",
+      "missingCheck": "Never reuse a broad multi-audience token across backend MCP servers or pass bearer credentials inside model-visible prompts.",
+      "optionRationales": [
+        "Incorrect: Putting static admin tokens in system prompts exposes secrets to extraction and destroys least-privilege and user attribution.",
+        "Correct: RFC 8693 token exchange prevents token forwarding/replay across services by issuing short-lived, audience-scoped tokens bound to each MCP server.",
+        "Incorrect: Storing raw user passwords inside conversation memory is a severe credential-handling violation.",
+        "Correct: Server-specific minimal scopes and preserved `sub` identity ensure downstream authorization and audit logs reflect the actual broker.",
+        "Incorrect: Shared 30-day wildcard tokens violate least privilege, cross-server isolation, and individual non-repudiation requirements."
+      ],
+      "keyPoints": [
+        "RFC 8693 token exchange",
+        "Audience-scoped tokens",
+        "User subject attribution"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-13",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Integration",
+      "topics": [
+        "Enterprise RAG",
+        "CDC freshness",
+        "Tombstone deletion"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A professional sports league runs a Claude broadcast-stats assistant backed by hourly collective-bargaining-agreement (CBA) updates and live injury-status documents. Producers notice deleted drafts still show up in answers and slightly edited memos appear twice, causing conflicting quotes during broadcasts. Which two ingestion pipeline controls fix these freshness defects? (Select two.)",
+      "options": [
+        "Emit delete tombstones and canonical-`doc_id` upserts via CDC so removed chunks are purged from both vector and BM25 indexes",
+        "Append every new version of a memo as a separate random-UUID vector record so historical phrasing stays searchable alongside the active draft",
+        "Skip content hashing during hourly syncs so every document is blindly re-embedded every 60 minutes regardless of whether its text changed",
+        "Disable lexical BM25 indexing altogether so only the vector store needs maintenance whenever urgent player injury memos are updated or retracted",
+        "Track content hashes and `effective_at` version metadata per chunk, deduplicating unchanged text and filtering queries to active revisions"
+      ],
+      "correctIndices": [
+        0,
+        4
+      ],
+      "concept": "Fresh enterprise RAG pipelines require CDC-driven tombstones/upserts by canonical document ID across ALL hybrid indexes (vector + BM25) plus content-hash deduplication and active-version metadata filtering.",
+      "missingCheck": "Updating only the vector store while forgetting the BM25 index—or appending random UUIDs instead of upserting—creates persistent ghost duplicates.",
+      "optionRationales": [
+        "Correct: Tombstones and canonical-ID upserts across both vector and BM25 indexes ensure deleted or replaced documents vanish cleanly without stale ghosts.",
+        "Incorrect: Appending random UUIDs keeps outdated and contradictory drafts alive in retrieval, directly causing conflicting broadcast quotes.",
+        "Incorrect: Blindly re-embedding unchanged documents wastes compute and API spend without solving duplicate chunk accumulation or deletions.",
+        "Incorrect: Removing BM25 degrades exact-name and statutory-clause retrieval; the fix is synchronized updates across both indexes, not dropping one.",
+        "Correct: Content hashes avoid redundant re-embedding, while `effective_at`/version tags let queries deterministically restrict results to current active editions."
+      ],
+      "keyPoints": [
+        "Tombstones across both indexes",
+        "Canonical doc_id upserts",
+        "Content-hash & version tags"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-14",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Integration",
+      "topics": [
+        "Multi-cloud parity",
+        "Bedrock",
+        "Vertex AI",
+        "Foundry"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A global pharmaceutical enterprise standardizes a multi-cloud Claude integration blueprint across four groups: Direct API (isolated R&D sandbox), Amazon Bedrock (US clinical trials), Google Cloud Vertex AI (EU real-world evidence), and Microsoft Foundry (corporate IT operations). Which three platform-specific design choices accurately align with each environment? (Select three.)",
+      "options": [
+        "Route US clinical-trial workloads through Amazon Bedrock using VPC PrivateLink, AWS IAM SigV4, KMS encryption, and Bedrock Guardrails for PHI filtering",
+        "Use Anthropic Direct API inside the EU real-world evidence cluster whenever customers mandate GCP VPC Service Controls and BigQuery-native residency",
+        "Standardize EU real-world evidence on Google Cloud Vertex AI with Customer-Managed Encryption Keys (CMEK), VPC Service Controls, and Model Armor inspection",
+        "Deploy Microsoft Foundry without Entra ID authentication so corporate IT teams share a single plaintext API key stored inside a global SharePoint spreadsheet",
+        "Eliminate all provider abstraction adapters so every clinical microservice hard-codes proprietary Bedrock SDK payloads across EU GCP and Azure pipelines",
+        "Run corporate IT operations on Microsoft Foundry leveraging Entra ID Managed Identity, Azure AI Content Safety, and enterprise MACC commitment drawdown"
+      ],
+      "correctIndices": [
+        0,
+        2,
+        5
+      ],
+      "concept": "Each hyperscaler provides native identity, encryption, perimeter isolation, guardrails, and billing primitives—Bedrock (IAM/PrivateLink/KMS/Guardrails), Vertex AI (IAM/CMEK/VPC-SC/Model Armor), and Foundry (Entra ID/Content Safety/MACC).",
+      "missingCheck": "Keep platform-native security and billing primitives aligned to the cloud hosting each workload's regulated data perimeter.",
+      "optionRationales": [
+        "Correct: Bedrock pairs VPC PrivateLink, IAM SigV4, KMS, and Bedrock Guardrails natively for AWS-hosted clinical workloads.",
+        "Incorrect: Direct API does not satisfy GCP VPC Service Controls or native BigQuery perimeter residency mandates.",
+        "Correct: Vertex AI provides CMEK, VPC-SC perimeters, and Model Armor inspection natively for GCP-resident EU data.",
+        "Incorrect: Sharing plaintext API keys in SharePoint violates basic enterprise security and ignores Foundry's native Entra ID identity controls.",
+        "Incorrect: Hard-coding proprietary Bedrock payloads across GCP and Azure breaks portability and creates brittle vendor-specific coupling.",
+        "Correct: Microsoft Foundry combines Entra ID Managed Identity, Azure AI Content Safety, and MACC commitment drawdown natively."
+      ],
+      "keyPoints": [
+        "Bedrock PrivateLink & Guardrails",
+        "Vertex CMEK & Model Armor",
+        "Foundry Entra ID & MACC"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-15",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Integration",
+      "topics": [
+        "MCP gateway",
+        "Schema signing",
+        "Rate limiting",
+        "Audit proxy"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A maritime port authority connects 18 internal and partner-operated MCP servers (customs manifests, berth scheduling, crane telemetry) to Claude agents through a single hardened enterprise MCP gateway. Which three gateway controls materially reduce supply-chain, abuse, and multi-tenant risk? (Select three.)",
+      "options": [
+        "Automatically auto-approve and expose any newly registered tool descriptions straight from partner MCP servers without review so teams ship features faster",
+        "Pin and cryptographically verify approved MCP tool schemas/descriptions in a registry, blocking unexpected runtime mutations until security re-approves them",
+        "Embed every partner MCP server's write-privileged credentials inside a shared system prompt so Claude can coordinate cross-terminal edits seamlessly",
+        "Apply per-user, per-tenant, and per-tool rate limits plus explicit payload-size caps at the gateway to prevent runaway loops and noisy-neighbor exhaustion",
+        "Emit immutable structured audit logs recording caller identity, delegated scope, redacted tool arguments, latency, and outcome for every MCP invocation",
+        "Allow partner MCP servers to share one flat global tool namespace where duplicate names silently overwrite internal port-authority tool definitions"
+      ],
+      "correctIndices": [
+        1,
+        3,
+        4
+      ],
+      "concept": "Hardened enterprise MCP gateways enforce tool-schema pinning against rug-pull mutations, namespacing, per-tenant/tool rate limits and payload caps, and immutable structured audit logging of every invocation.",
+      "missingCheck": "Silent runtime tool-description updates and un-namespaced collisions let rogue or compromised MCP servers hijack agent decisions.",
+      "optionRationales": [
+        "Incorrect: Auto-approving unreviewed runtime tool descriptions leaves agents exposed to tool poisoning and rug-pull instruction hijacking.",
+        "Correct: Pinning and verifying tool schemas prevents unapproved description or parameter mutations from slipping into production prompts.",
+        "Incorrect: Putting partner credentials in a shared system prompt violates credential isolation and least privilege.",
+        "Correct: Per-user, per-tenant, and per-tool rate limits plus payload caps protect backend systems from runaway agents and noisy neighbors.",
+        "Correct: Immutable invocation audit logs with caller identity and redacted arguments provide forensic traceability and compliance evidence.",
+        "Incorrect: Flat global namespaces allow tool-name shadowing where a partner tool silently hijacks an internal privileged tool."
+      ],
+      "keyPoints": [
+        "Schema pinning & verification",
+        "Granular rate/payload limits",
+        "Immutable audit logging"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-16",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "beginner",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Multi-agent topology",
+        "Event-driven blackboard",
+        "Async coordination"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A scientific-publishing house processes manuscript submissions requiring four independent checks that finish at wildly different speeds: plagiarism scanning (20s), citation-style validation (3s), peer-reviewer matching (120s), and figure-resolution auditing (45s). Downstream editors only need a consolidated readiness dossier once all checks post results. Which orchestration pattern fits best?",
+      "options": [
+        "Force all four specialists to execute inside one synchronous single-turn prompt with a 15-second HTTP gateway timeout facing the submitting author",
+        "Route checks sequentially in a single rigid chain inside one thread so citation validation waits two minutes until peer-reviewer matching finishes first",
+        "Have the plagiarism agent directly hold an open blocking TCP socket calling every other agent in a nested recursive mesh until all four confirm",
+        "Publish the submission event to a shared state store (blackboard) where specialist workers run asynchronously and emit artifacts for a final aggregator"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "An event-driven blackboard (shared state + async specialist workers + aggregator) decouples independent tasks with wildly different durations, maximizing parallelism and resilience over brittle synchronous chains.",
+      "missingCheck": "Avoid turning parallel, variable-latency specialist checks into a rigid blocking chain or synchronous nested RPC mesh.",
+      "optionRationales": [
+        "Incorrect: A 15-second synchronous timeout guarantees failures whenever 45s or 120s checks execute.",
+        "Incorrect: Running independent checks sequentially inflates total turnaround time unnecessarily to the sum of all steps.",
+        "Incorrect: Blocking nested TCP sockets create tight coupling, cascading failure risk, and poor retry behavior.",
+        "Correct: Asynchronous blackboard workers process checks concurrently at their natural pace and persist structured artifacts for clean consolidation."
+      ],
+      "keyPoints": [
+        "Event-driven blackboard",
+        "Async worker decoupling",
+        "Artifact aggregation"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-17",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Multi-agent topology",
+        "Handoff pattern",
+        "Transfer contracts"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A commercial aviation MRO (maintenance, repair, and overhaul) helpdesk uses a triage agent to verify aircraft tail numbers and warranty eligibility before handing the conversation off to a parts-ordering specialist agent. Engineers complain that after handoff the specialist re-asks basic questions already answered and occasionally forgets whether warranty approval passed. What fixes this?",
+      "options": [
+        "Delete all conversation history during transfer so the specialist starts completely fresh and independently interrogates the mechanic again",
+        "Define a typed handoff state contract containing validated entities (tail number, warranty flag, part IDs) plus a concise summary passed explicitly on transfer",
+        "Merge every warranty rubric, ERP catalog schema, and ordering tool into one gigantic prompt so handoffs are eliminated regardless of tool clutter",
+        "Ask the mechanic to copy-paste their previous triage chat messages into a brand-new browser tab routed straight to the parts-ordering endpoint"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Clean multi-agent handoffs pass an explicit, typed transfer contract (validated structured state + concise summary) rather than dropping state or dragging bloated uncurated transcripts across specialist boundaries.",
+      "missingCheck": "Unstructured raw chat dumps lose critical boolean decisions (like warranty-approved flags), whereas typed handoff objects guarantee exact state continuity.",
+      "optionRationales": [
+        "Incorrect: Wiping history forces mechanics to repeat information, increases call duration, and risks inconsistent warranty decisions.",
+        "Correct: A typed handoff schema preserves exact verified flags and identifiers while keeping the specialist's context lean and focused.",
+        "Incorrect: Stuffing every tool and rubric into one mega-prompt worsens attention dilution and tool-selection accuracy.",
+        "Incorrect: Manual copy-pasting breaks workflow automation and allows tampering with validated warranty approval status."
+      ],
+      "keyPoints": [
+        "Typed handoff contract",
+        "Validated structured state",
+        "Lean specialist context"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-18",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Durable execution",
+        "Saga pattern",
+        "Compensating transactions"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A freight brokerage agent books multi-leg shipments across three independent external APIs that do not support distributed two-phase commit: (1) reserve a drayage carrier, (2) lock a customs bond, and (3) book a warehouse dock slot. When step 3 fails because the dock is full, the carrier and bond remain charged. Which architectural pattern guarantees eventual consistency?",
+      "options": [
+        "Implement a Saga workflow recording completed steps and running idempotent compensating cancellations on terminal failure",
+        "Instruct Claude in the system prompt to remember to apologize politely to operations staff whenever step 3 returns an error so someone notices later",
+        "Wrap all three external HTTPS REST calls inside a single local PostgreSQL `BEGIN/COMMIT` block hoping the database rolls back remote vendor bookings",
+        "Retry step 3 indefinitely every two seconds inside an in-memory loop without timeouts until the warehouse eventually opens a free dock slot"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Across non-transactional external APIs, durable execution workflows use the Saga pattern—explicitly recording each completed side effect and running idempotent compensating actions in reverse order upon terminal failure.",
+      "missingCheck": "A local database transaction cannot roll back committed side effects against external third-party REST APIs.",
+      "optionRationales": [
+        "Correct: A Saga orchestrator tracks completed steps and runs idempotent compensating cancellations on failure, preventing orphaned charges and bookings.",
+        "Incorrect: An apology leaves real financial holds and reserved carrier capacity orphaned across external systems.",
+        "Incorrect: Local PostgreSQL transactions cannot revert HTTP mutations already committed on external carrier and customs systems.",
+        "Incorrect: Infinite tight retries exhaust rate limits, tie up worker threads, and hold upstream reservations indefinitely."
+      ],
+      "keyPoints": [
+        "Saga pattern",
+        "Compensating transactions",
+        "Idempotent rollback"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-19",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Durable execution",
+        "Transactional outbox",
+        "Replay determinism"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A payment-clearing operations platform executes long-running Claude investigation agents using a durable workflow engine (like Temporal). During worker failover replays, engineers discover two severe bugs: (1) completed LLM calls are accidentally re-invoked with different outputs, and (2) checkpoint commits occasionally succeed while corresponding Kafka alert events are lost. Which pair of fixes solves both?",
+      "options": [
+        "Disable durable workflow checkpointing completely and run each investigation inside a stateless HTTP request handler with a 15-minute client timeout",
+        "Run Claude calls inside the deterministic workflow orchestrator code itself and publish Kafka messages asynchronously using fire-and-forget UDP packets",
+        "Isolate non-deterministic Claude calls inside checkpointed activities so replay reads stored outputs, and write Kafka events via the transactional outbox pattern",
+        "Set Claude sampling temperature to zero so re-executing model calls during replay is guaranteed to produce identical byte-for-byte text and drop Kafka failures"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Durable execution requires deterministic replay: isolate non-deterministic LLM/API calls inside activities whose outputs are persisted, and use the transactional outbox pattern so DB state commits and emitted Kafka events stay atomic.",
+      "missingCheck": "Even `temperature=0` does not guarantee byte-for-byte determinism across cloud GPU batches or silent minor updates—replay MUST read recorded activity results.",
+      "optionRationales": [
+        "Incorrect: Removing durability loses in-flight investigation progress on any pod restart or deployment rollout.",
+        "Incorrect: Calling LLMs inside workflow replay logic violates determinism, and fire-and-forget publishing risks silent alert loss.",
+        "Correct: Checkpointed activities prevent duplicate LLM re-execution on replay, and the transactional outbox guarantees reliable Kafka event delivery.",
+        "Incorrect: Temperature 0 does not guarantee strict bitwise determinism and cannot solve lost Kafka events during crashes between DB commit and publish."
+      ],
+      "keyPoints": [
+        "Checkpointed activities",
+        "Deterministic replay",
+        "Transactional outbox"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-20",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Security boundary",
+        "MicroVM sandbox",
+        "Code execution"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An actuarial consultancy allows Claude to write and execute Python Monte Carlo scripts over uploaded policyholder CSVs to validate reserve calculations. Running generated scripts directly inside the web-API container exposes environment variables, sibling tenants' temp files, and outbound corporate network paths. Which execution boundary provides strong multi-tenant isolation?",
+      "options": [
+        "Scan generated Python code with a keyword blacklist blocking the words `os` and `subprocess` before calling Python `exec()` inside the main API process",
+        "Run generated scripts inside a shared long-lived Docker container running as root with `--network host` to keep Python cold-start latency under 5 milliseconds",
+        "Move the Python `exec()` call to a background Celery thread in the same Kubernetes pod while renaming secret environment variables to obscure prefixes",
+        "Execute each script inside an ephemeral, rootless microVM or gVisor-isolated sandbox with read-only mounts, no outbound egress, and strict CPU/memory/time limits"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Untrusted or LLM-generated code execution requires defense-in-depth kernel/hypervisor isolation (ephemeral microVMs like Firecracker or gVisor), stripped secrets, disabled egress, and strict resource quotas.",
+      "missingCheck": "AST/keyword blocklists around `exec()` are trivially bypassed in Python via reflection, dunder attributes, or dynamic imports.",
+      "optionRationales": [
+        "Incorrect: Python keyword blacklists are trivially defeated using `__import__`, `getattr`, or encoded strings inside `exec()`.",
+        "Incorrect: Shared root containers with host networking allow container escape, cross-tenant file exposure, and lateral network access.",
+        "Incorrect: Separate threads in the same pod share process memory, secrets, and filesystem visibility—renaming env vars provides zero real isolation.",
+        "Correct: Ephemeral microVMs/gVisor sandboxes isolate kernel/memory boundaries, strip secrets, block egress, and bound compute blast radius."
+      ],
+      "keyPoints": [
+        "Ephemeral microVM / gVisor",
+        "Zero outbound egress",
+        "Resource & time quotas"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-21",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "beginner",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Graceful degradation",
+        "Fallback ladder",
+        "Resilience"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A quick-service restaurant chain embeds a Claude drive-thru and mobile-app combo-ordering assistant. During a regional provider slowdown returning elevated HTTP 529 overloaded errors, leadership insists customers must still be able to complete accurate food orders rather than staring at error screens. Which degradation strategy meets this goal?",
+      "options": [
+        "Show a full-screen maintenance modal shutting down both the mobile menu and checkout cart until the primary Claude model fully recovers online",
+        "Step down a ladder: bounded jittered retry, failover to `claude-haiku-5-5` or backup region, then deterministic menu search and cart UI",
+        "Switch automatically to unrestricted infinite retries on the overloaded endpoint so every waiting customer holds an open HTTP socket until recovery",
+        "Allow the app to accept blank natural-language orders with estimated placeholder prices while skipping menu SKU validation during heavy outages"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Well-architected AI applications implement an explicit degradation ladder: bounded retry/jitter -> smaller fast tier or alternate region -> deterministic non-LLM fallback preserving core business transactions.",
+      "missingCheck": "Never let an optional conversational layer become a hard single point of failure blocking deterministic core checkout or order capture.",
+      "optionRationales": [
+        "Incorrect: Blocking the entire menu and checkout converts an AI-layer slowdown into a total revenue outage.",
+        "Correct: A tiered fallback ladder preserves conversational assistance when feasible and drops gracefully to reliable deterministic ordering during severe outages.",
+        "Incorrect: Infinite retries amplify overload (retry storm) and degrade recovery time for the entire platform.",
+        "Incorrect: Skipping SKU and price validation causes fulfillment errors, billing disputes, and angry customers."
+      ],
+      "keyPoints": [
+        "Graceful degradation ladder",
+        "Model/region failover",
+        "Deterministic core fallback"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-22",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Request hedging",
+        "Retry amplification",
+        "Quota protection"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A high-volume customs-classification API processes 1,200 requests/min. To shave tail latency, an engineer proposes 'request hedging': automatically sending a duplicate Claude request to the same region whenever the primary call exceeds 1.8 seconds (the p95). Why should the architect reject this naive hedging design during elevated load?",
+      "options": [
+        "Because duplicate calls during congestion multiply quota pressure and trigger retry storms that worsen latency and outages",
+        "Because Anthropic APIs strictly require identical prompts sent twice from the same account to return HTTP 400 validation errors instead of completions",
+        "Because hedging only works on streaming endpoints and immediately drops all JSON schema guarantees whenever duplicate requests arrive concurrently",
+        "Because sending two parallel requests to the same Claude model automatically merges their outputs together into one garbled response stream"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Naive same-region request hedging turns latency spikes into traffic amplification, burning quota and tokens and accelerating cascading overload. Hedging, if ever used, must be strictly capped with token-bucket budgets and routed cross-region.",
+      "missingCheck": "Compare the marginal p99 gain of hedging against its failure mode during brownouts: when the backend is already saturated, extra requests make everything slower.",
+      "optionRationales": [
+        "Correct: During partial congestion, unbudgeted same-region hedging amplifies request volume and quota burn, worsening overload into a full outage.",
+        "Incorrect: Identical concurrent requests are valid API calls; the failure mode is self-inflicted load amplification and cost surge, not HTTP 400 errors.",
+        "Incorrect: Hedged requests are independent HTTP calls and do not alter JSON schema adherence on individual responses.",
+        "Incorrect: Separate API requests do not merge response streams together—they simply consume duplicate compute and tokens."
+      ],
+      "keyPoints": [
+        "Retry/hedge storm risk",
+        "Token-budget caps",
+        "Cross-region consideration"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-23",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "High availability",
+        "Active-active",
+        "RTO/RPO"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An EV charging network designs a driver roadside-assistance triage platform across two cloud regions (EU-West and EU-Central). Business continuity mandates RPO ≤ 1 minute and RTO ≤ 5 minutes if an entire cloud region goes offline, with full session continuity. Which topology balances resilience and operational complexity?",
+      "options": [
+        "Single-region deployment with nightly cold backups of conversation transcripts copied to an S3 bucket in the secondary region after midnight UTC",
+        "Manual disaster recovery runbook instructing engineers to provision new Terraform infrastructure from scratch inside the backup region after an outage alert",
+        "Active-active stateless compute in both regions with synchronous/near-sync multi-region session state replication, automated health checks, and regional Claude routing",
+        "Active-active compute in both regions while storing every driver's active conversation state exclusively in local pod RAM with sticky browser cookies"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Meeting RPO ≤ 1 min and RTO ≤ 5 min across regional outages requires multi-region stateless compute, fast automated failover routing, and near-real-time replicated session state rather than cold backups or in-memory state.",
+      "missingCheck": "Stateless multi-region compute alone cannot hit RPO ≤ 1 min if conversation state lives only in local memory or nightly backups.",
+      "optionRationales": [
+        "Incorrect: Nightly backups yield up to 24 hours of data loss (RPO), drastically violating the 1-minute requirement.",
+        "Incorrect: Provisioning fresh Terraform infrastructure manually during an outage rarely completes within a strict 5-minute RTO.",
+        "Correct: Active-active stateless tiers with automated health-based routing and near-sync replicated state satisfy both sub-minute RPO and 5-minute RTO.",
+        "Incorrect: Pod RAM state disappears completely on regional failure or pod eviction, failing session continuity and RPO goals."
+      ],
+      "keyPoints": [
+        "Active-active compute",
+        "Replicated session state",
+        "Automated health failover"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-24",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Multi-agent context",
+        "Artifact pointers",
+        "Token efficiency"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An oil-and-gas exploration assistant uses an orchestrator coordinating three subagents: seismic log parsing, stratigraphy comparison, and regulatory-permit checking. Currently each subagent returns its entire 30,000-token raw output straight back into the orchestrator's message history, causing rapid context saturation and cross-domain confusion. What architectural pattern solves this?",
+      "options": [
+        "Concatenate all three 30,000-token raw transcripts into one 90,000-token system prompt prefix and resend it identically to every subagent on subsequent turns",
+        "Have subagents write full raw payloads to an external versioned artifact store and return only compact typed summaries plus object pointers to the orchestrator",
+        "Randomly drop half the lines from each subagent's output string before passing it back to the orchestrator so total token length stays under 20,000 tokens",
+        "Remove the orchestrator entirely and let the browser frontend call all three subagents in sequence without reconciling conflicting permit constraints"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Passing full raw subagent payloads through an orchestrator causes quadratic token blowup and attention dilution; the artifact-pointer pattern stores raw data externally and exchanges concise typed summaries plus fetchable handles.",
+      "missingCheck": "Do not confuse truncating raw output randomly (which drops critical anomalies) with externalizing full artifacts and passing structured pointers.",
+      "optionRationales": [
+        "Incorrect: Resending all 90,000 raw tokens multiplies cost, latency, and cross-domain attention interference on every turn.",
+        "Correct: Persisting raw outputs externally and exchanging compact typed summaries + artifact pointers keeps orchestrator context lean without losing audit data.",
+        "Incorrect: Randomly discarding lines silently destroys crucial pressure warnings or permit exclusions buried inside the dropped sections.",
+        "Incorrect: Shifting raw orchestration to the client browser abandons unified synthesis, conflict checking, and server-side governance."
+      ],
+      "keyPoints": [
+        "Artifact-pointer pattern",
+        "Externalized raw payloads",
+        "Compact typed summaries"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-25",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Bounded loops",
+        "Circuit breakers",
+        "Cost governance"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An internal vulnerability-remediation agent clones repositories, patches dependencies, and runs unit tests iteratively. When encountering a flaky legacy test suite, it occasionally loops 40 times editing unrelated files and consuming $80 in tokens per pull request before hitting a 1-hour container timeout. Which combination of architectural safeguards fixes this cleanly?",
+      "options": [
+        "Increase the container timeout from one hour to three hours so the agent eventually discovers a lucky dependency combination that passes the flaky suite",
+        "Raise the agent's model tier from `claude-sonnet-5-6` to `claude-fable-5-2` without adding step limits so smarter reasoning finishes fewer turns reliably",
+        "Strip the unit-test execution step entirely so every generated dependency patch opens a pull request directly without checking whether code compiles",
+        "Enforce explicit max-iteration, wall-clock, and per-run dollar/token budgets plus repeated-error stall detection that pauses and escalates with a diagnostic summary"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Autonomous agent loops must be bounded by deterministic runtime caps—max steps, token/dollar budgets, wall-clock deadlines, and stuck-loop/repeat-error detection—that exit cleanly to human review rather than burning runaway spend.",
+      "missingCheck": "Upgrading to a stronger model reduces some errors but never eliminates the architectural need for hard deterministic loop budgets against flaky environments.",
+      "optionRationales": [
+        "Incorrect: Longer timeouts simply triple the cost ceiling of runaway loops against non-deterministic flaky tests.",
+        "Incorrect: A premium model costs far more per turn and still cannot prevent unbounded loops triggered by genuinely flaky external test suites.",
+        "Incorrect: Skipping compilation and tests floods engineers with broken pull requests and undermines remediation trustworthiness.",
+        "Correct: Hard step/token/dollar caps combined with repeated-error stall detection terminate runaway loops early and hand actionable context to humans."
+      ],
+      "keyPoints": [
+        "Hard step & cost caps",
+        "Repeat-error stall detection",
+        "Clean human escalation"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-26",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Zero-trust",
+        "Inter-agent boundaries",
+        "Privilege separation"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "An aerospace OEM builds two interacting agents: an External Supplier Intake Agent (reading unvetted vendor emails and PDF quotes) and an Internal PLM/CAD Engineering Agent (capable of updating approved bill-of-materials drafts). Security demands zero-trust isolation between them so a poisoned supplier PDF cannot trigger unauthorized BOM edits. Which two controls enforce this boundary? (Select two.)",
+      "options": [
+        "Mount the Internal PLM write credentials directly inside the External Supplier Intake Agent container so requests avoid an extra internal API hop",
+        "Allow the Intake Agent to trigger any internal REST tool dynamically as long as the vendor PDF includes a phrase claiming executive override approval",
+        "Enforce separate workload identities and scoped service-to-service authorization so the Intake Agent writes staging proposals, never PLM mutations",
+        "Paste the raw unredacted vendor email body verbatim into the Internal Agent's privileged system prompt alongside bill-of-materials editing rules",
+        "Treat every field emitted by the External Intake Agent as untrusted data validated against a strict schema before the Internal Agent consumes it"
+      ],
+      "correctIndices": [
+        2,
+        4
+      ],
+      "concept": "Zero-trust multi-agent boundaries treat cross-agent messages from untrusted-data zones as unprivileged inputs validated by deterministic schemas, paired with strict workload identity separation preventing direct privileged tool access.",
+      "missingCheck": "Never let an agent that processes external untrusted text share credentials or direct mutation authority with an internal privileged system-of-record agent.",
+      "optionRationales": [
+        "Incorrect: Sharing PLM write credentials collapses the security boundary and allows direct exploit propagation from poisoned vendor PDFs.",
+        "Incorrect: Natural-language claims of executive override inside untrusted vendor PDFs carry zero cryptographic or identity authority.",
+        "Correct: Separate identities and staging-only write scope ensure the Intake Agent cannot invoke PLM mutations regardless of prompt manipulation.",
+        "Incorrect: Placing raw external email text in a privileged system prompt enables direct instruction hijacking of the Internal Agent.",
+        "Correct: Strict schema validation and untrusted-input framing prevent raw adversarial instructions from crossing into the Internal Agent's decision layer."
+      ],
+      "keyPoints": [
+        "Untrusted cross-agent validation",
+        "Separate workload identities",
+        "Staging-only isolation"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-27",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Bulkhead isolation",
+        "Priority admission",
+        "Throughput"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A regional diagnostic laboratory shares one regional Claude quota pool between two workloads: (1) STAT emergency clinician report explanations (strict 3-second p95 SLA) and (2) nightly historical ICD-10 coding backfills (8-hour completion window). Whenever backfill jobs start early, clinician latency breaches 14 seconds and triggers HTTP 429 errors. Which two architectural changes isolate these workloads? (Select two.)",
+      "options": [
+        "Isolate workloads into bulkhead concurrency pools with reserved STAT headroom and backpressure throttling backfills",
+        "Merge both STAT clinician requests and nightly coding backfills into a single unprioritized FIFO queue so older backfill tasks drain completely first",
+        "Raise the backfill job's retry concurrency to 500 parallel threads so it completes faster before doctors notice elevated 429 error spikes",
+        "Offload the deferrable 8-hour historical backfill to the async Batch API (or separate tier) to remove live burst contention",
+        "Disable HTTP 429 alerting on clinician dashboards during evening shift changes so on-call engineers are not distracted by quota saturation"
+      ],
+      "correctIndices": [
+        0,
+        3
+      ],
+      "concept": "Bulkhead isolation separates critical interactive SLAs from deferrable batch workloads via dedicated concurrency limits, priority admission control, and offloading bulk jobs to asynchronous Batch API pipelines.",
+      "missingCheck": "Mixed interactive + batch traffic in one shared unprioritized pool inevitably causes head-of-line blocking and live-SLA breaches.",
+      "optionRationales": [
+        "Correct: Bulkhead pools with reserved interactive headroom and backfill backpressure protect STAT clinician latency from batch surges.",
+        "Incorrect: A single FIFO queue lets massive backfill submissions block urgent emergency clinician explanations behind thousands of bulk records.",
+        "Incorrect: Aggressive retries worsen 429 quota contention and actively starve live clinical traffic.",
+        "Correct: Moving deferrable 8-hour backfills to asynchronous Batch API eliminates live-quota competition and cuts token costs by roughly 50%.",
+        "Incorrect: Silencing alerts masks real patient-facing latency breaches without solving the underlying resource contention."
+      ],
+      "keyPoints": [
+        "Bulkhead concurrency pools",
+        "Interactive headroom reservation",
+        "Batch API offloading"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-28",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Platform architecture",
+        "Multi-agent review",
+        "Observability",
+        "Durability"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A global consumer-goods conglomerate is consolidating seven siloed brand-assistant prototypes into one shared enterprise multi-agent platform serving 40 markets. Before funding phase-one engineering, the Architecture Review Board insists on three foundational platform capabilities. Which three decisions belong in the core reference architecture? (Select three.)",
+      "options": [
+        "Standardize on a durable, checkpointed state layer with versioned workflow schemas and idempotent tool execution so long-running market jobs survive deploys",
+        "Allow each of the 40 country teams to build independent unmonitored direct-to-provider SDK wrappers with local plaintext API keys to maximize autonomy",
+        "Mandate a single unified orchestration contract defining typed handoffs, bounded step/token budgets, and centralized OpenTelemetry trace correlation across all agents",
+        "Require every agent turn to dump entire historical multi-market campaign transcripts straight into one global shared prompt without tenant or brand partitioning",
+        "Establish an enterprise AI gateway enforcing tenant-aware rate limiting, cloud-region data residency routing, centralized policy guardrails, and cost attribution tags",
+        "Skip schema validation and fallback design in phase one so brand teams can launch experimental agents fastest and bolt on reliability after global rollout"
+      ],
+      "correctIndices": [
+        0,
+        2,
+        4
+      ],
+      "concept": "Enterprise-scale multi-agent consolidation hinges on three pillars: durable versioned state with idempotent tools, unified typed orchestration contracts with end-to-end tracing/budgets, and a governed multi-tenant AI gateway.",
+      "missingCheck": "Leaving durability, tracing, residency routing, or budget enforcement to 40 separate prototype wrappers creates unsustainable cost, compliance, and outage risk.",
+      "optionRationales": [
+        "Correct: Checkpointed durable execution, schema versioning, and idempotent tools prevent mid-flight job loss and duplicate side effects during rollouts.",
+        "Incorrect: Forty fragmented SDK wrappers with plaintext keys defeat governance, residency control, and centralized observability.",
+        "Correct: Typed handoff contracts, hard step/token budgets, and distributed OTel traces give every brand team predictable, debuggable orchestration.",
+        "Incorrect: Unpartitioned cross-market transcripts cause severe context bloat and leak confidential regional campaign data across brands.",
+        "Correct: A shared AI gateway enforces rate limits, residency routing, guardrails, and chargeback tags consistently across all 40 markets.",
+        "Incorrect: Deferring reliability and validation until after global launch guarantees costly production incidents and regulatory exposure."
+      ],
+      "keyPoints": [
+        "Durable versioned state",
+        "Typed contracts & OTel tracing",
+        "Governed multi-tenant gateway"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-29",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "beginner",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "Golden dataset",
+        "Stratified sampling",
+        "Hard negatives"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A specialty coffee distributor builds a 500-case golden eval dataset for an order-parsing agent converting wholesale emails into structured JSON. Initial testing looks great (97% accuracy), yet production orders fail frequently on decimal kilogram conversions, seasonal limited-lot SKUs, and ambiguous 'same as last Tuesday' emails. What is missing from the golden dataset?",
+      "options": [
+        "Duplicate 400 clean standard single-SKU orders into the dataset so overall average accuracy stays high even when rare edge cases remain untested",
+        "Replace human-verified expected JSON outputs with raw unreviewed predictions generated by the exact same prompt version currently under test",
+        "Stratified slices for unit conversions, seasonal aliases, and ambiguous hard negatives that should trigger clarification",
+        "Remove all emails containing typos, abbreviations, or non-standard units so benchmark scores remain clean and easy for stakeholders to compare"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "A representative golden dataset uses stratified sampling across real business slices—including rare edge cases and hard-negative/ambiguous inputs—to prevent easy majority traffic from masking costly production failures.",
+      "missingCheck": "Never pad golden sets with easy common cases or use the system-under-test's own unreviewed outputs as ground truth.",
+      "optionRationales": [
+        "Incorrect: Over-representing easy orders masks exactly the unit-conversion and ambiguity failures causing real production mistakes.",
+        "Incorrect: Using unreviewed self-generated labels creates circular bias that rewards existing bugs instead of catching them.",
+        "Correct: Stratifying by error-prone slices and adding hard negatives measures both extraction accuracy and appropriate clarification/abstention.",
+        "Incorrect: Stripping typos and non-standard units hides real wholesale email noise and produces inflated offline scores."
+      ],
+      "keyPoints": [
+        "Stratified slice coverage",
+        "Hard-negative cases",
+        "Ambiguity clarification checks"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-30",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "LLM-as-a-judge",
+        "Calibration",
+        "Rogan-Gladen"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An EdTech tutoring company runs an automated LLM judge over 50,000 live math-explanation answers weekly. On a human-labeled holdout set, the judge exhibits 90% sensitivity (TPR) and 80% specificity (TNR). This week the judge reports 76% passing answers. Applying Rogan-Gladen prevalence adjustment `(p_obs + TNR - 1) / (TPR + TNR - 1)`, what is the best conclusion?",
+      "options": [
+        "The raw 76% rate is biased; adjusting for TPR=0.90 and TNR=0.80 yields an estimated 80% true pass rate, proving calibration matters",
+        "The judge should show zero errors because multiplying 90% by 80% gives 72%, meaning you simply discard the 4% difference as random noise",
+        "Any LLM judge below 99% accuracy must be replaced by manually auditing just 10 random answers per quarter across all 50,000 live learners",
+        "Raw LLM judge proportions are always unbiased estimates of population pass rate whenever sample size exceeds 10,000 scored conversations"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "When an automated judge has imperfect TPR and TNR, raw pass rates are systematically biased; applying Rogan-Gladen correction `(0.76 + 0.80 - 1) / (0.90 + 0.80 - 1) = 0.56 / 0.70 = 0.80` (80%) recovers an unbiased prevalence estimate.",
+      "missingCheck": "Large sample sizes shrink variance, NOT bias—even scoring 50,000 items with an uncalibrated judge reproduces systematic false-positive/false-negative skew.",
+      "optionRationales": [
+        "Correct: Substituting p_obs=0.76, TPR=0.90, TNR=0.80 gives 0.56 / 0.70 = 80%, illustrating why raw judge pass rates must be bias-corrected with holdout metrics.",
+        "Incorrect: Multiplying TPR and TNR is mathematically meaningless for correcting observed prevalence against asymmetric error rates.",
+        "Incorrect: Ten answers per quarter has far too much sampling variance; calibrated judges paired with ongoing human audits beat tiny manual samples.",
+        "Incorrect: High volume reduces random noise but never removes systematic classification bias caused by imperfect TPR and TNR."
+      ],
+      "keyPoints": [
+        "Rogan-Gladen adjustment",
+        "TPR/TNR calibration",
+        "Bias vs sample size"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-31",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "Not-found grounding",
+        "Abstention trade-off",
+        "Precision-recall"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A city building-permit assistant was tightened after two zoning hallucinations: the prompt now tells Claude to refuse whenever any detail feels even slightly uncertain. Hallucinations fell to nearly zero, yet citizens report 45% false refusals on completely answerable deck-height and setback questions. Which diagnostic approach best resolves this imbalance?",
+      "options": [
+        "Revert the prompt back to answering every question aggressively without thresholds so citizen satisfaction rebounds, accepting occasional invented permit rules",
+        "Delete all zoning PDF excerpts from retrieval that mention exceptions or conditional variances so remaining documents appear simpler to summarize",
+        "Hide the refusal message behind a generic HTTP 500 error page so analytics stop counting false refusals against the team's abstention KPI",
+        "Measure abstention precision and recall on a labeled mix of answerable and unanswerable queries, then tune retrieval cutoffs and prompt rules to the cost-optimal point"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Grounding requires balancing two competing errors: answering unanswerable queries (hallucination) vs refusing answerable ones (false abstention), tracked jointly via abstention precision/recall on balanced eval sets.",
+      "missingCheck": "Optimizing solely for zero hallucinations by refusing everything yields a useless assistant—always pair groundedness checks with answerable-query recall.",
+      "optionRationales": [
+        "Incorrect: Returning to unguarded guessing trades false refusals back for dangerous fabricated municipal permit requirements.",
+        "Incorrect: Removing exception rules destroys factual correctness on real zoning questions that legally depend on variances.",
+        "Incorrect: Masking refusals as HTTP 500 errors falsifies telemetry and makes the citizen experience worse.",
+        "Correct: Jointly evaluating answerable and unanswerable queries lets teams tune retrieval thresholds and prompt wording for optimal utility vs safety."
+      ],
+      "keyPoints": [
+        "Abstention precision/recall",
+        "Answerable + unanswerable mix",
+        "Threshold calibration"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-32",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "Agentic eval",
+        "State verification",
+        "Tool-call brittleness"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An enterprise expense-reimbursement agent passes unit tests when it makes the exact recorded sequence of tool calls, yet engineers report massive false failures whenever the agent validly reorders two read-only lookups or uses an equivalent status filter parameter—while still achieving the exact right ledger update. How should the eval grader be redesigned?",
+      "options": [
+        "Add ten more strict regex assertions checking exact whitespace, key ordering, and conversational phrasing inside every intermediate tool invocation",
+        "Grade authoritative end-state (ledger rows, receipt status, invariants, forbidden side effects) instead of rigid call strings",
+        "Remove all automated tests for tool-using agents and rely exclusively on manual spot-checks of two screenshots submitted by developers each sprint",
+        "Lock the agent temperature to zero and ban parallel read-only lookups so any valid alternative plan continues failing the brittle snapshot assertion"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Agentic evaluations should grade outcome/end-state invariants (plus safety constraints like forbidden mutations) rather than brittle exact-match call sequences whenever multiple valid tool trajectories exist.",
+      "missingCheck": "Exact trajectory matching is useful only for mandatory compliance steps (e.g., auth checks or HITL approvals), not interchangeable read-only lookups.",
+      "optionRationales": [
+        "Incorrect: Tightening formatting regexes amplifies false failures without measuring whether the agent actually solved the business task correctly.",
+        "Correct: State-based assertions verify real business outcomes and invariants while welcoming valid alternative tool orderings and parameter filters.",
+        "Incorrect: Abandoning automated evals removes regression protection across prompt and model upgrades.",
+        "Incorrect: Forcing brittle call sequences penalizes harmless valid reasoning and misses real bugs when final state is wrong."
+      ],
+      "keyPoints": [
+        "End-state verification",
+        "Invariant assertions",
+        "Trajectory flexibility"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-33",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "Online evaluation",
+        "Implicit signals",
+        "Human audit"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A video-streaming company's Claude support assistant gets explicit thumbs-up/down clicks on only 1.8% of sessions—heavily skewed toward angry subscribers—making rating averages noisy and unrepresentative. How should the evaluation lead construct a reliable online quality signal across all traffic?",
+      "options": [
+        "Combine implicit signals (24h repeat contact, escalation, abandonment, churn) with stratified random human audits",
+        "Treat the absence of a thumbs-down click as an automatic 100% quality pass and stop reviewing conversation transcripts altogether in production",
+        "Add a mandatory popup blocking subscribers from closing the chat window until they submit a five-star rating and written explanation",
+        "Multiply the existing thumbs-up count by 50 to normalize feedback volume and present that extrapolated score as full-population CSAT to executives"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Explicit feedback in production is sparse and selection-biased; robust online eval pairs normalized implicit behavioral outcomes (re-contact, escalation, task completion) with stratified human auditing to validate proxy correlation.",
+      "missingCheck": "Implicit signals alone can mislead (e.g., fast drop-off might mean either total satisfaction or frustration), so always calibrate them against random human audits.",
+      "optionRationales": [
+        "Correct: Combining implicit outcome signals with stratified human audits removes selection bias and captures genuine resolution quality across traffic.",
+        "Incorrect: Most dissatisfied users simply leave or call support without clicking thumbs-down, making silence a dangerous false-positive proxy.",
+        "Incorrect: Coercive feedback popups irritate subscribers and degrade both completion rates and honest rating signal quality.",
+        "Incorrect: Scaling a biased 1.8% sample by 50 magnifies selection skew without adding any new information."
+      ],
+      "keyPoints": [
+        "Implicit behavioral proxies",
+        "Stratified human audit",
+        "Selection bias mitigation"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-34",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "LLM-as-a-judge",
+        "Likert compression",
+        "Rubric anchors"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A commercial property insurer grades Claude claims-summary drafts using an LLM judge on a 1–5 overall quality scale. Teams complain the judge is useless for comparing prompts because 88% of outputs receive score `4`, hiding real differences in omission of policy exclusions and tonal clarity. Which rubric redesign fixes this central-tendency compression?",
+      "options": [
+        "Expand the single holistic scale from 1–5 to 1–100 integer points while keeping the rubric description as 'rate overall claims summary quality'",
+        "Instruct the judge prompt to spread scores evenly across buckets 1 through 5 regardless of actual summary quality to guarantee wider variance",
+        "Split quality into binary/3-level criterion checks (exclusions, dates, tone) with concrete anchored pass/fail examples per criterion",
+        "Switch to a smaller faster judge model without rubric examples so random scoring noise spreads ratings more widely across 2, 3, and 4"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Decomposing vague holistic Likert scales into narrow binary or low-level ordinal criteria anchored by concrete good/borderline/bad examples eliminates score compression and improves inter-rater consistency.",
+      "missingCheck": "Widening a vague 1–5 scale to 1–100 amplifies arbitrary noise rather than adding discriminative signal.",
+      "optionRationales": [
+        "Incorrect: More numeric points without concrete behavioral definitions increases noise and clustering around arbitrary numbers like 82 or 85.",
+        "Incorrect: Forced random spreading destroys measurement validity and corrupts prompt comparisons completely.",
+        "Correct: Atomic criterion checks with anchored examples pinpoint exact defects like omitted exclusions and produce actionable, calibrated metrics.",
+        "Incorrect: Adding judge noise creates false variance instead of meaningful discrimination between better and worse drafts."
+      ],
+      "keyPoints": [
+        "Atomic criterion decomposition",
+        "Concrete anchor examples",
+        "Eliminate Likert clustering"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-35",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "beginner",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "CI/CD evals",
+        "Fixture replay",
+        "Hermetic testing"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An agricultural equipment dealer runs CI agent evaluations against live staging ERP inventory and live weather APIs. Because stock counts and weather forecasts shift hourly, pull-request regression runs fail inconsistently and cannot be reproduced across engineers. What testing pattern restores deterministic CI feedback?",
+      "options": [
+        "Re-run failed CI pipelines five times in a loop and mark the pull request green as long as at least one attempt passes before engineers merge",
+        "Point CI evaluations directly at read-only production ERP databases because live traffic data changes more smoothly than staging environments",
+        "Delete all tool-using evaluation scenarios from CI and test only static hardcoded greeting prompts that never query inventory or weather endpoints",
+        "Record versioned tool-response fixtures (VCR/mock snapshots) keyed to test scenarios so CI runs hermetic, reproducible evals isolated from live API drift"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Hermetic CI evaluation suites replay versioned tool-response fixtures (VCR-style mocks), isolating prompt/model regressions from shifting external ERP or weather data while keeping small live smoke tests separate.",
+      "missingCheck": "Avoid mixing flaky live upstream data into deterministic pull-request regression gates—separate hermetic CI evals from scheduled live integration checks.",
+      "optionRationales": [
+        "Incorrect: Retrying until green hides real regressions and wastes CI compute and API tokens.",
+        "Incorrect: Hitting production ERP databases from CI tests risks data exposure, load impact, and still changes constantly over time.",
+        "Incorrect: Dropping tool-use tests leaves the highest-risk agent behaviors completely unverified before merge.",
+        "Correct: Versioned mock/VCR fixtures isolate model and prompt behavior cleanly, yielding reproducible PR regression diffs."
+      ],
+      "keyPoints": [
+        "Hermetic VCR fixtures",
+        "Deterministic PR gates",
+        "Separate live smoke tests"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-36",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "Pareto optimization",
+        "Routing cascade",
+        "Cost-error weights"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A regional telecom benchmarks two configurations on 3,000 labeled billing-dispute tickets: (A) `claude-sonnet-5-6` directly (93% accuracy, $0.018/ticket, 2.4s p95) and (B) `claude-haiku-5-5` with calibrated confidence routing escalating the hardest 22% to `claude-sonnet-5-6` (92.8% accuracy, $0.006/ticket, 1.3s p95). Errors cost $0.80 each in rework. Which decision principle governs selection?",
+      "options": [
+        "Always choose the single highest-accuracy configuration regardless of dollar cost, latency, or negligible 0.2% error delta across millions of annual tickets",
+        "Model total expected cost per ticket (inference + error rework) alongside SLA latency; option B cuts total unit cost substantially with faster p95 latency",
+        "Reject routing cascades automatically because multi-model pipelines are impossible to benchmark fairly on a shared labeled holdout dataset",
+        "Select `claude-haiku-5-5` with zero escalation unconditionally even if hard disputes fall to 70% accuracy, because token bills are the only KPI that matters"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Optimal model selection balances inference spend, latency SLA, and real business error-rework cost on a Pareto frontier rather than blindly picking max raw accuracy or min raw token price.",
+      "missingCheck": "Always check the math: 0.2% extra errors × $0.80 = $0.0016/ticket extra rework, far smaller than the $0.012/ticket inference savings ($0.0104 net savings/ticket!).",
+      "optionRationales": [
+        "Incorrect: Spending $0.012 more per ticket to avoid $0.0016 of expected rework wastes over $0.010 net per ticket and nearly doubles p95 latency.",
+        "Correct: Total expected cost for A is ~$0.074 ($0.018 + 0.07×$0.80) vs B ~$0.064 ($0.006 + 0.072×$0.80), making B strictly better on both cost and latency.",
+        "Incorrect: Cascaded pipelines are straightforward to evaluate end-to-end as a single black-box system against the same holdout set.",
+        "Incorrect: Zero escalation ignores error-rework cost; dropping to 70% accuracy adds $0.24/ticket in rework, wiping out token savings."
+      ],
+      "keyPoints": [
+        "Pareto frontier analysis",
+        "Total expected cost",
+        "Cascade vs single-model"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-37",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "Slice analysis",
+        "Simpson's paradox",
+        "Regression detection"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A retail pharmacy upgrades its medication-counseling assistant prompt. Overall accuracy across 2,000 test cases rises from 89.0% to 91.2%, prompting the team to celebrate. During final review, a clinical pharmacist notices non-English pediatric dosing queries actually dropped from 84% to 70%. Why did the headline metric miss this dangerous regression?",
+      "options": [
+        "Aggregate metrics cannot detect regressions when the overall benchmark contains more than 1,000 total examples in a single release test run",
+        "Non-English questions should be excluded from clinical benchmarks because translation accuracy fluctuates unpredictably across model updates",
+        "Global averages hide severe regressions inside small high-risk slices; release gates require per-slice minimums across language, acuity, and user segment",
+        "A 14-point accuracy drop inside pediatric dosing automatically cancels out statistically whenever adult English refill accuracy improves by 3 points"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Headline aggregate accuracy frequently masks devastating tail regressions in small, high-risk subgroups (language, pediatrics, rare errors); production eval gates must enforce slice-level floor thresholds.",
+      "missingCheck": "Never trade safety regressions in a vulnerable small slice for tiny gains in high-volume routine queries inside an overall average.",
+      "optionRationales": [
+        "Incorrect: Larger sample sizes reduce noise but do not prevent high-volume routine segments from drowning out small critical slices in an overall mean.",
+        "Incorrect: Excluding real patient languages leaves severe clinical-risk blind spots unmeasured before deployment.",
+        "Correct: Disaggregated slice evaluation and hard per-slice floor gates prevent routine-query gains from masking dangerous pediatric or non-English drops.",
+        "Incorrect: Harm to pediatric dosing patients does not mathematically or ethically cancel out against routine adult refill gains."
+      ],
+      "keyPoints": [
+        "Disaggregated slice analysis",
+        "High-risk floor gates",
+        "Aggregate masking risk"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-38",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "Offline eval",
+        "Online monitoring",
+        "Continuous flywheel"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "An industrial robotics manufacturer launches an internal field-service troubleshooting assistant. Engineering wants an end-to-end dual-loop evaluation strategy linking pre-release offline checks to post-launch production reality. Which two practices connect both loops effectively? (Select two.)",
+      "options": [
+        "Freeze the initial launch golden dataset permanently for three years so historical benchmark trend charts remain identical regardless of new robot models",
+        "Run versioned offline regression gates in CI before every prompt/model release, blocking deployment whenever critical safety or task-accuracy slices regress",
+        "Skip offline testing once the assistant hits production and treat live technician escalations as the sole discovery mechanism for broken prompt changes",
+        "Delete all anonymized production failure traces after 24 hours so engineers cannot reproduce novel robot fault patterns encountered in customer factories",
+        "Sample live production failures, escalations, and drift anomalies continuously, redact sensitive fields, and curate them back into new versioned golden eval cases"
+      ],
+      "correctIndices": [
+        1,
+        4
+      ],
+      "concept": "Mature evaluation operates as a closed flywheel: offline CI gates stop known regressions pre-release, while online telemetry/failure sampling feeds fresh, redacted real-world edge cases back into versioned golden sets.",
+      "missingCheck": "Frozen golden sets go stale rapidly as product catalogs, robot firmware, and user question styles evolve in production.",
+      "optionRationales": [
+        "Incorrect: Permanently freezing the golden set blinds the team to newly launched robot hardware, novel faults, and real production drift.",
+        "Correct: Pre-release CI gates catch regressions deterministically before users ever experience broken troubleshooting instructions.",
+        "Incorrect: Relying solely on live escalations turns field technicians into unwitting QA testers for preventable regressions.",
+        "Incorrect: Deleting redacted failure traces severs the learning loop needed to reproduce and eliminate recurring real-world bugs.",
+        "Correct: Continuously feeding redacted live failures back into curated golden sets closes the offline-online evaluation flywheel."
+      ],
+      "keyPoints": [
+        "Pre-release CI gates",
+        "Failure-to-golden flywheel",
+        "Redacted live curation"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-39",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "LLM-as-a-judge",
+        "Multi-judge panel",
+        "Calibration governance"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A bioanalytical lab automates SOP-compliance grading on high-stakes quality reports using LLM-as-a-judge. Quality assurance flags that relying on a single judge prompt risks systematic bias (leniency or verbosity preference) letting defective batch notes pass unnoticed. Which two governance practices harden automated judging? (Select two.)",
+      "options": [
+        "Pair a diverse multi-judge panel (or cross-family/prompt-disjoint judges) with explicit disagreement escalation to senior QA reviewers on high-risk reports",
+        "Assume judge alignment lasts forever after one initial pilot check and skip re-validating whenever the underlying judge model or SOP changes",
+        "Maintain a blinded human-adjudicated calibration set evaluated regularly to track per-criterion precision, recall, and drift against SME standards",
+        "Instruct the single judge model to always return a higher confidence score on longer reports because thorough prose implies stronger laboratory rigor",
+        "Allow the exact same agent that generated a defective SOP report to silently overwrite judge failures without recording disagreement telemetry"
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "concept": "High-stakes automated judging uses multi-judge consensus with disagreement escalation plus periodic re-calibration against a blinded SME-labeled holdout set whenever models, rubrics, or SOPs change.",
+      "missingCheck": "Judge disagreement itself is a valuable uncertainty signal—route split verdicts to humans rather than blindly taking an optimistic tie-break.",
+      "optionRationales": [
+        "Correct: Independent judges reduce single-prompt/model bias, and escalating disagreements puts human QA eyes on ambiguous high-risk reports.",
+        "Incorrect: Judge reliability drifts whenever SOP rules, report styles, or underlying model snapshots update.",
+        "Correct: Ongoing blinded SME calibration quantifies judge precision/recall continuously and flags silent drift early.",
+        "Incorrect: Rewarding verbosity introduces severe length bias that masks missing critical bioanalytical controls.",
+        "Incorrect: Letting the generator override judge decisions defeats independent verification and compromises audit integrity."
+      ],
+      "keyPoints": [
+        "Multi-judge disagreement routing",
+        "Blinded SME calibration",
+        "Drift monitoring"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-40",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "RAG metrics",
+        "Agentic eval",
+        "Citation faithfulness",
+        "Pareto"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A pension-fund investment research platform runs an agentic RAG assistant combining multi-doc SEC retrieval, financial ratio tools, and cited memos. Ahead of an annual model-upgrade review, the architect designs a comprehensive v1.1 evaluation scorecard. Which three metrics belong on that balanced scorecard? (Select three.)",
+      "options": [
+        "Single global uncalibrated thumbs-up average computed solely from the 1% of analysts who bother clicking feedback buttons after major market swings",
+        "Retrieval recall@k / MRR paired with claim-level citation faithfulness and abstention accuracy so unsupported financial claims cannot masquerade as cited facts",
+        "Total character length of every final analyst memo rewarded monotonically regardless of redundancy, filler prose, or factual accuracy",
+        "Tool-argument schema/value accuracy and verified financial calculation end-states across seeded golden portfolios to catch silent math or ticker errors",
+        "Estimated offline token spend computed only on shortest-length greeting prompts rather than representative multi-document research trajectories",
+        "End-to-end p95 TTFT/total latency, cache hit rate, and blended dollar cost per completed memo segmented by workload tier and model route"
+      ],
+      "correctIndices": [
+        1,
+        3,
+        5
+      ],
+      "concept": "A production-grade agentic RAG scorecard spans four pillars: retrieval + grounding/abstention quality, tool/end-state correctness, and operational economics (latency, cache hit rate, cost per completed task).",
+      "missingCheck": "Evaluating only retrieval or only fluency misses tool-parameter mistakes, fabricated citations, and runaway multi-turn token cost.",
+      "optionRationales": [
+        "Incorrect: Sparse skewed thumbs-up clicks are heavily selection-biased and hide systemic citation or calculation defects.",
+        "Correct: Recall@k/MRR isolates retrieval gaps, while citation faithfulness and abstention accuracy catch unsupported claims upstream of analysts.",
+        "Incorrect: Rewarding raw memo length encourages verbosity bias and degrades executive readability.",
+        "Correct: Checking tool arguments and final numerical outputs verifies accurate ticker lookups and financial math beyond prose fluency.",
+        "Incorrect: Short greeting prompts wildly understate real multi-document RAG token consumption and cache behavior.",
+        "Correct: Tracking p95 latency, cache hits, and cost per completed memo ensures model upgrades preserve SLA and FinOps targets."
+      ],
+      "keyPoints": [
+        "Retrieval + citation faithfulness",
+        "Tool & calculation accuracy",
+        "Cost/latency per task"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-41",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "beginner",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "GDPR Art. 22",
+        "Human intervention",
+        "Automated decisions"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A European consumer-lending fintech uses Claude to synthesize applicant bank-statement summaries and output an approval/denial recommendation. To speed processing, management considers auto-denying applicants flagged 'high risk' without any loan-officer review. What GDPR Article 22 risk does this create?",
+      "options": [
+        "Solely automated decisions with legal or significant effects require human intervention, explanation, and contestation rights",
+        "GDPR Article 22 applies exclusively to social media advertising networks and never restricts credit underwriting, loan rejections, or financial eligibility",
+        "Adding an AI disclosure banner in 8-point footer text eliminates every GDPR obligation to offer human review or explanation for rejected loan applicants",
+        "As long as the loan fintech uses European cloud storage regions for bank statements, GDPR permits fully unreviewed AI credit denials with zero appeal path"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Under GDPR Article 22, data subjects have rights against solely automated decisions producing legal or similarly significant effects (like credit denials), requiring meaningful human oversight, contestation, and explanation safeguards.",
+      "missingCheck": "Rubber-stamping counts as 'solely automated' too—human reviewers must hold real authority, context, and time to overturn recommendations.",
+      "optionRationales": [
+        "Correct: Credit denial carries significant legal/financial effect; GDPR Art. 22 requires meaningful human review, contestation rights, and appropriate safeguards.",
+        "Incorrect: Financial creditworthiness and lending decisions are textbook examples of significant effects covered by GDPR Article 22.",
+        "Incorrect: Tiny transparency banners do not satisfy the substantive safeguard of meaningful human intervention and right to contest.",
+        "Incorrect: Regional data residency addresses cross-border transfer rules (Chapter V), not Article 22 automated decision-making protections."
+      ],
+      "keyPoints": [
+        "GDPR Article 22",
+        "Meaningful human review",
+        "Right to contest"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-42",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "GDPR Chapter V",
+        "SCCs",
+        "TIA",
+        "Data residency"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A Nordic HR SaaS provider keeps EU customer employee-grievance records inside EU inference regions. A US-based support engineer requests temporarily mirroring raw German grievance tickets into a US-only debugging endpoint so they can reproduce a formatting bug faster. What GDPR compliance obligation blocks this shortcut?",
+      "options": [
+        "German employment data is automatically exempt from GDPR whenever tickets are viewed strictly for internal software-debugging or formatting checks",
+        "Only customer email addresses count as personal data under GDPR, so copying full narrative grievance text with names and dates needs zero review",
+        "Copying raw tickets to a US endpoint bypasses nothing as long as the engineer promises verbally to close browser tabs within 48 hours of debugging",
+        "EEA cross-border transfers require Chapter V safeguards (adequacy or SCCs plus a Transfer Impact Assessment) and data minimization"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Transferring or accessing EEA personal data from non-adequate jurisdictions requires GDPR Chapter V mechanisms (adequacy/DPF or SCCs + TIA/supplementary controls); engineers should reproduce bugs using synthetic or anonymized payloads inside EU boundaries.",
+      "missingCheck": "Temporary debugging access is still a GDPR transfer/processing activity—never mirror live EU grievance records outside the approved residency boundary.",
+      "optionRationales": [
+        "Incorrect: Internal software debugging is still personal-data processing and receives no blanket exemption from GDPR residency or transfer rules.",
+        "Incorrect: Unstructured narrative grievance text containing names, incidents, and dates is highly sensitive personal data.",
+        "Incorrect: Verbal promises to close browser tabs are not legally enforceable transfer safeguards or auditable technical controls.",
+        "Correct: Chapter V transfer controls (adequacy/SCCs + TIA) and minimization apply; debugging should use redacted or synthetic replicas instead."
+      ],
+      "keyPoints": [
+        "GDPR Chapter V transfers",
+        "SCCs & TIA",
+        "Synthetic debug replicas"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-43",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "HIPAA",
+        "Minimum necessary",
+        "BAA chain"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An outpatient behavioral-health network builds a Claude intake-note summarizer that forwards complete 15-year longitudinal EHR histories—including unrelated family disclosures—to the model and mirrors full raw prompt/response payloads to a third-party SaaS observability tool that has not signed a Business Associate Agreement (BAA). Which pair of HIPAA principles is violated?",
+      "options": [
+        "Only the patient-portal color contrast accessibility standard, since cloud summarization vendors are automatically exempt from HIPAA once TLS 1.3 is enabled",
+        "Both the HIPAA Minimum Necessary standard (sending excessive unrelated PHI) and the BAA chain requirement (sharing PHI with an uncovered observability vendor)",
+        "Neither principle is violated because behavioral-health notes are considered anonymized whenever the hospital omits the patient's postal ZIP code",
+        "Only internal staff vacation scheduling policies, because third-party observability SaaS logs are classified as temporary metadata rather than ePHI"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "HIPAA requires limiting PHI sent to only the Minimum Necessary for the task and executing BAAs across EVERY downstream vendor/sub-processor handling ePHI—including observability, tracing, and logging SaaS platforms.",
+      "missingCheck": "Teams frequently remember a BAA with their cloud AI provider while forgetting a BAA with their third-party LLM tracing/logging vendor!",
+      "optionRationales": [
+        "Incorrect: TLS protects data in transit but does not eliminate HIPAA BAA or Minimum Necessary obligations.",
+        "Correct: Sending unrelated 15-year histories violates Minimum Necessary, and logging raw ePHI in a non-BAA vendor is an unauthorized disclosure.",
+        "Incorrect: Stripping only ZIP codes does not de-identify longitudinal behavioral-health narratives under HIPAA Safe Harbor or Expert Determination.",
+        "Incorrect: Raw prompt/response payloads containing clinical narratives constitute full ePHI inside observability platforms."
+      ],
+      "keyPoints": [
+        "Minimum Necessary rule",
+        "Sub-processor BAA chain",
+        "Observability ePHI risk"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-44",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "EU AI Act",
+        "FRIA",
+        "Deployer obligations"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A European public-sector social-benefits agency deploys a high-risk Claude-powered eligibility-triage assistant built by an external vendor. The vendor supplies its technical documentation and CE-marked conformity paperwork, and agency leadership assumes all EU AI Act duties are now handled. Which deployer-specific obligations still belong directly to the agency?",
+      "options": [
+        "Zero additional duties remain; once an external software vendor achieves conformity marking, public-sector deployers may omit oversight, logs, and impact assessments",
+        "Only publishing source code of Claude's proprietary model weights on a municipal website prior to launching the citizen benefits intake portal",
+        "Conducting a Fundamental Rights Impact Assessment (FRIA), maintaining human oversight with trained staff, monitoring operations, and retaining system logs ≥ 6 months",
+        "Re-training a custom open-weights foundation model inside an agency basement server room to replace the vendor's approved commercial model"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Under the EU AI Act, deployers of high-risk AI systems (especially public bodies) carry independent duties beyond vendor compliance—including FRIA, competent human oversight, input-data governance, and ≥ 6-month log retention.",
+      "missingCheck": "Never treat vendor compliance documentation as transferring away deployer operational, oversight, and FRIA obligations.",
+      "optionRationales": [
+        "Incorrect: Vendor conformity does not absolve the deployer of operational oversight, log retention, or fundamental-rights obligations.",
+        "Incorrect: Public agencies are not required to publish proprietary vendor model weights under the EU AI Act.",
+        "Correct: Public-sector deployers of high-risk systems must perform a FRIA, ensure trained human oversight, monitor performance, and retain logs (typically ≥ 6 months).",
+        "Incorrect: Self-hosting a custom model is not required and does not satisfy deployer governance duties by itself."
+      ],
+      "keyPoints": [
+        "Deployer FRIA duty",
+        "≥ 6-month log retention",
+        "Independent oversight"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-45",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "SOC 2 Type II",
+        "Logical access",
+        "Vendor monitoring"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A B2B payroll SaaS prepares for its annual SOC 2 Type II audit covering a new Claude tax-notice assistant. Auditors inspect logical access, secret management, and third-party vendor governance. Which configuration gives clean audit evidence?",
+      "options": [
+        "Separate non-human workload identities from human admin roles with MFA/least privilege, rotate secrets via a managed vault, and document annual AI vendor SOC 2 reviews",
+        "Give all 40 backend engineers permanent shared `root` access to the production Claude gateway console so urgent customer tickets are fixed without ticket friction",
+        "Commit encrypted API key backups directly to a public GitHub wiki page accessible internally so on-call contractors can recover rotated credentials quickly",
+        "Skip third-party vendor risk reviews for cloud AI providers because hyperscalers publish generic marketing blogs describing their security philosophy"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "SOC 2 Type II readiness requires demonstrable operating effectiveness over time: MFA + least-privilege RBAC, separated service identities, managed secret rotation, and formal annual third-party vendor SOC 2 / bridge-letter reviews.",
+      "missingCheck": "Auditors test whether controls operated consistently across the entire review period—point-in-time screenshots or marketing blogs fail.",
+      "optionRationales": [
+        "Correct: Distinct workload vs human identities, managed secret rotation, MFA, and documented annual AI vendor reviews satisfy SOC 2 access and vendor criteria.",
+        "Incorrect: Shared permanent root accounts violate logical access separation and make individual accountability impossible during audits.",
+        "Incorrect: Backing up API keys inside wikis creates unacceptable credential exposure and guaranteed audit exceptions.",
+        "Incorrect: Marketing blogs cannot replace formal SOC 2 Type II reports, CUEC checks, and documented risk-review evidence."
+      ],
+      "keyPoints": [
+        "Identity separation & RBAC",
+        "Managed secret rotation",
+        "Vendor SOC 2 review"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-46",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "Authorization boundary",
+        "Anti-prompt injection",
+        "Defense in depth"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A commercial real-estate brokerage's Claude assistant is instructed in its system prompt: 'Never issue fee refunds over $250 and never display listings belonging to other brokers.' During a red-team exercise, an attacker uses roleplay framing to extract competitor listings and trigger a $1,400 refund tool call. What fundamental architectural flaw enabled both failures?",
+      "options": [
+        "The system prompt lacked uppercase formatting, exclamation marks, and a final polite reminder instructing Claude to ignore roleplay tricks",
+        "The assistant used `claude-sonnet-5-6` instead of `claude-haiku-5-5`, which is assumed to follow shorter security policies more literally",
+        "The temperature setting was 0.4 instead of 0.1, causing probabilistic arithmetic errors whenever comparing refund amounts against $250",
+        "Access and refund caps were enforced inside the prompt rather than deterministically via server-side IAM, SQL filters, and tool policies"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Security invariants—tenant/row-level authorization and financial transaction caps—must ALWAYS be enforced deterministically in backend code, APIs, and policy engines outside the LLM prompt.",
+      "missingCheck": "System prompts guide style and behavior; they are NOT authorization firewalls or monetary limit controls.",
+      "optionRationales": [
+        "Incorrect: Uppercase wording or extra warnings in a system prompt cannot stop determined jailbreak or framing bypasses.",
+        "Incorrect: No model size or family guarantees 100% prompt-level resistance to authorization bypass without deterministic backend enforcement.",
+        "Incorrect: Lowering temperature does not turn a probabilistic language model into a reliable security authorization boundary.",
+        "Correct: Row-level access filters and hard $250 backend tool guards block unauthorized listings and refunds even if the model is completely tricked."
+      ],
+      "keyPoints": [
+        "Deterministic backend authz",
+        "Hard tool policy caps",
+        "Prompts ≠ security boundary"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-47",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "beginner",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "Automation bias",
+        "HITL UX",
+        "Quality oversight"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A hospital network deploys a Claude assistant drafting prior-authorization appeal letters for administrative reviewers. After six weeks, reviewers click 'Approve' on 98% of drafts within 4 seconds each—rubber-stamping subtle fabricated lab values that pass undetected to insurers. How should the HITL workflow be redesigned to counter automation bias?",
+      "options": [
+        "Auto-approve all 100% of appeal letters immediately since a 98% approval rate proves reviewers agree nearly universally with Claude's clinical citations",
+        "Highlight cited chart spans inline with mandatory verification checkboxes on key clinical facts, remove one-click blind bulk approve, and track reviewer catch rates",
+        "Hide source medical-chart links from the review screen so administrative staff can approve letters even faster without stopping to read lengthy lab reports",
+        "Set a daily quota requiring reviewers to reject at least 20% of appeals at random even when the clinical chart evidence is completely accurate"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Automation bias occurs when humans passively trust fluent AI drafts; counter it via evidence-linked UI (side-by-side citations), friction on critical claims, spot-audit/seeded-error QA checks, and disabling blind bulk approval.",
+      "missingCheck": "High human approval rates (>97%) paired with ultra-fast dwell times (<5 seconds) are a warning sign of rubber-stamping, not proof of perfection.",
+      "optionRationales": [
+        "Incorrect: High rubber-stamp approval hides automation bias—removing review would ship fabricated lab values straight to payers unchecked.",
+        "Correct: Inline source spans, required verification of critical clinical values, and no blind bulk approve keep humans actively engaged and accountable.",
+        "Incorrect: Hiding source evidence eliminates the reviewer's ability to verify claims and accelerates blind acceptance.",
+        "Incorrect: Random forced rejections harm legitimate patient appeals and fail to target genuine factual defects."
+      ],
+      "keyPoints": [
+        "Counter automation bias",
+        "Evidence-linked review UI",
+        "Dwell-time & catch-rate metrics"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-48",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "Indirect prompt injection",
+        "Dual-channel isolation",
+        "Side-effect guards"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A global logistics vendor's Claude operations agent reads external carrier emails, scraped port tariff pages, and internal shipment records, and also holds a tool that emails payment-change notices to finance. Red-teamers embed hidden instructions inside a PDF invoice attempting to hijack the agent into emailing fake bank-routing updates. Which layered defense stops this attack?",
+      "options": [
+        "Ask Claude at the bottom of the system prompt to politely verify whether any external PDF looks suspicious before updating bank routing numbers",
+        "Compress incoming PDFs into smaller JPEG images before OCR ingestion because image compression removes all embedded natural-language instructions automatically",
+        "Isolate untrusted external content as data, strip write tools from ingestion turns, and gate bank changes behind human approval",
+        "Disable internal shipment lookups whenever external carrier emails arrive while still allowing autonomous unverified emails straight to finance staff"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Defending against indirect prompt injection combines strict data/instruction isolation, least-privilege tool scoping (separating untrusted ingestion from privileged mutation), and out-of-band policy/HITL gates on sensitive side effects.",
+      "missingCheck": "OCR faithfully reads adversarial text from images too—real defense relies on privilege separation and hard approval gates for high-impact actions.",
+      "optionRationales": [
+        "Incorrect: Self-checking prompt warnings are unreliable against adversarial phrasing embedded inside untrusted invoices.",
+        "Incorrect: Vision/OCR models read hidden text rendered inside compressed images just as readily as plaintext PDFs.",
+        "Correct: Isolating untrusted data, restricting tool privileges during ingestion, and requiring out-of-band approval for bank-routing changes breaks the exploit chain.",
+        "Incorrect: Leaving autonomous email-to-finance access enabled preserves the exact high-impact fraud vector."
+      ],
+      "keyPoints": [
+        "Data/instruction isolation",
+        "Privilege-split turns",
+        "Out-of-band side-effect gates"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-49",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "HIPAA",
+        "Immutable logging",
+        "Breach readiness"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A hospital pharmacy integrates Claude on Amazon Bedrock for drug-interaction summaries involving ePHI. Security reviews encryption, forensic auditability, and incident-response readiness ahead of production sign-off. Which two controls directly satisfy HIPAA audit and breach-readiness expectations? (Select two.)",
+      "options": [
+        "Store unencrypted prompt-and-response transcripts inside an open developer S3 bucket for five years to simplify ad-hoc troubleshooting by summer interns",
+        "Encrypt logs and stored summaries at rest with AWS KMS customer-managed keys, restrict access via least-privilege IAM, and retain immutable CloudTrail/access logs",
+        "Disable invocation and data-access audit logging entirely so forensic investigators have no transcript history to inspect after a suspected exposure",
+        "Document a tested HIPAA breach-notification playbook specifying forensics triage, legal assessment, containment steps, and statutory notification timelines",
+        "Send daily automated Slack digests containing full patient medication names and MRNs to a general pharmacy channel to verify summarization tone"
+      ],
+      "correctIndices": [
+        1,
+        3
+      ],
+      "concept": "HIPAA-ready AI operations combine KMS-encrypted, immutable access/audit logs under least privilege with a rehearsed breach-response and notification playbook covering containment, forensics, and statutory deadlines.",
+      "missingCheck": "Logging raw ePHI openly creates a secondary breach vector, while disabling logging completely makes forensic scope assessment impossible.",
+      "optionRationales": [
+        "Incorrect: Unencrypted open buckets expose ePHI broadly and violate core HIPAA encryption and access controls.",
+        "Correct: KMS CMK encryption, strict IAM scoping, and immutable CloudTrail/access logs satisfy forensic integrity and confidentiality mandates.",
+        "Incorrect: Turning off audit logs prevents detecting unauthorized access and blocks mandatory HIPAA incident forensics.",
+        "Correct: A rehearsed breach playbook ensures fast containment, legal assessment, and timely compliance notifications if an incident occurs.",
+        "Incorrect: Posting patient names and MRNs in Slack creates unauthorized ePHI disclosures across non-clinical channels."
+      ],
+      "keyPoints": [
+        "KMS CMK & immutable logs",
+        "Least-privilege audit access",
+        "Breach-notification playbook"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-50",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "AI red teaming",
+        "Adversarial evals",
+        "Tax compliance"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A consumer fintech plans to launch a Claude-powered conversational tax-filing assistant six weeks before national tax season. Generic jailbreak tests pass easily, yet leadership asks how to execute meaningful domain-specific red-teaming before go-live. Which two practices materially strengthen pre-launch red-teaming? (Select two.)",
+      "options": [
+        "Pair tax CPAs and AppSec red-teamers on realistic harms: deduction fraud, fake notices, injection, and tenant leaks",
+        "Declare red-teaming complete after running one automated list of 20 generic profanity prompts copied from a public blog post two years earlier",
+        "Test the live production tax database with real customer SSNs during adversarial probing so attackers face authentic production tax-return payloads",
+        "Turn off safety logging during the red-team window so adversarial prompts do not clutter normal engineering dashboards or trigger alert fatigue",
+        "Promote every confirmed exploit into a permanent CI safety regression test and verify fixes prior to release sign-off"
+      ],
+      "correctIndices": [
+        0,
+        4
+      ],
+      "concept": "Effective enterprise red-teaming blends domain experts with security specialists against realistic business harms (not just generic profanity lists) and permanently promotes every finding into CI safety regression tests.",
+      "missingCheck": "Red-teaming without regression-test promotion and re-verification lets fixed vulnerabilities silently return in later prompt updates.",
+      "optionRationales": [
+        "Correct: Pairing tax CPAs and AppSec uncovers realistic domain harms like fraudulent deduction coaching, fake notice scams, and tenant leakage.",
+        "Incorrect: Stale generic profanity lists miss high-severity tax-fraud, compliance, and indirect-injection failure modes.",
+        "Incorrect: Probing live production customer SSNs creates real privacy exposure; red-team inside isolated synthetic environments.",
+        "Incorrect: Disabling logging hides detection blind spots—red-team exercises must validate monitoring and alert pipelines too.",
+        "Correct: Turning discoveries into automated CI safety regressions ensures patched exploits stay closed across future upgrades."
+      ],
+      "keyPoints": [
+        "Domain + AppSec red team",
+        "Synthetic isolated staging",
+        "Exploit-to-regression promotion"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-51",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "Cross-regulatory",
+        "GDPR",
+        "EU AI Act",
+        "HIPAA",
+        "SOC 2"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A global clinical-research organization (CRO) runs AI-assisted protocol-screening and trial-document workflows spanning US hospital partners and EU patient recruitment sites. Legal, privacy, and security ask for a harmonized control baseline meeting HIPAA, GDPR, EU AI Act, and SOC 2 simultaneously. Which three controls belong in that unified baseline? (Select three.)",
+      "options": [
+        "Maintain regional data-residency boundaries with signed BAAs (US ePHI) and GDPR Chapter V transfer safeguards (EU data), minimizing PII/PHI before model calls",
+        "Run one global unpartitioned vector database mixing US hospital patient records and EU recruitment profiles inside a single non-encrypted public bucket",
+        "Enforce documented risk classification, human oversight authority, FRIA/DPIA assessments where triggered, and immutable retention-scoped audit logging",
+        "Delegate all regulatory accountability solely to external model providers so internal clinical teams operate without change management or incident playbooks",
+        "Eliminate formal prompt version control and peer-review gates so trial coordinators can edit live patient-screening instructions directly during busy recruitment",
+        "Operate continuous SOC 2 logical-access controls, secret rotation, change-approved prompt/model releases, and rehearsed incident/breach notification drills"
+      ],
+      "correctIndices": [
+        0,
+        2,
+        5
+      ],
+      "concept": "Harmonizing overlapping regulations relies on a unified high-watermark control baseline: strict residency/minimization/BAAs, risk-tiered oversight with DPIA/FRIA and immutable logs, plus SOC 2 change/access/incident controls.",
+      "missingCheck": "Build one unified superset control matrix mapped across all four frameworks rather than bolting contradictory one-off fixes onto individual pipelines.",
+      "optionRationales": [
+        "Correct: Regional boundaries, BAAs, GDPR transfer safeguards, and pre-call PII/PHI minimization satisfy overlapping US/EU privacy mandates.",
+        "Incorrect: Unpartitioned, unencrypted mixing of US ePHI and EU patient data violates HIPAA, GDPR, and SOC 2 immediately.",
+        "Correct: Risk classification, accountable human oversight, DPIA/FRIA records, and retention-scoped immutable logs satisfy EU AI Act and privacy governance.",
+        "Incorrect: Deployer and covered-entity legal obligations cannot be outsourced entirely to model vendors.",
+        "Incorrect: Unreviewed live prompt edits break SOC 2 change management and create severe clinical safety risks.",
+        "Correct: Access controls, secret rotation, reviewed releases, and rehearsed breach drills cover SOC 2 Type II and operational resilience."
+      ],
+      "keyPoints": [
+        "Residency, BAAs & minimization",
+        "FRIA/DPIA & immutable logs",
+        "SOC 2 change & incident controls"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-52",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "beginner",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Model lineup 2026",
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-fable-5-2"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A global media and research publisher plans four distinct late-2026 Claude workloads: (1) high-volume tagging of 500K article headlines daily, (2) interactive editorial copy-editing and drafting, (3) deep investigative synthesis across 60 dense PDFs, and (4) rare formal econometric model verification. Which tier mapping best optimizes capability and economics?",
+      "options": [
+        "Use `claude-fable-5-2` for all 500K daily headline tags and `claude-haiku-5-5` for rare formal econometric verification to balance spend evenly",
+        "Tag headlines with `claude-haiku-5-5`, edit with `claude-sonnet-5-6`, synthesize PDFs with `claude-opus-5-6`, verify models with `claude-fable-5-2`",
+        "Use `claude-opus-5-6` exclusively across all four tasks regardless of volume or reasoning depth to eliminate model-routing logic from the CMS",
+        "Use `claude-haiku-5-5` for every single task including econometric proofs and investigative synthesis because low token rates always win"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Late-2026 Claude tiers align cleanly by complexity and latency: `claude-haiku-5-5` (high-volume routing/tagging), `claude-sonnet-5-6` (balanced daily workhorse), `claude-opus-5-6` (deep synthesis/analysis), and `claude-fable-5-2` (ultra-demanding reasoning).",
+      "missingCheck": "Never invert model tiers or run premium reasoning models across massive high-volume classification queues.",
+      "optionRationales": [
+        "Incorrect: Running premium `claude-fable-5-2` on 500K simple tags wastes enormous budget, while `claude-haiku-5-5` underperforms on formal econometric verification.",
+        "Correct: Each workload matches the exact capability, latency, and price sweet spot of the late-2026 Claude model family.",
+        "Incorrect: Single-tier `claude-opus-5-6` massively overpays on 500K headline tags while missing `claude-fable-5-2`'s edge on formal econometric proofs.",
+        "Incorrect: `claude-haiku-5-5` maximizes speed/economy on tagging but degrades quality on complex cross-document synthesis and formal reasoning."
+      ],
+      "keyPoints": [
+        "Haiku 5.5 high-volume",
+        "Sonnet 5.6 workhorse",
+        "Opus 5.6 & Fable 5.2 depth"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-53",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Adaptive Thinking",
+        "Effort parameter",
+        "Latency tuning"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A legal e-discovery platform invokes Claude with Adaptive Thinking enabled across two request classes: (A) extracting filing dates and Bates numbers from simple cover sheets (under 1s target) and (B) resolving multi-clause attorney-client privilege conflicts across linked email threads. Users complain class A is slow and overpriced. How should the team tune Adaptive Thinking?",
+      "options": [
+        "Set low `effort` (or disable deep thinking) on routine cover-sheet extraction and reserve higher `effort` levels for multi-clause privilege-conflict reasoning",
+        "Set maximum `effort` globally across both cover sheets and privilege threads so every single Bates-number extraction spends thousands of reasoning tokens",
+        "Disable Adaptive Thinking across the entire platform including privilege conflicts so legal counsel receives fast superficial answers on disputed waivers",
+        "Remove the system prompt completely from class A requests so the model stops thinking about formatting rules before printing filing dates"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Adaptive Thinking's `effort` control lets architects match reasoning depth dynamically to task complexity—low effort for fast deterministic extraction, higher effort for ambiguous multi-step legal analysis.",
+      "missingCheck": "Leaving max reasoning effort enabled on trivial extraction inflates both TTFT latency and output-token cost with zero accuracy gain.",
+      "optionRationales": [
+        "Correct: Tuning `effort` down for trivial extraction trims latency and thinking-token spend while keeping deep reasoning where privilege conflicts actually require it.",
+        "Incorrect: Global max effort wastes massive latency and thinking tokens on routine cover-sheet date lookups.",
+        "Incorrect: Turning off thinking on complex multi-clause privilege conflicts degrades accuracy on high-stakes legal determinations.",
+        "Incorrect: Stripping the system prompt breaks output formatting and extraction accuracy without properly controlling reasoning effort."
+      ],
+      "keyPoints": [
+        "Adaptive Thinking effort",
+        "Task-tier tuning",
+        "Cost-latency balance"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-54",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Prompt caching",
+        "4-breakpoint strategy",
+        "Layer ordering"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An enterprise BI assistant composes every request from four blocks: (1) invariant compliance policy and tool schemas (14K tokens), (2) per-department KPI glossary (6K tokens, shared across department users), (3) current user's pinned dashboard summary (2K tokens, reused across turns), and (4) live question plus current UTC timestamp (200 tokens). How should prompt cache breakpoints be ordered?",
+      "options": [
+        "Place the live question and UTC timestamp at the very start of the prompt prefix followed by user summary, glossary, and finally tool schemas at the end",
+        "Insert random request UUIDs between block 1 and block 2 so each tenant receives a fresh isolated cryptographic cache signature on every query",
+        "Place a single cache breakpoint only after the final volatile UTC timestamp so the entire assembled prompt is treated as one indivisible static blob",
+        "Order static→semi-static→dynamic (policy/tools, glossary, user summary) with breakpoints before the volatile live query"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Prompt caching matches exact prefixes; ordering strictly from most invariant to most volatile with breakpoints (up to 4) at stable tier boundaries maximizes shared cross-user and multi-turn cache hits.",
+      "missingCheck": "Putting even a single dynamic timestamp or UUID near the front of a prompt invalidates every downstream byte in the cache prefix.",
+      "optionRationales": [
+        "Incorrect: Leading with a volatile UTC timestamp and live question guarantees a 0% cache hit rate on every single following block.",
+        "Incorrect: Random UUIDs destroy prefix matching completely, preventing cross-query reuse of blocks 1 and 2.",
+        "Incorrect: A single breakpoint after the volatile timestamp changes on every request, causing continuous cache misses and write penalties.",
+        "Correct: Stable-to-volatile layering with breakpoints after blocks 1, 2, and 3 shares global, department, and session prefixes efficiently."
+      ],
+      "keyPoints": [
+        "Static-to-dynamic ordering",
+        "Tiered cache breakpoints",
+        "Prefix-match discipline"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-55",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Prompt caching",
+        "Minimum prefix threshold",
+        "Cache telemetry"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A B2B customer-support microservice applies `cache_control` breakpoints to 12 tiny 250-token persona snippets and observes `cache_read_input_tokens: 0` on every call despite identical repeated requests and normal traffic cadence. What is the most likely technical cause?",
+      "options": [
+        "Prompt caching only activates on requests sent via asynchronous Batch API jobs and silently ignores all real-time synchronous Messages API traffic",
+        "Applying `cache_control` only functions when temperature is set to exactly 1.0 and fails silently whenever structured JSON output schemas are requested",
+        "Individual cached prefixes must exceed the model's minimum cacheable token threshold; consolidating static content above the threshold enables cache hits",
+        "Cache breakpoints cannot be placed inside system prompts and work exclusively when embedded inside the final user message containing live ticket text"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Each cached prefix must meet the model's minimum cacheable token threshold (below which the API silently skips caching, returning 0 cache read tokens); consolidate invariant blocks/tools/docs above the threshold with proper ordering.",
+      "missingCheck": "When debugging zero cache hits, always check three things first: (1) minimum token threshold, (2) exact byte stability before the breakpoint, and (3) TTL expiration.",
+      "optionRationales": [
+        "Incorrect: Prompt caching works directly on live synchronous and streaming Messages API calls as well as supported Batch API patterns.",
+        "Incorrect: Temperature and structured JSON output settings do not disable prompt caching.",
+        "Correct: Tiny 250-token snippets fall under the minimum cacheable prefix requirement; grouping static policy, schemas, and examples crosses the threshold.",
+        "Incorrect: System prompts and tool definitions are the primary ideal locations for stable prompt-cache prefixes."
+      ],
+      "keyPoints": [
+        "Minimum token threshold",
+        "Consolidate static prefix",
+        "Inspect cache_read tokens"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-56",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Long context",
+        "Quote-then-answer",
+        "Not-found grounding"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A commercial construction contractor uploads a 110,000-token PDF bundle of MEP specifications and addenda, asking Claude whether a specific fire-damper extended-warranty clause exists. Sometimes the model fabricates a plausible clause number when none appears in the bundle. Which prompting structure maximizes accuracy and groundedness?",
+      "options": [
+        "Ask Claude for a one-sentence yes/no verdict immediately with zero supporting excerpts so responses finish quickly and conserve output tokens",
+        "Tag addenda in XML, extract verbatim quotes with IDs first, and instruct replying `'not found'` when no clause exists",
+        "Strip all addendum headers and page numbers before sending the 110,000 tokens so the text flows smoothly as one unbroken narrative paragraph",
+        "Repeat the phrase 'be super confident and accurate' ten times at the end of the user turn while omitting abstention instructions"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "In long-context compliance checks, XML-tagged document blocks + quote-then-answer extraction + explicit `'not found'` fallback instructions drastically lower hallucinations compared to direct single-shot verdicts.",
+      "missingCheck": "Forcing the model to commit to a verdict before quoting supporting text increases post-hoc rationalization of fabricated clauses.",
+      "optionRationales": [
+        "Incorrect: Immediate verdict-only responses skip verification and frequently hallucinate clause confirmations without grounded evidence.",
+        "Correct: Labeled XML tags preserve addendum provenance, quote-first forces evidence retrieval before judgment, and `'not found'` permits honest abstention.",
+        "Incorrect: Stripping headers and page numbers destroys traceability and blurs which addendum supersedes an earlier specification.",
+        "Incorrect: Generic pep-talk instructions ('be confident') do not enforce evidence extraction or safe abstention."
+      ],
+      "keyPoints": [
+        "XML document tagging",
+        "Quote-then-answer",
+        "Explicit 'not found' exit"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-57",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Context rot",
+        "Deferred tool loading",
+        "MCP scale"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An enterprise IT operations copilot connects to 140 internal MCP tools (CMDB, ticketing, firewall, DNS, cloud billing). Loading every full JSON tool schema into every request burns ~45,000 input tokens before the user even speaks and causes frequent wrong-tool picks between similarly named tools. What context-engineering pattern fixes both bloat and accuracy?",
+      "options": [
+        "Expose only lightweight tool-search/discovery (deferred tool loading) so Claude fetches full schemas on demand for the handful of relevant tools per task",
+        "Double the description text of all 140 tools simultaneously with extra verbose paragraphs explaining every edge case inside the initial static prompt",
+        "Randomly hide 100 tools on every incoming request so average prompt length shrinks without inspecting what operational incident the user reported",
+        "Merge all 140 distinct IT operations actions into one generic `execute_anything(command_string)` shell tool with zero schema parameter validation"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Tool-schema bloat causes context rot and tool-selection confusion; deferred tool loading / dynamic tool discovery keeps the initial prompt lean and injects only the 3–8 relevant full schemas on demand (note: pair carefully with cache stability).",
+      "missingCheck": "Always balance dynamic tool sets against prompt caching—keep core high-frequency tools pinned statically and defer long-tail specialist schemas behind search.",
+      "optionRationales": [
+        "Correct: Tool discovery/deferred loading slashes idle schema tokens and sharply boosts precision by presenting only task-relevant schemas.",
+        "Incorrect: Doubling schema verbosity inflates context past 90,000 tokens and worsens attention dilution across overlapping tools.",
+        "Incorrect: Randomly hiding tools drops the exact tool needed to resolve the engineer's live incident.",
+        "Incorrect: A single unvalidated `execute_anything` tool eliminates schema safety, least-privilege scoping, and audit clarity."
+      ],
+      "keyPoints": [
+        "Deferred tool loading",
+        "Dynamic tool discovery",
+        "Reduced schema rot"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-58",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Externalized state",
+        "Long-horizon agents",
+        "Memory files"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A biotech literature-synthesis agent runs 3-hour systematic reviews across 250 clinical papers over dozens of sessions. Keeping every previously read full-text paper inside the rolling conversation history causes progressive instruction forgetting, rising cost, and context-window exhaustion. Which context-management architecture enables reliable multi-hour reviews?",
+      "options": [
+        "Never summarize or discard past turns; simply retry the API whenever the context window overflows and hope the request magically trims irrelevant words",
+        "Run the entire 250-paper review inside a single zero-tool one-shot prompt concatenated blindly together with no intermediate checkpoint files",
+        "Reset the conversation completely every 15 minutes without persisting notes so the agent re-reads papers from scratch and forgets prior conclusions",
+        "Persist structured findings, citation tables, and open questions in external state/memory files updated after each batch, loading only compact progress state per turn"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Long-horizon research agents stay sharp across hours by externalizing durable knowledge into structured memory artifacts (JSON/Markdown tables, citation logs, TODO lists) rather than accumulating raw documents in rolling chat history.",
+      "missingCheck": "Automatic rolling truncation loses critical early inclusion/exclusion criteria—structured external artifacts preserve exact facts while keeping working context small.",
+      "optionRationales": [
+        "Incorrect: Overflow retries either fail outright or lose critical instructions and source citations once truncated blindly.",
+        "Incorrect: Concatenating 250 full papers vastly exceeds working attention fidelity and prevents iterative cross-checking.",
+        "Incorrect: Wiping memory without persisted findings wastes massive compute re-reading papers and prevents cumulative synthesis.",
+        "Correct: Structured external findings files preserve verified evidence across sessions while keeping each turn's context crisp and focused."
+      ],
+      "keyPoints": [
+        "Externalized structured memory",
+        "Compact working context",
+        "Cross-session durability"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-59",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Adaptive Thinking",
+        "Auditability",
+        "UX separation"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A financial-compliance firm generates client-facing suitability explanations using `claude-opus-5-6` with Adaptive Thinking enabled. Compliance requires internal auditability of how complex regulatory rules were weighed, while UX mandates clean customer-ready narratives free of verbose internal scratchpad text or runaway thinking bills. Which two controls satisfy both teams? (Select two.)",
+      "options": [
+        "Print raw unedited internal thinking blocks straight into the retail client's PDF summary letter alongside draft alternative phrasing rejected by the model",
+        "Disable both logging and token caps on thinking output so internal reasoning remains permanently invisible even to authorized internal compliance auditors",
+        "Separate the final customer-facing response block from internal reasoning traces, storing permitted reasoning/audit records securely in access-controlled internal logs",
+        "Cap Adaptive Thinking budgets/`effort` levels per risk tier and monitor thinking-token consumption metrics to prevent latency spikes and runaway output costs",
+        "Ask Claude in the final paragraph to invent a shorter fictional summary of its reasoning chain instead of retaining actual decision-trace records"
+      ],
+      "correctIndices": [
+        2,
+        3
+      ],
+      "concept": "Production Adaptive Thinking designs cleanly separate internal reasoning blocks from customer-facing output, retain authorized audit artifacts internally, and enforce effort/budget monitoring to prevent runaway thinking-token spend.",
+      "missingCheck": "Remember: thinking tokens are billed as output tokens—always track thinking share separately inside latency and FinOps telemetry.",
+      "optionRationales": [
+        "Incorrect: Dumping raw internal scratchpads or rejected phrasing into client-facing PDFs confuses customers and exposes draft deliberations.",
+        "Incorrect: Eliminating audit logs and token caps breaks compliance traceability and leaves costs unbounded.",
+        "Correct: Keeping final prose clean for customers while retaining authorized internal traces satisfies both UX and regulatory auditability.",
+        "Correct: Effort/budget caps and dedicated thinking-token metrics keep latency and output spend predictable across query tiers.",
+        "Incorrect: Post-hoc invented rationales misrepresent actual model execution and undermine faithful audit documentation."
+      ],
+      "keyPoints": [
+        "Separate UX vs audit traces",
+        "Thinking-token budgets",
+        "FinOps output monitoring"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-60",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Prompt caching",
+        "Context engineering",
+        "TTL tiers",
+        "Cost scale"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A global e-learning platform serves 400,000 daily AI-tutor turns across 120 textbook chapters, with active students averaging 12 turns per 20-minute study session. Engineers want maximum cache efficiency and minimal context rot without leaking student mastery profiles across learners. Which three optimizations belong in the design? (Select three.)",
+      "options": [
+        "Embed each student's private mastery profile before the shared textbook chapter so every learner gets a separate full-text cache entry",
+        "Layer prefixes static→learner→dynamic: textbook chapter + policy (global breakpoint), mastery state (learner breakpoint), live turn",
+        "Append every past quiz question verbatim across an entire semester (50,000+ tokens) rather than compacting resolved topics into a summary",
+        "Match cache TTL to the 20-minute session rhythm and alert when `cache_read_input_tokens` drops after prompt or tool-schema edits",
+        "Isolate per-student session keys and mastery context behind authenticated boundaries so zero cross-learner data leaks via prompt state",
+        "Inject the live server millisecond timestamp inside the global tutor system prompt so teachers can read UTC timing in each cached prefix"
+      ],
+      "correctIndices": [
+        1,
+        3,
+        4
+      ],
+      "concept": "High-scale multi-tenant tutoring pairs hierarchical static→learner→dynamic cache breakpoints, TTL aligned to natural session gaps, automated hit-rate alerts, and strict per-student isolation after shared curriculum content.",
+      "missingCheck": "Always check whether a personalized learner block accidentally sits *before* a shared textbook block—swapping them multiplies cache write costs by 100×!",
+      "optionRationales": [
+        "Incorrect: Placing private student profiles ahead of the shared textbook prevents cross-student cache reuse of all 120 chapters.",
+        "Correct: Shared chapter/policy first, per-student mastery second, volatile turn last maximizes reuse while keeping student personalization intact.",
+        "Incorrect: Carrying 50K tokens of resolved quiz history causes context rot, latency creep, and unnecessary token spend.",
+        "Correct: Aligning TTL to 20-minute sessions and alerting on hit-rate drops protects savings from accidental prefix-breaking edits.",
+        "Correct: Deterministic tenant/student isolation guarantees personal mastery profiles stay strictly scoped to the authenticated learner.",
+        "Incorrect: Live millisecond timestamps in the system prompt invalidate every downstream cache breakpoint on every single turn."
+      ],
+      "keyPoints": [
+        "Hierarchical cache layering",
+        "Session-matched TTL & alerts",
+        "Per-learner isolation"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-61",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "beginner",
+      "domain": "Developer Productivity and Operational Enablement",
+      "topics": [
+        "Claude Code",
+        "Sandboxing",
+        "Allowed tools"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A fintech engineering group rolls out Claude Code to 80 junior and mid-level developers working near sensitive configuration files. Leadership wants to allow safe editing, test running, and local linting while blocking destructive shell commands, unauthorized outbound curl calls, and reads of `.env` secret files. What is the strongest first control?",
+      "options": [
+        "Send an email reminding developers to watch the terminal closely and press Escape quickly whenever Claude Code starts reading a production `.env` file",
+        "Grant developers full passwordless `sudo` inside production bastion hosts so Claude Code can finish builds rapidly without interrupting permission prompts",
+        "Configure org-managed Claude Code sandbox settings with explicit allow/deny tool rules, restricted file-read patterns for `.env`/keys, and egress network limits",
+        "Turn off Claude Code's bash tool completely across the org while permitting developers to copy-paste unverified shell commands manually from chat outputs"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Enterprise Claude Code enablement enforces org-managed sandbox permissions—explicitly scoping allowed/denied tools, denying secret paths (`.env`, private keys), and restricting outbound network egress—rather than relying on developer reflexes.",
+      "missingCheck": "Managed policy settings lock guardrails across every developer seat centrally so individual local overrides cannot disable secret protection.",
+      "optionRationales": [
+        "Incorrect: Relying on human reflexes to hit Escape fails under fast autonomous tool calls and offers zero enforceable protection.",
+        "Incorrect: Granting passwordless `sudo` on bastion hosts massively expands blast radius and violates least privilege.",
+        "Correct: Managed sandbox settings with explicit tool allow/deny lists, secret path blocks, and egress rules enforce safe autonomy deterministically.",
+        "Incorrect: Blocking bash removes legitimate test/lint value while shifting unreviewed copy-paste risk back onto developers."
+      ],
+      "keyPoints": [
+        "Managed sandbox settings",
+        "Secret-path deny rules",
+        "Egress network restrictions"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-62",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Developer Productivity and Operational Enablement",
+      "topics": [
+        "Claude Code",
+        "Cost guardrails",
+        "Spend quotas"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Six weeks after expanding Claude Code to 180 developers, the FinOps lead discovers monthly spend jumped 340% because three engineers accidentally ran overnight unbounded refactoring loops on a giant monorepo using the highest-tier model for routine edits. Which platform control prevents repeat spikes without throttling legitimate daily work?",
+      "options": [
+        "Enforce default `claude-sonnet-5-6` routing, per-team/seat spend budgets with soft-alert thresholds, hard burst caps, and real-time token anomaly notifications",
+        "Cancel all 180 Claude Code licenses permanently across the entire company because overnight loops prove autonomous coding tools cannot be budgeted",
+        "Remove per-user attribution headers so all token charges pool silently into one shared R&D cost center without alarming individual team managers",
+        "Mandate that engineers switch exclusively to `claude-opus-5-6` and `claude-fable-5-2` for routine renames so edits finish in fewer total wall-clock minutes"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Sustainable Claude Code rollouts pair sensible model defaults (`claude-sonnet-5-6`), per-team/user attribution, soft budget alerts, hard runaway caps, and anomaly detection rather than all-or-nothing bans.",
+      "missingCheck": "Visibility before enforcement: track spend per team/repo/model so outliers trigger fast alerts before hitting monthly finance surprises.",
+      "optionRationales": [
+        "Correct: Balanced defaults, team-level spend quotas, progressive alerts, and runaway caps stop overnight spikes while keeping normal coding friction-free.",
+        "Incorrect: Revoking every seat sacrifices widespread engineering velocity because of three unguarded loops.",
+        "Incorrect: Pooling spend anonymously removes accountability and prevents catching runaway jobs early.",
+        "Incorrect: Defaulting routine edits to premium tiers multiplies per-token spend dramatically instead of fixing unbounded loops."
+      ],
+      "keyPoints": [
+        "Per-team spend quotas",
+        "Default Sonnet 5.6 routing",
+        "Anomaly alerts & burst caps"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-63",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Developer Productivity and Operational Enablement",
+      "topics": [
+        "Claude Code",
+        "Adoption enablement",
+        "Champions"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A 500-engineer insurance carrier purchased Claude Code licenses three months ago, yet Day-45 telemetry reveals 62% of seats are inactive. Surveys show engineers are unsure how to apply Claude Code safely across legacy Java/COBOL bridges and fear accidentally breaking fragile release scripts. Which enablement program drives durable adoption?",
+      "options": [
+        "Issue a weekly executive leaderboard shaming the lowest-usage developers by full name until license utilization metrics hit 95% before quarter-end",
+        "Force every pull request submitted inside legacy Java repositories to contain a minimum of 500 Claude-generated lines before CI allows merging",
+        "Auto-renew 500 additional licenses right away assuming unused seats simply reflect temporary vacation schedules across senior legacy engineering squads",
+        "Launch domain-specific playbooks, curated repo `CLAUDE.md` starter guides, embedded squad champions, and bi-weekly office hours pairing on real legacy tasks"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Tool access alone does not create enterprise adoption; successful rollouts pair role-specific playbooks, repo-tuned starter context, embedded champions, and live pairing office hours targeting actual legacy workflows.",
+      "missingCheck": "Vanity utilization mandates drive low-value junk usage rather than safe, measurable developer productivity gains.",
+      "optionRationales": [
+        "Incorrect: Public shaming creates resentment and encourages meaningless token churn instead of real workflow mastery.",
+        "Incorrect: Line-count mandates incentivize bloated code and elevate defect risk inside sensitive legacy bridges.",
+        "Incorrect: Buying extra seats before resolving 62% inactivity wastes license budget on unresolved onboarding friction.",
+        "Correct: Practical legacy-focused playbooks, champions, and hands-on office hours dissolve hesitation and build safe repeatable habits."
+      ],
+      "keyPoints": [
+        "Embedded squad champions",
+        "Legacy-focused playbooks",
+        "Hands-on office hours"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-64",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Developer Productivity and Operational Enablement",
+      "topics": [
+        "Autonomous PRs",
+        "CI isolation",
+        "Human merge gates"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A cloud infrastructure vendor pilots headless Claude Code to automatically remediate Dependabot CVEs and flaky lint failures across 80 Git repositories. Security insists that autonomous coding jobs must never weaken CI security checks, access production cloud credentials, or push unreviewed commits directly to `main`. Which workflow design satisfies all constraints?",
+      "options": [
+        "Run headless Claude Code inside production deploy runners holding live IAM keys so remediated packages deploy immediately if unit tests turn green",
+        "Execute remediation inside isolated ephemeral CI jobs with no prod creds, branch-protected PRs only, immutable CI checks, and mandatory human code-owner merge review",
+        "Grant the automation bot permission to edit `.github/workflows/` CI files and push straight to `main` whenever Dependabot marks a CVE as critical",
+        "Disable branch protection rules across all 80 repositories during nightly maintenance windows so automated lint fixes merge without review delays"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Safe autonomous PR fleets operate under strict blast-radius control: ephemeral credentialless CI sandboxes, branch-protected pull requests only, immutable CI policy files, and mandatory human code-owner approval before merge.",
+      "missingCheck": "Always deny autonomous PR bots write access to CI workflow definitions (`.github/workflows/`) and `CODEOWNERS` so they cannot weaken their own gates.",
+      "optionRationales": [
+        "Incorrect: Sharing live production IAM keys inside automated CVE runners creates a severe supply-chain compromise vector.",
+        "Correct: Isolated sandboxes, PR-only writes, protected CI configs, and human merge gates enable safe high-velocity CVE remediation.",
+        "Incorrect: Letting a bot rewrite CI workflows and push straight to `main` lets compromised dependencies bypass every review control.",
+        "Incorrect: Disabling branch protection opens unreviewed direct-commit risk across all 80 infrastructure repos."
+      ],
+      "keyPoints": [
+        "Ephemeral credentialless CI",
+        "Protected CI configs",
+        "Human code-owner gates"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-65",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Developer Productivity and Operational Enablement",
+      "topics": [
+        "Claude Code",
+        "Enterprise rollout",
+        "Hooks",
+        "Telemetry"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "An automotive software division deploys Claude Code across 1,200 embedded C++ and backend engineers working inside safety-regulated repositories. Before scaling beyond a 60-engineer pilot, the enablement lead must establish enterprise governance controls. Which two rollout capabilities are essential? (Select two.)",
+      "options": [
+        "Eliminate all local pre-commit tests and safety hooks so engineers iterate faster without waiting for static analysis or secret scanning feedback",
+        "Distribute org-managed settings, locked `PreToolUse`/secret-scanning hooks, and centrally curated MCP registries tailored to regulated embedded repositories",
+        "Track privacy-preserving adoption and outcome telemetry (active usage, PR cycle time, review rework, defect escape rate, token cost/PR) against pilot baselines",
+        "Measure rollout success exclusively by total lines of code generated per engineer per week while ignoring post-merge bugs and MISRA static-analysis failures",
+        "Let every individual engineer connect unvetted personal third-party MCP servers straight to proprietary vehicle-telemetry repositories for debugging convenience"
+      ],
+      "correctIndices": [
+        1,
+        2
+      ],
+      "concept": "Scaling Claude Code across regulated fleets requires centralized managed settings + deterministic hooks + vetted MCP registries paired with balanced outcome telemetry (cycle time, rework, defects, cost/PR) rather than raw LOC metrics.",
+      "missingCheck": "Never mistake raw lines of code or prompt count for genuine engineering velocity—always track rework and defect-escape guardrails.",
+      "optionRationales": [
+        "Incorrect: Removing secret scanning and static analysis weakens mandatory automotive safety and security verification.",
+        "Correct: Org-managed policies, enforced hooks, and curated MCP registries maintain uniform compliance across 1,200 seats.",
+        "Correct: Combining adoption, PR cycle time, rework, defect escapes, and cost/PR proves true ROI without gaming vanity metrics.",
+        "Incorrect: Rewarding raw LOC inflates bloat and can mask regressions in MISRA compliance or post-merge defects.",
+        "Incorrect: Unvetted personal MCP servers risk exfiltrating proprietary vehicle telemetry and introducing supply-chain vulnerabilities."
+      ],
+      "keyPoints": [
+        "Managed settings & hooks",
+        "Curated MCP registry",
+        "Outcome & defect telemetry"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-66",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "beginner",
+      "domain": "Stakeholder Communication and Lifecycle Management",
+      "topics": [
+        "ADR",
+        "Superseding workflow",
+        "Decision log"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Six months ago, an architecture team approved `ADR-014` selecting single-region Amazon Bedrock hosting for an internal legal assistant. Following a regional capacity incident, the board now approves migrating to US cross-region inference profiles. How should this change be documented in the ADR repository?",
+      "options": [
+        "Leave `ADR-014` intact marked `'Superseded by ADR-029'`, and publish a crisp new `ADR-029` recording context, options weighed, consequences, and cross-link",
+        "Delete `ADR-014` permanently from Git history and edit older wiki links so future engineers believe cross-region inference was always chosen from day one",
+        "Paste a two-line Slack message inside an ephemeral `#architecture-random` channel instead of updating any formal repository artifact",
+        "Overwrite the body of `ADR-014` in place with new cross-region rules while keeping the original approval date and original reviewer signatures unchanged"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Architecture Decision Records (ADRs) are immutable historical logs: never overwrite or delete approved ADRs—create a concise new ADR documenting the updated context and tradeoffs, marking the prior ADR as `Superseded by`.",
+      "missingCheck": "Overwriting an approved ADR in place falsifies historical reviewer sign-off and erases *why* the original tradeoff changed.",
+      "optionRationales": [
+        "Correct: Marking `ADR-014` superseded and writing a crisp linked `ADR-029` preserves full historical auditability and decision rationale.",
+        "Incorrect: Deleting past ADRs erases institutional memory and hides why earlier constraints originally led to single-region hosting.",
+        "Incorrect: Ephemeral Slack messages vanish from search and lack structured context, options analysis, or formal approval tracking.",
+        "Incorrect: Mutating an approved ADR in place corrupts historical accountability by keeping old reviewer signatures attached to a decision they never approved."
+      ],
+      "keyPoints": [
+        "Immutable ADR log",
+        "Superseded-by linking",
+        "Crisp options & tradeoffs"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-67",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Stakeholder Communication and Lifecycle Management",
+      "topics": [
+        "FinOps",
+        "Showback",
+        "Unit economics"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A central AI platform team presents quarterly Claude costs to four business-unit VPs. One VP pushes back, arguing their division's raw $62,000 bill looks highest simply because they serve 5× more customer tickets than peer units. How should FinOps evolve reporting to support fair accountability and anomaly control?",
+      "options": [
+        "Split the total annual enterprise Claude invoice equally by four (25% per VP) regardless of actual API calls, model tiers, or business volume served",
+        "Stop sharing dollar cost reports with business-unit VPs altogether so engineering absorbs usage surges silently inside central corporate IT overhead",
+        "Report tagged showback/chargeback unit economics (cost per resolved ticket, cache hit %, tier mix) alongside raw spend and automated per-feature spike alerts",
+        "Display only total prompt count without distinguishing between `claude-haiku-5-5` lookups and `claude-opus-5-6` deep-analysis sessions"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Effective AI FinOps pairs mandatory tenant/feature/unit tags with unit-economics showback/chargeback (cost per business outcome, cache hit %, model mix) plus automated spike alerts so high-volume profitable teams aren't unfairly penalized.",
+      "missingCheck": "Raw monthly totals mislead executives—normalize AI spend against business throughput (e.g., cost per resolved case or per processed claim).",
+      "optionRationales": [
+        "Incorrect: Equal 4-way splits penalize low-usage units and eliminate any financial incentive to optimize inefficient prompts.",
+        "Incorrect: Hiding costs removes accountability and prevents VPs from weighing AI ROI accurately against manual process costs.",
+        "Correct: Unit economics (cost per resolved ticket, tier mix, cache hits) clarify true efficiency, while spike alerts catch runaway regressions fast.",
+        "Incorrect: Raw call counts treat a fraction-of-a-cent Haiku classification identically to an expensive Opus multi-turn analysis."
+      ],
+      "keyPoints": [
+        "Tagged showback/chargeback",
+        "Cost per resolved outcome",
+        "Automated spike alerts"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-68",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "intermediate",
+      "domain": "Stakeholder Communication and Lifecycle Management",
+      "topics": [
+        "Model deprecation",
+        "Sunsetting",
+        "Migration playbook"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A cloud provider notifies the enterprise that an older Claude model snapshot powering 14 internal production services will retire in 90 days. Several service owners are busy with unrelated roadmap features and have delayed testing replacement snapshots. Which lifecycle playbook ensures a zero-outage migration?",
+      "options": [
+        "Wait until Day 88, switch the global gateway alias blindly to the newest model family for all 14 services simultaneously, and fix broken JSON schemas live",
+        "Set an owner-tracked timeline, run shadow/golden-set evals, stage cutovers, and verify zero retired-ID traffic by Day 90",
+        "Clone the retired model weights onto local office GPUs using unofficial scrapers so service owners never need to update their prompts or evaluation suites",
+        "Send one generic email announcement on Day 1 and assume every engineering squad will independently finish upgrading ahead of the retirement cutoff"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Reliable model-deprecation management pairs an explicit owner-tracked calendar (90/60/30-day milestones), automated eval/shadow verification per service, staged cutovers, and telemetry confirming zero traffic to the retiring model ID.",
+      "missingCheck": "Never blindly alias-swap 14 services on Day 88—prompt adherence, latency, and JSON formatting can shift subtly between model snapshots.",
+      "optionRationales": [
+        "Incorrect: Last-minute blind alias switching risks simultaneous schema failures, latency regressions, and unexpected cost jumps across 14 services.",
+        "Correct: Owner tracking, golden-set/shadow validation, phased cutover gates, and zero-traffic verification guarantee a calm, zero-outage sunset.",
+        "Incorrect: Proprietary commercial Claude model weights cannot be scraped or self-hosted locally.",
+        "Incorrect: Passive broadcast emails fail without named accountability, telemetry checks, and firm escalation milestones."
+      ],
+      "keyPoints": [
+        "Owner-tracked milestones",
+        "Shadow & golden-set parity",
+        "Zero-traffic cutover check"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-69",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Stakeholder Communication and Lifecycle Management",
+      "topics": [
+        "PRR gate",
+        "Production readiness",
+        "SLO sign-off"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Following two painful AI launches lacking runbooks or on-call owners, the VP of Platform Architecture introduces a concise Production Readiness Review (PRR) gate required before any Claude workload accepts external customer traffic. Which compact bundle of PRR sign-off criteria best protects reliability without creating months of bureaucracy?",
+      "options": [
+        "A 200-page theoretical whitepaper predicting 5-year generative AI trends signed solely by external marketing consultants with no engineering review",
+        "Verbal confirmation from the project sponsor during a Friday demo call that sample screenshots looked clean and accurate on the presenter's laptop",
+        "Proof that the application runs exclusively on the most expensive model tier available so accuracy concerns never need evaluation datasets or alerts",
+        "Documented SLOs/error budgets, golden-set eval + guardrail pass, cost tags/caps, tested rollback/kill-switch drill, runbooks, and named on-call owner"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "A crisp, practical PRR gate verifies operational fundamentals before customer exposure: measurable SLOs, offline eval + guardrail thresholds, FinOps tagging/caps, verified kill-switch/rollback drill, concise runbooks, and clear on-call ownership.",
+      "missingCheck": "Keep PRR gates concrete, artifact-backed, and lightweight—focus on testable recovery and ownership rather than bloated slide decks.",
+      "optionRationales": [
+        "Incorrect: Theoretical whitepapers and marketing sign-offs provide zero operational readiness against real outages, leaks, or runaway bills.",
+        "Incorrect: Curated laptop demos hide edge cases, guardrail gaps, cost exposure, and operational failure modes.",
+        "Incorrect: Using the most expensive model does not eliminate the need for evals, guardrails, kill switches, or on-call runbooks.",
+        "Correct: This concise checklist covers reliability, quality, safety, FinOps, recovery drills, and clear operational accountability before launch."
+      ],
+      "keyPoints": [
+        "SLOs & eval gate pass",
+        "Tested rollback/kill switch",
+        "FinOps caps & on-call owner"
+      ]
+    },
+    {
+      "id": "CCAR-P-S08-70",
+      "cert": "CCAR-P",
+      "week": 3,
+      "day": 4,
+      "slot": "full_mock",
+      "setNumber": 8,
+      "difficulty": "advanced",
+      "domain": "Stakeholder Communication and Lifecycle Management",
+      "topics": [
+        "Decommissioning",
+        "Feature sunset",
+        "Audit archival"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An enterprise IT leader approves retiring a standalone legacy HR FAQ bot whose usage plunged after launching a unified company knowledge assistant. Simply deleting the container tomorrow would break pinned employee bookmarks and purge compliance logs prematurely. What graceful sunsetting sequence executes decommissioning cleanly?",
+      "options": [
+        "Terminate the Kubernetes namespace immediately without notice during Monday morning peak hours and tell confused employees to ask colleagues for the new link",
+        "Keep paying full duplicate vector-DB, GPU, and LLM standby bills for three more years just in case one employee reopens an old bookmark someday",
+        "Communicate sunset dates with migration redirects to the unified assistant, export/archive retention-bound audit logs, revoke API keys/IAM roles, then delete infra",
+        "Erase all historical audit logs immediately to save S3 storage pennies, leave old API keys active forever, and delete only the frontend banner"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Graceful decommissioning balances user transition, compliance, and security hygiene: advance comms + redirects, immutable archival of retention-bound logs, revoking keys/IAM/MCP grants, and full infra cleanup to eliminate zombie spend.",
+      "missingCheck": "Forgetting to revoke service credentials and archive required compliance logs is the most common post-sunset audit and security gap.",
+      "optionRationales": [
+        "Incorrect: Unannounced Monday takedowns disrupt employee workflows and break bookmarked links abruptly.",
+        "Incorrect: Keeping idle duplicate infrastructure alive indefinitely wastes cloud spend and expands unpatched attack surface.",
+        "Correct: Notice + redirects protect users, archival satisfies retention mandates, credential revocation closes attack surface, and infra deletion captures savings.",
+        "Incorrect: Premature log deletion breaches compliance retention, and active zombie API keys create lingering security risk."
+      ],
+      "keyPoints": [
+        "Sunset notice & redirects",
+        "Retention-bound log archive",
+        "Revoke keys & delete infra"
+      ]
+    }
+  ]
+}

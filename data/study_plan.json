@@ -1,0 +1,1622 @@
+{
+  "planName": "8-Week Full-Lecture + Mock Mastery Plan (4 Exams)",
+  "startDate": "2027-01-01",
+  "endDate": "2027-02-27",
+  "totalDays": 58,
+  "dailySplit": {
+    "learn": "40% — Morning Official Course Lectures & Docs",
+    "build": "30% — Afternoon Mini Hands-On & Study Mode",
+    "drill": "20% — Evening Timed Exam Practice (120m standard)",
+    "lock": "10% — Night Revision (Mistake Drill + Cheat Sheet)"
+  },
+  "certWindows": [
+    {
+      "cert": "CCAO-F",
+      "start": "2027-01-01",
+      "end": "2027-01-16",
+      "days": 16,
+      "label": "Weeks 1–3",
+      "targetExam": "2027-01-16",
+      "status": "booked",
+      "timeSlot": "15:45 - 18:00 IST (Check-in 15:15)"
+    },
+    {
+      "cert": "CCDV-F",
+      "start": "2027-01-17",
+      "end": "2027-01-30",
+      "days": 14,
+      "label": "Weeks 3–5",
+      "targetExam": "2027-01-30",
+      "status": "booked",
+      "timeSlot": "15:45 - 18:00 IST (Check-in 15:15)"
+    },
+    {
+      "cert": "CCAR-P",
+      "start": "2027-01-31",
+      "end": "2027-02-13",
+      "days": 14,
+      "label": "Weeks 5–7",
+      "targetExam": "2027-02-13",
+      "status": "booked",
+      "timeSlot": "15:45 - 18:00 IST (Check-in 15:15)"
+    },
+    {
+      "cert": "CCDV-P",
+      "start": "2027-02-14",
+      "end": "2027-02-27",
+      "days": 14,
+      "label": "Weeks 7–9",
+      "targetExam": "2027-02-27",
+      "status": "booked",
+      "timeSlot": "15:45 - 18:00 IST (Check-in 15:15)"
+    }
+  ],
+  "days": [
+    {
+      "dayNumber": 1,
+      "date": "2027-01-01",
+      "week": 1,
+      "cert": "CCAO-F",
+      "topicFocus": "Claude 101 & Output Evaluation Fundamentals",
+      "isExamDay": false,
+      "setHint": "set_01_morning_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Complete Claude 101 (academy.claude.com, ~2.5h) + CCAO-F D1: Output Evaluation & Quality Control."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Test 1 business summary prompt: ask Claude to quote exact source lines & flag any unsupported claims."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Morning Set 1 (Beginner, 15 Qs) in Study Mode and review every trap."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Review CCAO-F clue-word triggers in Night Cheat Sheet; log 3 hallucination checks."
+        }
+      }
+    },
+    {
+      "dayNumber": 2,
+      "date": "2027-01-02",
+      "week": 1,
+      "cert": "CCAO-F",
+      "topicFocus": "Hallucination Checks, Citations & Verification",
+      "isExamDay": false,
+      "setHint": "set_02_morning_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAO-F D1 deep dive: source grounding, bias/omission review, fact-checking high-stakes deliverables."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Take a sample policy doc and verify Claude's bullet output line-by-line against citations."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Morning Set 2 (Beginner, 15 Qs) in Study Mode; tag unsure items with U."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Run Mistake Drill on Day 1–2 wrong/unsure items (no new timed exam)."
+        }
+      }
+    },
+    {
+      "dayNumber": 3,
+      "date": "2027-01-03",
+      "week": 1,
+      "cert": "CCAO-F",
+      "topicFocus": "Workflow Design & Human-in-the-Loop Gates",
+      "isExamDay": false,
+      "setHint": "set_03_afternoon_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAO-F D2: Workflow Design & Integration — mapping business pipelines & HITL approval points."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Sketch a 4-step workflow (e.g., support triage or RFP review) marking what Claude drafts vs human signs off."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Afternoon Set 1 (Intermediate, 15 Qs) timed (25m) or Study Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Review D1+D2 accuracy on Dashboard; re-read Workflow Design traps."
+        }
+      }
+    },
+    {
+      "dayNumber": 4,
+      "date": "2027-01-04",
+      "week": 1,
+      "cert": "CCAO-F",
+      "topicFocus": "Responsible Use, PII Redaction & Governance",
+      "isExamDay": false,
+      "setHint": "set_04_afternoon_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAO-F D3: Responsible Use, Data Protection & Governance — anonymization, zero-training policies, compliance."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Take a dummy customer ticket containing fake PII and practice redacting before pasting into Claude."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Afternoon Set 2 (Intermediate, 15 Qs) timed (25m); flag tricky compliance items (F)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Run Mistake Drill on D3 governance misses; read Cheat Sheet PII trigger row."
+        }
+      }
+    },
+    {
+      "dayNumber": 5,
+      "date": "2027-01-05",
+      "week": 1,
+      "cert": "CCAO-F",
+      "topicFocus": "Task Definition, Prompting & Model Selection",
+      "isExamDay": false,
+      "setHint": "set_05_evening_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAO-F D4 & D5: structured prompting, task decomposition, Haiku 5.5 vs Sonnet 5.6 vs Opus 5.6 selection."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Run the same business classification task on fast vs balanced vs deep framing; note clarity differences."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Evening Set 1 (Advanced, 15 Qs) timed (25m) in Exam Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Sync Excel & Word; inspect Weak Topics tab for CCAO-F gaps."
+        }
+      }
+    },
+    {
+      "dayNumber": 6,
+      "date": "2027-01-06",
+      "week": 1,
+      "cert": "CCAO-F",
+      "topicFocus": "Projects, Knowledge Bases & Final Readiness",
+      "isExamDay": false,
+      "setHint": "set_06_evening_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAO-F D6: Configuration & Knowledge Management — Projects, custom instructions, memory hygiene, Connectors."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Design a mock Claude Project structure: system instructions, curated docs, and stale-doc refresh rule."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Evening Set 2 (Advanced, 15 Qs) timed (25m) in Exam Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Light review only: 1-Page Last-Night Rapid Review + all Flagged/Unsure items."
+        }
+      }
+    },
+    {
+      "cert": "CCAO-F",
+      "topicFocus": "CCAO-F Complete Lecture Deep-Dive & Lab Consolidation #1",
+      "isExamDay": false,
+      "setHint": "set_01_morning_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Complete remaining official CCAO-F Skilljar / academy.claude.com lecture modules & take notes."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Replicate 1 real workplace/technical example from today's lectures hands-on."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-attempt set 01 morning 1 in Exam Mode (25m standard) focusing on traps."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Update 1-line triggers & clear today's wrong/unsure pool in Mistake Drill."
+        }
+      },
+      "dayNumber": 7,
+      "date": "2027-01-07",
+      "week": 1
+    },
+    {
+      "cert": "CCAO-F",
+      "topicFocus": "CCAO-F Complete Lecture Deep-Dive & Lab Consolidation #2",
+      "isExamDay": false,
+      "setHint": "set_02_morning_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Complete remaining official CCAO-F Skilljar / academy.claude.com lecture modules & take notes."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Replicate 1 real workplace/technical example from today's lectures hands-on."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-attempt set 02 morning 2 in Exam Mode (25m standard) focusing on traps."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Update 1-line triggers & clear today's wrong/unsure pool in Mistake Drill."
+        }
+      },
+      "dayNumber": 8,
+      "date": "2027-01-08",
+      "week": 2
+    },
+    {
+      "cert": "CCAO-F",
+      "topicFocus": "CCAO-F Complete Lecture Deep-Dive & Lab Consolidation #3",
+      "isExamDay": false,
+      "setHint": "set_03_afternoon_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Complete remaining official CCAO-F Skilljar / academy.claude.com lecture modules & take notes."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Replicate 1 real workplace/technical example from today's lectures hands-on."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-attempt set 03 afternoon 1 in Exam Mode (25m standard) focusing on traps."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Update 1-line triggers & clear today's wrong/unsure pool in Mistake Drill."
+        }
+      },
+      "dayNumber": 9,
+      "date": "2027-01-09",
+      "week": 2
+    },
+    {
+      "cert": "CCAO-F",
+      "topicFocus": "CCAO-F Complete Lecture Deep-Dive & Lab Consolidation #4",
+      "isExamDay": false,
+      "setHint": "set_04_afternoon_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Complete remaining official CCAO-F Skilljar / academy.claude.com lecture modules & take notes."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Replicate 1 real workplace/technical example from today's lectures hands-on."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-attempt set 04 afternoon 2 in Exam Mode (25m standard) focusing on traps."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Update 1-line triggers & clear today's wrong/unsure pool in Mistake Drill."
+        }
+      },
+      "dayNumber": 10,
+      "date": "2027-01-10",
+      "week": 2
+    },
+    {
+      "cert": "CCAO-F",
+      "topicFocus": "CCAO-F Complete Lecture Deep-Dive & Lab Consolidation #5",
+      "isExamDay": false,
+      "setHint": "set_05_evening_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Complete remaining official CCAO-F Skilljar / academy.claude.com lecture modules & take notes."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Replicate 1 real workplace/technical example from today's lectures hands-on."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-attempt set 05 evening 1 in Exam Mode (25m standard) focusing on traps."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Update 1-line triggers & clear today's wrong/unsure pool in Mistake Drill."
+        }
+      },
+      "dayNumber": 11,
+      "date": "2027-01-11",
+      "week": 2
+    },
+    {
+      "cert": "CCAO-F",
+      "topicFocus": "CCAO-F Full-Length Mock #1 (120m Standard)",
+      "isExamDay": false,
+      "setHint": "set_07_full_mock",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Quick review of your weakest 2 CCAO-F domains in the Word Cheat Sheet before testing."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Simulate real Pearson VUE conditions: 120m active timer (no notes, no pauses)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Complete CCAO-F Full Mock #1 in Exam Mode; tag lucky guesses with U!"
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Log baseline scaled score & flag every unsure/wrong item."
+        }
+      },
+      "dayNumber": 12,
+      "date": "2027-01-12",
+      "week": 2
+    },
+    {
+      "cert": "CCAO-F",
+      "topicFocus": "CCAO-F Official Full Mock #2 — v1.1 Dec 2026 Focus (70 Qs)",
+      "isExamDay": false,
+      "setHint": "set_08_full_mock_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Re-watch official Skilljar / academy.claude.com lectures covering your lowest-scoring domains."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Write 1-line clue-word trigger notes for every trap missed in Mock #1."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Complete CCAO-F Official Full Mock #2 (70 unique Qs, 120m standard); tag lucky guesses with U!"
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Clear Mock #1 + Mock #2 wrong/unsure pool in Mistake Drill and sync Excel & Word."
+        }
+      },
+      "dayNumber": 13,
+      "date": "2027-01-13",
+      "week": 2
+    },
+    {
+      "cert": "CCAO-F",
+      "topicFocus": "CCAO-F Official Full Mock #3 — Capstone Exam-Hard (70 Qs)",
+      "isExamDay": false,
+      "setHint": "set_09_full_mock_3",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Light warm-up: review 1-Page Last-Night Rapid Review trigger rows only."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Practice pacing (~1.7m/Q for 70 Qs, ~2.0m/Q for 60 Qs; finish with 10m review buffer)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Complete CCAO-F Official Full Mock #3 (70 unique capstone Qs, 120m standard) targeting >= 800/1,000!"
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Deep-dive every missed/unsure Mock #3 item; verify all domains >= 72%."
+        }
+      },
+      "dayNumber": 14,
+      "date": "2027-01-14",
+      "week": 2
+    },
+    {
+      "cert": "CCAO-F",
+      "topicFocus": "CCAO-F Pre-Exam Calm Taper & Logistics",
+      "isExamDay": false,
+      "setHint": "set_05_evening_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Skim Word Cheat Sheet rapid-review triggers (zero heavy new lectures today)."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Run Pearson VUE system check, test desk lighting, ID ready & confirm 15:15 IST check-in."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Optional light untimed Mistake Drill (10–15 items only — stop early)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Rest well! Early sleep before tomorrow's 15:45 – 18:00 IST exam."
+        }
+      },
+      "dayNumber": 15,
+      "date": "2027-01-15",
+      "week": 3
+    },
+    {
+      "cert": "CCAO-F",
+      "topicFocus": "CCAO-F EXAM DAY — Sat Jan 16 (BOOKED)",
+      "isExamDay": true,
+      "setHint": "set_07_full_mock",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Morning calm skim of 1-Page Rapid Review triggers only (no cramming)."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Check-in at 15:15 IST (Pearson VUE NDA + tutorial = ~15m, active exam timer = 120m)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Sit CCAO-F official exam: 15:45 – 18:00 IST (135 min total seat time / 120 min active)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Record final scaled score in Excel tracker & take the evening off!"
+        }
+      },
+      "dayNumber": 16,
+      "date": "2027-01-16",
+      "week": 3
+    },
+    {
+      "dayNumber": 17,
+      "date": "2027-01-17",
+      "week": 3,
+      "cert": "CCDV-F",
+      "topicFocus": "Messages API, Streaming SSE & Error Handling",
+      "isExamDay": false,
+      "setHint": "set_01_morning_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-F D1: Messages API structure, user/assistant turns, SSE streaming events, 429/529 retry backoff."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Inspect or write a minimal Python/TS Messages API call handling stop_reason and exponential backoff."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Morning Set 1 (Beginner, 15 Qs) in Study Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Write 3 API error-handling rules in your notes (429 rate limit vs 529 overloaded vs invalid schema)."
+        }
+      }
+    },
+    {
+      "dayNumber": 18,
+      "date": "2027-01-18",
+      "week": 3,
+      "cert": "CCDV-F",
+      "topicFocus": "Prompt Caching, Batch API & Files/Vision",
+      "isExamDay": false,
+      "setHint": "set_02_morning_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-F D1 cont.: cache_control breakpoints, static-first prefix order, Message Batches (24h SLA), PDFs/vision."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Order a sample prompt template: system -> tools -> large static doc (cached) -> dynamic user turn."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Morning Set 2 (Beginner, 15 Qs) in Study Mode; tag guesses with U."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Mistake Drill on D1 questions; verify cache break-even rule in Cheat Sheet."
+        }
+      }
+    },
+    {
+      "dayNumber": 19,
+      "date": "2027-01-19",
+      "week": 3,
+      "cert": "CCDV-F",
+      "topicFocus": "Model Selection, Adaptive & Extended Thinking",
+      "isExamDay": false,
+      "setHint": "set_03_afternoon_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-F D4: Haiku 5.5 / Sonnet 5.6 / Opus 5.6 / Fable 5.2 pricing, latency & Adaptive Thinking effort dial."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Map 4 real tasks (router, PR review, deep architecture, scientific proof) to model ID + effort level."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Afternoon Set 1 (Intermediate, 15 Qs) timed (25m)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Review D4 model-tier traps; make sure you never default everything to Opus."
+        }
+      }
+    },
+    {
+      "dayNumber": 20,
+      "date": "2027-01-20",
+      "week": 3,
+      "cert": "CCDV-F",
+      "topicFocus": "Prompt & Context Engineering + Structured Outputs",
+      "isExamDay": false,
+      "setHint": "set_03_afternoon_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-F D3: strict JSON schemas, nullable fields, few-shot examples, Citations & long-context placement."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Draft a strict JSON schema for invoice extraction with nullable fields and validation error feedback."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Review all missed/unsure D3 items from Sets 1–3 in Study Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "1-Page Cheat Sheet: Structured Outputs + Citations triggers."
+        }
+      }
+    },
+    {
+      "dayNumber": 21,
+      "date": "2027-01-21",
+      "week": 3,
+      "cert": "CCDV-F",
+      "topicFocus": "Tools & Model Context Protocol (MCP) Basics",
+      "isExamDay": false,
+      "setHint": "set_04_afternoon_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Complete MCP course (~2.5h, academy.claude.com) + CCDV-F D6: stdio vs remote HTTP, tools/resources/prompts."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Design 1 crisp MCP tool spec (narrow description, typed input schema, structured isError response)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Afternoon Set 2 (Intermediate, 15 Qs) timed (25m)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Run Mistake Drill on MCP & tool-calling items; check Weak Topics tab."
+        }
+      }
+    },
+    {
+      "dayNumber": 22,
+      "date": "2027-01-22",
+      "week": 4,
+      "cert": "CCDV-F",
+      "topicFocus": "Agents, Workflows & Agent SDK Hooks",
+      "isExamDay": false,
+      "setHint": "set_05_evening_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-F D2: agentic loop control, stop_reason branching, subagents, Code Execution & PreToolUse hooks."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Sketch a Python/TS Agent SDK loop enforcing max_turns + a deterministic PreToolUse denylist hook."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Evening Set 1 (Advanced, 15 Qs) timed (25m) in Exam Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Compare prompt-only rules vs code-enforced hooks in your notes."
+        }
+      }
+    },
+    {
+      "dayNumber": 23,
+      "date": "2027-01-23",
+      "week": 4,
+      "cert": "CCDV-F",
+      "topicFocus": "Claude Code 101 & Developer Workflows",
+      "isExamDay": false,
+      "setHint": "set_05_evening_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Complete Claude Code 101 (~1.5h, academy.claude.com) + CCDV-F D7: CLAUDE.md, permissions, headless -p CI."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Create a sample CLAUDE.md with build/test commands, style rules, and allowed/denied tool permissions."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-drill D7 Claude Code items + any previously flagged CCDV-F questions."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Review Claude Code shortcuts & permission flags in Cheat Sheet."
+        }
+      }
+    },
+    {
+      "dayNumber": 24,
+      "date": "2027-01-24",
+      "week": 4,
+      "cert": "CCDV-F",
+      "topicFocus": "Evals, Testing, Debugging & Prompt Injection Defense",
+      "isExamDay": false,
+      "setHint": "set_06_evening_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-F D5 & D8: golden eval sets, assertions, LLM-as-a-judge basics, indirect injection & secrets hygiene."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Write 5 pass/fail eval test cases (including 1 prompt-injection input and 1 edge-case null output)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Evening Set 2 (Advanced, 15 Qs) timed (25m) in Exam Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Sync Excel & Word; inspect lowest 2 domains before full mock."
+        }
+      }
+    },
+    {
+      "cert": "CCDV-F",
+      "topicFocus": "CCDV-F Complete Lecture Deep-Dive & Lab Consolidation #1",
+      "isExamDay": false,
+      "setHint": "set_01_morning_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Complete remaining official CCDV-F Skilljar / academy.claude.com lecture modules & take notes."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Replicate 1 real workplace/technical example from today's lectures hands-on."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-attempt set 01 morning 1 in Exam Mode (25m standard) focusing on traps."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Update 1-line triggers & clear today's wrong/unsure pool in Mistake Drill."
+        }
+      },
+      "dayNumber": 25,
+      "date": "2027-01-25",
+      "week": 4
+    },
+    {
+      "cert": "CCDV-F",
+      "topicFocus": "CCDV-F Full-Length Mock #1 (120m Standard)",
+      "isExamDay": false,
+      "setHint": "set_07_full_mock",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Quick review of your weakest 2 CCDV-F domains in the Word Cheat Sheet before testing."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Simulate real Pearson VUE conditions: 120m active timer (no notes, no pauses)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Complete CCDV-F Full Mock #1 in Exam Mode; tag lucky guesses with U!"
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Log baseline scaled score & flag every unsure/wrong item."
+        }
+      },
+      "dayNumber": 26,
+      "date": "2027-01-26",
+      "week": 4
+    },
+    {
+      "cert": "CCDV-F",
+      "topicFocus": "CCDV-F Official Full Mock #2 — v1.1 Dec 2026 Focus (70 Qs)",
+      "isExamDay": false,
+      "setHint": "set_08_full_mock_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Re-watch official Skilljar / academy.claude.com lectures covering your lowest-scoring domains."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Write 1-line clue-word trigger notes for every trap missed in Mock #1."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Complete CCDV-F Official Full Mock #2 (70 unique Qs, 120m standard); tag lucky guesses with U!"
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Clear Mock #1 + Mock #2 wrong/unsure pool in Mistake Drill and sync Excel & Word."
+        }
+      },
+      "dayNumber": 27,
+      "date": "2027-01-27",
+      "week": 4
+    },
+    {
+      "cert": "CCDV-F",
+      "topicFocus": "CCDV-F Official Full Mock #3 — Capstone Exam-Hard (70 Qs)",
+      "isExamDay": false,
+      "setHint": "set_09_full_mock_3",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Light warm-up: review 1-Page Last-Night Rapid Review trigger rows only."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Practice pacing (~1.7m/Q for 70 Qs, ~2.0m/Q for 60 Qs; finish with 10m review buffer)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Complete CCDV-F Official Full Mock #3 (70 unique capstone Qs, 120m standard) targeting >= 800/1,000!"
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Deep-dive every missed/unsure Mock #3 item; verify all domains >= 72%."
+        }
+      },
+      "dayNumber": 28,
+      "date": "2027-01-28",
+      "week": 4
+    },
+    {
+      "cert": "CCDV-F",
+      "topicFocus": "CCDV-F Pre-Exam Calm Taper & Logistics",
+      "isExamDay": false,
+      "setHint": "set_05_evening_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Skim Word Cheat Sheet rapid-review triggers (zero heavy new lectures today)."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Run Pearson VUE system check, test desk lighting, ID ready & confirm 15:15 IST check-in."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Optional light untimed Mistake Drill (10–15 items only — stop early)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Rest well! Early sleep before tomorrow's 15:45 – 18:00 IST exam."
+        }
+      },
+      "dayNumber": 29,
+      "date": "2027-01-29",
+      "week": 5
+    },
+    {
+      "cert": "CCDV-F",
+      "topicFocus": "CCDV-F Target Exam — Sat Jan 30 (Target Slot — Book at >= 800)",
+      "isExamDay": true,
+      "setHint": "set_07_full_mock",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Morning calm skim of 1-Page Rapid Review triggers only (no cramming)."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Check-in at 15:15 IST (Pearson VUE NDA + tutorial = ~15m, active exam timer = 120m)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Sit CCDV-F official exam: 15:45 – 18:00 IST (135 min total seat time / 120 min active)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Record final scaled score in Excel tracker & take the evening off!"
+        }
+      },
+      "dayNumber": 30,
+      "date": "2027-01-30",
+      "week": 5
+    },
+    {
+      "dayNumber": 31,
+      "date": "2027-01-31",
+      "week": 5,
+      "cert": "CCAR-P",
+      "topicFocus": "Enterprise Direct API vs Multi-Cloud Overview",
+      "isExamDay": false,
+      "setHint": "set_01_morning_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAR-P D1 Integration: Direct API vs Amazon Bedrock vs Vertex AI vs Microsoft Foundry (auth, SLAs, parity)."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Build a 1-page decision check: EDP/MACC commits, IAM/Entra auth, region residency & feature lag."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Morning Set 1 (Beginner, 15 Qs) in Study Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Memorize Cloud Guardrails mapping: Bedrock Guardrails | Model Armor | Azure Content Safety."
+        }
+      }
+    },
+    {
+      "dayNumber": 32,
+      "date": "2027-02-01",
+      "week": 5,
+      "cert": "CCAR-P",
+      "topicFocus": "Bedrock, Vertex AI & Microsoft Foundry Deep Dive",
+      "isExamDay": false,
+      "setHint": "set_01_morning_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAR-P D1 cont.: PrivateLink, KMS, CMEK, VPC-SC, cross-region inference profiles, HIPAA BAA/FedRAMP."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Pick 1 regulated client scenario (bank/hospital) and justify cloud door + auth + data-boundary choice."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-drill D1 multi-cloud items in Study Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Review Cloud Deployment Matrix in Word Cheat Sheet."
+        }
+      }
+    },
+    {
+      "dayNumber": 33,
+      "date": "2027-02-02",
+      "week": 5,
+      "cert": "CCAR-P",
+      "topicFocus": "Enterprise RAG & Citations Architecture",
+      "isExamDay": false,
+      "setHint": "set_02_morning_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAR-P D1 cont.: layout-aware chunking, hybrid BM25+vector search, reranking, metadata pre-filters, Citations."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Diagram an enterprise RAG ingestion + retrieval flow with ACL security trimming BEFORE generation."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Morning Set 2 (Beginner, 15 Qs) in Study Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Mistake Drill on D1 integration & RAG grounding misses."
+        }
+      }
+    },
+    {
+      "dayNumber": 34,
+      "date": "2027-02-03",
+      "week": 5,
+      "cert": "CCAR-P",
+      "topicFocus": "Workflow vs Multi-Agent Solution Design",
+      "isExamDay": false,
+      "setHint": "set_03_afternoon_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAR-P D2 Solution Design: deterministic workflows vs routing vs orchestrator-workers vs evaluator-optimizer."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Compare 2 options for an insurance claims app: simple pipeline vs autonomous multi-agent (cost/risk)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Afternoon Set 1 (Intermediate, 15 Qs) timed (25m)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Note when NOT to build an agent (predictable steps, high-compliance auditability)."
+        }
+      }
+    },
+    {
+      "dayNumber": 35,
+      "date": "2027-02-04",
+      "week": 5,
+      "cert": "CCAR-P",
+      "topicFocus": "Durable Architecture & Multi-Tenant Isolation",
+      "isExamDay": false,
+      "setHint": "set_03_afternoon_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAR-P D2 cont.: durable execution, idempotency keys, noisy-neighbor quotas, graceful degradation."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Identify 3 single points of failure in a multi-tenant Claude gateway and design fallback controls."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-drill D2 solution design questions & review flagged items."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Review ADRs + architectural trade-off wording in Cheat Sheet."
+        }
+      }
+    },
+    {
+      "dayNumber": 36,
+      "date": "2027-02-05",
+      "week": 6,
+      "cert": "CCAR-P",
+      "topicFocus": "Evaluation Strategy & RAG Triad Diagnostics",
+      "isExamDay": false,
+      "setHint": "set_04_afternoon_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAR-P D3 Evaluation: golden datasets, separating retrieval recall vs generation faithfulness, pass^k."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Write a diagnostic decision tree: when low accuracy means chunking failure vs prompt vs model tier."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Afternoon Set 2 (Intermediate, 15 Qs) timed (25m)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Mistake Drill on D3 eval metrics & A/B testing traps."
+        }
+      }
+    },
+    {
+      "dayNumber": 37,
+      "date": "2027-02-06",
+      "week": 6,
+      "cert": "CCAR-P",
+      "topicFocus": "A/B Testing, Cohen's Kappa & CI Regression Gates",
+      "isExamDay": false,
+      "setHint": "set_04_afternoon_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAR-P D3 cont.: offline vs online evals, human-label calibration, Pareto cost/latency/quality evals."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Define 3 release-gate thresholds (faithfulness, p95 latency, cost/request) before promoting a prompt v2."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-drill D3 items + any unsure guesses from Weeks 5."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Sync Excel & Word; inspect CCAR-P Weak Topics tab."
+        }
+      }
+    },
+    {
+      "dayNumber": 38,
+      "date": "2027-02-07",
+      "week": 6,
+      "cert": "CCAR-P",
+      "topicFocus": "Governance, Privacy, GDPR, HIPAA & EU AI Act",
+      "isExamDay": false,
+      "setHint": "set_05_evening_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAR-P D4 Governance: data minimization, DPAs, retention, EU AI Act risk tiers, NIST AI RMF mapping."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Audit a sample AI feature against GDPR deletion, zero-training terms, and PII redaction gates."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Evening Set 1 (Advanced, 15 Qs) timed (25m) in Exam Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Review regulatory trigger phrases in Cheat Sheet."
+        }
+      }
+    },
+    {
+      "dayNumber": 39,
+      "date": "2027-02-08",
+      "week": 6,
+      "cert": "CCAR-P",
+      "topicFocus": "HITL Gates, Threat Modeling & Guardrails",
+      "isExamDay": false,
+      "setHint": "set_05_evening_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCAR-P D4 cont.: parameter-signed human approvals, indirect prompt injection, markdown exfiltration/CSP."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Design a tiered approval policy: read-only auto -> low-risk logged -> money/legal human-signed."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-drill D4 safety & governance misses in Study Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Mistake Drill on D4 items; verify deterministic-control instinct."
+        }
+      }
+    },
+    {
+      "cert": "CCAR-P",
+      "topicFocus": "CCAR-P Full-Length Mock #1 (120m Standard)",
+      "isExamDay": false,
+      "setHint": "set_07_full_mock",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Quick review of your weakest 2 CCAR-P domains in the Word Cheat Sheet before testing."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Simulate real Pearson VUE conditions: 120m active timer (no notes, no pauses)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Complete CCAR-P Full Mock #1 in Exam Mode; tag lucky guesses with U!"
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Log baseline scaled score & flag every unsure/wrong item."
+        }
+      },
+      "dayNumber": 40,
+      "date": "2027-02-09",
+      "week": 6
+    },
+    {
+      "cert": "CCAR-P",
+      "topicFocus": "CCAR-P Official Full Mock #2 — v1.1 Dec 2026 Focus (70 Qs)",
+      "isExamDay": false,
+      "setHint": "set_08_full_mock_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Re-watch official Skilljar / academy.claude.com lectures covering your lowest-scoring domains."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Write 1-line clue-word trigger notes for every trap missed in Mock #1."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Complete CCAR-P Official Full Mock #2 (70 unique Qs, 120m standard); tag lucky guesses with U!"
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Clear Mock #1 + Mock #2 wrong/unsure pool in Mistake Drill and sync Excel & Word."
+        }
+      },
+      "dayNumber": 41,
+      "date": "2027-02-10",
+      "week": 6
+    },
+    {
+      "cert": "CCAR-P",
+      "topicFocus": "CCAR-P Official Full Mock #3 — Capstone Exam-Hard (70 Qs)",
+      "isExamDay": false,
+      "setHint": "set_09_full_mock_3",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Light warm-up: review 1-Page Last-Night Rapid Review trigger rows only."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Practice pacing (~1.7m/Q for 70 Qs, ~2.0m/Q for 60 Qs; finish with 10m review buffer)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Complete CCAR-P Official Full Mock #3 (70 unique capstone Qs, 120m standard) targeting >= 800/1,000!"
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Deep-dive every missed/unsure Mock #3 item; verify all domains >= 72%."
+        }
+      },
+      "dayNumber": 42,
+      "date": "2027-02-11",
+      "week": 6
+    },
+    {
+      "cert": "CCAR-P",
+      "topicFocus": "CCAR-P Pre-Exam Calm Taper & Logistics",
+      "isExamDay": false,
+      "setHint": "set_05_evening_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Skim Word Cheat Sheet rapid-review triggers (zero heavy new lectures today)."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Run Pearson VUE system check, test desk lighting, ID ready & confirm 15:15 IST check-in."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Optional light untimed Mistake Drill (10–15 items only — stop early)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Rest well! Early sleep before tomorrow's 15:45 – 18:00 IST exam."
+        }
+      },
+      "dayNumber": 43,
+      "date": "2027-02-12",
+      "week": 7
+    },
+    {
+      "cert": "CCAR-P",
+      "topicFocus": "CCAR-P EXAM DAY — Sat Feb 13 (BOOKED)",
+      "isExamDay": true,
+      "setHint": "set_07_full_mock",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Morning calm skim of 1-Page Rapid Review triggers only (no cramming)."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Check-in at 15:15 IST (Pearson VUE NDA + tutorial = ~15m, active exam timer = 120m)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Sit CCAR-P official exam: 15:45 – 18:00 IST (135 min total seat time / 120 min active)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Record final scaled score in Excel tracker & take the evening off!"
+        }
+      },
+      "dayNumber": 44,
+      "date": "2027-02-13",
+      "week": 7
+    },
+    {
+      "dayNumber": 45,
+      "date": "2027-02-14",
+      "week": 7,
+      "cert": "CCDV-P",
+      "topicFocus": "Production Reliability, Backoff, Jitter & Failover",
+      "isExamDay": false,
+      "setHint": "set_01_morning_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-P D1: circuit breakers, exponential backoff + jitter, multi-region failover (Bedrock/Vertex/Foundry)."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Trace a retry storm during a 529 outage and design jitter + concurrency limit + fallback policy."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Morning Set 1 (Beginner, 15 Qs) in Study Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Review retryable (429/529/5xx) vs non-retryable (400/401/403) codes."
+        }
+      }
+    },
+    {
+      "dayNumber": 46,
+      "date": "2027-02-15",
+      "week": 7,
+      "cert": "CCDV-P",
+      "topicFocus": "Production MCP Hardening & RAG Freshness",
+      "isExamDay": false,
+      "setHint": "set_01_morning_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-P D1 cont.: MCP auth/OAuth, timeouts, schema versioning, rate limits, incremental RAG re-indexing."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Add a timeout, schema version field & stale-index alert rule to a sample MCP/RAG spec."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-drill D1 production integration misses."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Mistake Drill on D1 items; read Cheat Sheet D1 trigger."
+        }
+      }
+    },
+    {
+      "dayNumber": 47,
+      "date": "2027-02-16",
+      "week": 7,
+      "cert": "CCDV-P",
+      "topicFocus": "Durable Execution, Sagas & State Management",
+      "isExamDay": false,
+      "setHint": "set_02_morning_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-P D2: workflow checkpoints, saga compensation steps, idempotency keys, dead-letter queues."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Trace a multi-step booking agent crashing after step 2: write the exact rollback/resume contract."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Morning Set 2 (Beginner, 15 Qs) in Study Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Verify why idempotency keys prevent duplicate side effects on retries."
+        }
+      }
+    },
+    {
+      "dayNumber": 48,
+      "date": "2027-02-17",
+      "week": 7,
+      "cert": "CCDV-P",
+      "topicFocus": "Advanced Memory Tiers & Subagent Isolation",
+      "isExamDay": false,
+      "setHint": "set_02_morning_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-P D2 cont.: ephemeral vs working vs long-term memory, compaction policies, isolated subagent scopes."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Map what stays in working context vs persisted store vs evicted tool output for a long-running agent."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-drill D2 agent architecture questions & flagged items."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Sync Excel & Word; inspect CCDV-P domain progress."
+        }
+      }
+    },
+    {
+      "dayNumber": 49,
+      "date": "2027-02-18",
+      "week": 7,
+      "cert": "CCDV-P",
+      "topicFocus": "OpenTelemetry Tracing & Production Monitoring",
+      "isExamDay": false,
+      "setHint": "set_03_afternoon_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-P D3: OTel spans for model/tool calls, TTFT, TPOT, cache hit-rate, token dashboards & trace redaction."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "List 5 span attributes to log per Claude call WITHOUT logging raw customer PII/secrets."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Afternoon Set 1 (Intermediate, 15 Qs) timed (25m)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Check SLO alert thresholds: separate latency, error-rate, cost & quality alerts."
+        }
+      }
+    },
+    {
+      "dayNumber": 50,
+      "date": "2027-02-19",
+      "week": 8,
+      "cert": "CCDV-P",
+      "topicFocus": "Evaluation Engineering & LLM-as-a-Judge Bias",
+      "isExamDay": false,
+      "setHint": "set_04_afternoon_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-P D4: golden regression suites, continuous online judge evals, position/verbosity bias mitigation."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Spot why a naive pairwise LLM judge picks longer answers and add position swapping + rubric anchors."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Afternoon Set 2 (Intermediate, 15 Qs) timed (25m)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Mistake Drill on D3 + D4 misses; review calibration vs human labels."
+        }
+      }
+    },
+    {
+      "dayNumber": 51,
+      "date": "2027-02-20",
+      "week": 8,
+      "cert": "CCDV-P",
+      "topicFocus": "Runtime Guardrails & PreToolUse/PostToolUse Hooks",
+      "isExamDay": false,
+      "setHint": "set_05_evening_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-P D5: deterministic hooks, schema enforcement middleware, egress controls, least-privilege IAM."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Write pseudo-rules for a PreToolUse hook blocking destructive SQL/shell args & external URL exfiltration."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Evening Set 1 (Advanced, 15 Qs) timed (25m) in Exam Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Remember the CCDV-P golden rule: hard technical enforcement > prompt guidance."
+        }
+      }
+    },
+    {
+      "dayNumber": 52,
+      "date": "2027-02-21",
+      "week": 8,
+      "cert": "CCDV-P",
+      "topicFocus": "Threat Defense, Red-Teaming & Secrets Isolation",
+      "isExamDay": false,
+      "setHint": "set_05_evening_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-P D5 cont.: indirect prompt injection, tool poisoning, short-lived OAuth tokens, immutable audit logs."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Walk through a malicious PDF injecting instructions into a RAG tool and list 3 defense-in-depth layers."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Re-drill D5 security questions in Study Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Mistake Drill on security & guardrail traps."
+        }
+      }
+    },
+    {
+      "dayNumber": 53,
+      "date": "2027-02-22",
+      "week": 8,
+      "cert": "CCDV-P",
+      "topicFocus": "Advanced Debugging & Incident Response Loops",
+      "isExamDay": false,
+      "setHint": "set_06_evening_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "CCDV-P D6: diagnosing silent quality drift from traces, feature-flag rollback, kill switches, post-mortems."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Read a hypothetical latency+cost spike symptom and list 4 ordered triage checks before rolling back."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Run Evening Set 2 (Advanced, 15 Qs) timed (25m) in Exam Mode."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Document 1 incident checklist: Contain (kill switch) -> Triage -> Fix -> Add eval regression test."
+        }
+      }
+    },
+    {
+      "cert": "CCDV-P",
+      "topicFocus": "CCDV-P Full-Length Mock #1 (120m Standard)",
+      "isExamDay": false,
+      "setHint": "set_07_full_mock",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Quick review of your weakest 2 CCDV-P domains in the Word Cheat Sheet before testing."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Simulate real Pearson VUE conditions: 120m active timer (no notes, no pauses)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Complete CCDV-P Full Mock #1 in Exam Mode; tag lucky guesses with U!"
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Log baseline scaled score & flag every unsure/wrong item."
+        }
+      },
+      "dayNumber": 54,
+      "date": "2027-02-23",
+      "week": 8
+    },
+    {
+      "cert": "CCDV-P",
+      "topicFocus": "CCDV-P Official Full Mock #2 — v1.1 Dec 2026 Focus (70 Qs)",
+      "isExamDay": false,
+      "setHint": "set_08_full_mock_2",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Re-watch official Skilljar / academy.claude.com lectures covering your lowest-scoring domains."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Write 1-line clue-word trigger notes for every trap missed in Mock #1."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Complete CCDV-P Official Full Mock #2 (70 unique Qs, 120m standard); tag lucky guesses with U!"
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Clear Mock #1 + Mock #2 wrong/unsure pool in Mistake Drill and sync Excel & Word."
+        }
+      },
+      "dayNumber": 55,
+      "date": "2027-02-24",
+      "week": 8
+    },
+    {
+      "cert": "CCDV-P",
+      "topicFocus": "CCDV-P Official Full Mock #3 — Capstone Exam-Hard (70 Qs)",
+      "isExamDay": false,
+      "setHint": "set_09_full_mock_3",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Light warm-up: review 1-Page Last-Night Rapid Review trigger rows only."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Practice pacing (~1.7m/Q for 70 Qs, ~2.0m/Q for 60 Qs; finish with 10m review buffer)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Complete CCDV-P Official Full Mock #3 (70 unique capstone Qs, 120m standard) targeting >= 800/1,000!"
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Deep-dive every missed/unsure Mock #3 item; verify all domains >= 72%."
+        }
+      },
+      "dayNumber": 56,
+      "date": "2027-02-25",
+      "week": 8
+    },
+    {
+      "cert": "CCDV-P",
+      "topicFocus": "CCDV-P Pre-Exam Calm Taper & Logistics",
+      "isExamDay": false,
+      "setHint": "set_05_evening_1",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Skim Word Cheat Sheet rapid-review triggers (zero heavy new lectures today)."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Run Pearson VUE system check, test desk lighting, ID ready & confirm 15:15 IST check-in."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Optional light untimed Mistake Drill (10–15 items only — stop early)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Rest well! Early sleep before tomorrow's 15:45 – 18:00 IST exam."
+        }
+      },
+      "dayNumber": 57,
+      "date": "2027-02-26",
+      "week": 9
+    },
+    {
+      "cert": "CCDV-P",
+      "topicFocus": "CCDV-P EXAM DAY — Sat Feb 27 (BOOKED)",
+      "isExamDay": true,
+      "setHint": "set_07_full_mock",
+      "phases": {
+        "learn": {
+          "label": "Learn (40%)",
+          "task": "Morning calm skim of 1-Page Rapid Review triggers only (no cramming)."
+        },
+        "build": {
+          "label": "Build (30%)",
+          "task": "Check-in at 15:15 IST (Pearson VUE NDA + tutorial = ~15m, active exam timer = 120m)."
+        },
+        "drill": {
+          "label": "Drill (20%)",
+          "task": "Sit CCDV-P official exam: 15:45 – 18:00 IST (135 min total seat time / 120 min active)."
+        },
+        "lock": {
+          "label": "Lock (10%)",
+          "task": "Record final scaled score in Excel tracker & take the evening off!"
+        }
+      },
+      "dayNumber": 58,
+      "date": "2027-02-27",
+      "week": 9
+    }
+  ]
+}

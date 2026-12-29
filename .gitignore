@@ -1,0 +1,19 @@
+# Python / venv
+.venv/
+__pycache__/
+*.py[cod]
+*.tmp
+
+# Secrets & personal progress
+.env
+data/progress.json
+data/backups/
+data/archive/
+
+# Personal generated email digests
+output/last_daily_progress_email.html
+output/last_daily_progress_email.txt
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

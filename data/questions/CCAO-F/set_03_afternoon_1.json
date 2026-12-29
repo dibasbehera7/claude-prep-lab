@@ -1,0 +1,641 @@
+{
+  "cert": "CCAO-F",
+  "setNumber": 3,
+  "title": "Applied Scenarios: Day 1 Afternoon",
+  "slot": "afternoon",
+  "day": 1,
+  "difficulty": "intermediate",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCAO-F-S03-01",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Evaluation rubric",
+        "Spot-checking",
+        "Quality benchmarking"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A compliance operations manager plans to adopt Claude to pre-screen quarterly supplier ESG questionnaires for missing disclosures. Before approving weekly use across 120 suppliers, how should the manager verify that Claude's screening quality meets internal audit standards?",
+      "options": [
+        "Review only the three shortest supplier questionnaires by hand, then approve all remaining 117 summaries if spelling looks clean.",
+        "Switch directly to full weekly production while waiting to see whether any external regulators submit audit complaints next year.",
+        "Ask Claude to inspect its own completed table for five questionnaires and confirm that every missing disclosure was caught properly.",
+        "Compare Claude's results against a past quarter's expert-reviewed sample using an agreed rubric covering accuracy and false negatives."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Evaluating an AI workflow requires testing outputs against a gold-standard human-reviewed sample (including tricky edge cases) using a written rubric that tracks false negatives, false positives, and completeness.",
+      "missingCheck": "Trap: Using self-review or tiny trivial samples instead of benchmarking against verified human judgments on a representative historical set.",
+      "optionRationales": [
+        "Incorrect: Checking only short questionnaires skips complex suppliers where omissions and dense disclosures typically hide.",
+        "Incorrect: Discovering screening failures through regulatory complaints creates severe compliance and reputational harm.",
+        "Incorrect: Self-review by the same model misses systematic blind spots and does not substitute for human-verified audit benchmarks.",
+        "Correct: Benchmarking against an expert-reviewed sample with clear rubric criteria quantifies real accuracy and missed-disclosure rates."
+      ],
+      "keyPoints": [
+        "gold-standard sample",
+        "evaluation rubric",
+        "false negatives",
+        "audit readiness"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-02",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Data interpretation",
+        "Correlation vs causation",
+        "Executive decks"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A consumer-goods brand analyst uploads monthly survey ratings alongside regional coupon redemptions and asks Claude for key takeaways. Claude writes: 'Higher coupon availability caused brand loyalty scores to jump 9 points in March.' Looking at the spreadsheet, March also included a major TV campaign. What is the key quality flaw?",
+      "options": [
+        "The output fails to put the loyalty figure in bold text inside the final summary bullet for quick executive scanning.",
+        "The output lists March loyalty scores before coupon redemption totals instead of sorting both metrics alphabetically by name.",
+        "The output confuses correlation with causation by attributing a combined lift solely to coupons while ignoring the TV campaign.",
+        "The output omits the exact name of the advertising agency hired to produce the regional March television campaign spots."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "When evaluating AI-generated analytics commentary, watch for unwarranted causal claims. Overlapping events like a TV campaign can confound correlations, so summaries should use careful associative wording unless causation is proven.",
+      "missingCheck": "Trap: Accepting confident causal phrasing ('caused') from observational tables that contain major confounding variables.",
+      "optionRationales": [
+        "Incorrect: Bold text changes presentation emphasis without correcting a misleading analytical claim.",
+        "Incorrect: Alphabetical sorting has no bearing on analytical validity or causal reasoning.",
+        "Correct: Attributing the entire March jump to coupons ignores the concurrent TV campaign and misstates correlation as causation.",
+        "Incorrect: The agency's name is unrelated to whether coupons alone caused the observed March loyalty jump."
+      ],
+      "keyPoints": [
+        "correlation vs causation",
+        "confounding variable",
+        "analytics review",
+        "overstatement"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-03",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Cross-document discrepancy",
+        "Verification",
+        "Source attribution"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A mergers-and-acquisitions associate uploads two conflicting documents—a board memo quoting 2026 projected EBITDA of $14.2M and a draft lender deck quoting $12.8M—and asks Claude for a single investor teaser. Claude silently picks $14.2M. Which two evaluation actions should the associate take? (Select two.)",
+      "options": [
+        "Delete the lender deck from the folder entirely so future investor materials show consistent $14.2M projections without conflict.",
+        "Update the prompt to require Claude to surface conflicting numbers side by side with exact document citations instead of choosing one.",
+        "Round both EBITDA figures to $13M inside the teaser so neither source appears noticeably different to prospective equity buyers.",
+        "Accept $14.2M automatically because the larger projection always signals stronger confidence from the target company's leadership.",
+        "Flag the unexplained $1.4M discrepancy back to the finance lead to confirm which figure is authoritative before finalizing the teaser."
+      ],
+      "correctIndices": [
+        1,
+        4
+      ],
+      "concept": "Silent tie-breaking hides material discrepancies. Reviewers should instruct Claude to surface conflicting figures explicitly with citations and escalate the reconciliation to the authoritative finance owner.",
+      "missingCheck": "Trap: Letting an AI silently choose one number from conflicting source documents instead of flagging the gap for human reconciliation.",
+      "optionRationales": [
+        "Incorrect: Deleting the conflicting deck destroys an audit trail and hides a material valuation discrepancy.",
+        "Correct: Explicit instructions to report conflicts side by side with source citations prevent silent reconciliation errors.",
+        "Incorrect: Averaging or rounding conflicting figures fabricates a projection backed by neither document.",
+        "Incorrect: Selecting the higher projection introduces optimistic bias and creates serious investor-disclosure risk.",
+        "Correct: Escalating the $1.4M variance ensures an authoritative finance owner confirms the true projection before external circulation."
+      ],
+      "keyPoints": [
+        "conflicting sources",
+        "no silent tie-break",
+        "escalate variance",
+        "side-by-side citation"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-04",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Approval gates",
+        "Sequential handoff",
+        "Regulatory comms"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A pharmaceutical commercial team uses Claude to draft regional conference invitations, doctor FAQ sheets, and webinar promo copy. Every external asset must pass medical-legal-regulatory (MLR) review before release. Where should human approval checkpoints sit in this workflow?",
+      "options": [
+        "Both after fact extraction from approved label documents and again as a mandatory MLR sign-off before any external publication.",
+        "Only inside the marketing writer's initial prompt, asking Claude to review itself as a simulated regulatory attorney before exporting.",
+        "Only if an external physician complains about a claim, minimizing review bottlenecks for low-attendance regional webinars.",
+        "Only after the webinar concludes, so teams can gather attendee questions and correct any inaccurate claims in next quarter's recap."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Regulated industries pair early factual checkpoints (verifying source extraction before drafting) with formal pre-publication gates (MLR sign-off). Automated self-review never replaces accountable regulatory approval.",
+      "missingCheck": "Trap: Substituting a simulated 'regulatory attorney' persona inside Claude for real medical-legal-regulatory sign-off.",
+      "optionRationales": [
+        "Correct: Early source validation plus mandatory pre-release MLR sign-off prevents errors from propagating and ensures compliance.",
+        "Incorrect: A role-played attorney persona cannot fulfill statutory MLR approval obligations.",
+        "Incorrect: Complaint-driven review creates severe regulatory exposure and patient-safety risk.",
+        "Incorrect: Reviewing after publication leaves unapproved or inaccurate claims live during the event itself."
+      ],
+      "keyPoints": [
+        "MLR sign-off",
+        "two-stage gate",
+        "regulated workflow",
+        "pre-publication review"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-05",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Connectors",
+        "Read vs write permissions",
+        "MCP safety"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A revenue operations manager wants Claude connected to the company CRM via an approved Connector so account executives can quickly summarize deal history before calls. Which permission posture best balances productivity with operational safety during initial rollout?",
+      "options": [
+        "Grant read-only access scoped to each rep's authorized accounts, keeping CRM edits and stage changes manual under rep control.",
+        "Share one administrator login across every sales rep inside the Connector setup so managers avoid configuring individual roles.",
+        "Grant full workspace-wide edit and delete permissions immediately so Claude can close stalled opportunities automatically overnight.",
+        "Disable user authentication checks on the CRM Connector so account executives can inspect records rapidly on mobile browsers."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Start Connectors with least-privilege, read-only scopes matching each user's existing permissions. Restricting write or delete actions prevents accidental bulk updates or unauthorized stage changes while still delivering fast deal summaries.",
+      "missingCheck": "Trap: Granting broad write/delete rights or shared admin logins when the actual workflow only needs read-only pre-call summaries.",
+      "optionRationales": [
+        "Correct: Read-only, role-scoped access delivers pre-call context cleanly while keeping irreversible CRM edits under human control.",
+        "Incorrect: Shared admin logins break individual access boundaries and destroy audit accountability.",
+        "Incorrect: Auto-closing opportunities risks losing active revenue deals and corrupting forecast reporting.",
+        "Incorrect: Disabling authentication exposes sensitive customer and pipeline data broadly."
+      ],
+      "keyPoints": [
+        "read-only Connector",
+        "least privilege",
+        "MCP safety",
+        "role-scoped access"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-06",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Workflow metrics",
+        "Process redesign",
+        "ROI tracking"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A consulting firm's PMO tracks whether introducing Claude into weekly client status reporting truly improves delivery quality rather than just generating text faster. Which two metrics give the clearest balanced view of workflow success? (Select two.)",
+      "options": [
+        "Number of separate browser tabs each consultant keeps open while drafting client slides inside the Claude workspace window.",
+        "Rate of factual corrections or missed-risk escalations caught during partner review before reports reach client sponsors.",
+        "Total word count generated per consultant per week, rewarding longer status reports even when executives skim past extra pages.",
+        "Count of enthusiastic adjectives inside each weekly executive summary measured automatically at Friday submission close.",
+        "Time saved from raw note capture through partner-approved report delivery, including all human editing and fact-checking time."
+      ],
+      "correctIndices": [
+        1,
+        4
+      ],
+      "concept": "Good AI workflow KPIs pair true end-to-end cycle time (drafting plus review/rework) with output quality (factual error rate and missed risks), ensuring speed does not come at the expense of reliability.",
+      "missingCheck": "Trap: Measuring raw output volume (words generated or draft speed alone) while ignoring rework time and error rates during review.",
+      "optionRationales": [
+        "Incorrect: Open tab counts measure browser clutter, not workflow quality or delivery outcomes.",
+        "Correct: Tracking review corrections and missed escalations verifies that speed gains preserve or improve accuracy.",
+        "Incorrect: Longer reports often reduce executive readability and incentivize fluff over clear insight.",
+        "Incorrect: Adjective counts reward hype rather than balanced, evidence-backed client reporting.",
+        "Correct: End-to-end cycle time captures genuine net savings after accounting for human verification and editing."
+      ],
+      "keyPoints": [
+        "end-to-end cycle time",
+        "error rate",
+        "balanced KPIs",
+        "quality over volume"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-07",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Bias mitigation",
+        "HR fairness",
+        "Decision support"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A people-analytics lead notices that when Claude drafts promotion summaries from peer feedback, it describes assertive behavior warmly for some employees and harshly for others, echoing subtle bias inside the raw comments. What governance practice addresses this risk best?",
+      "options": [
+        "Keep the unedited promotion summaries hidden from HR business partners so decisions happen strictly inside one private manager chat.",
+        "Use a standardized rubric anchored to observable outcomes, strip demographic cues, and require calibrated human committee review.",
+        "Ask Claude to rewrite harsh adjectives using randomly selected thesaurus synonyms before locking final promotion recommendations.",
+        "Remove peer feedback inputs completely and ask Claude to rank employees strictly by years of tenure inside the HR spreadsheet."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "AI systems can reflect and amplify subtle biases embedded in source feedback. Standardized behavior-based rubrics, de-identification, and calibrated human review committees keep promotion evaluations fair and defensible.",
+      "missingCheck": "Trap: Treating AI wording as neutral simply because it synthesized human feedback, without checking for echoed language bias.",
+      "optionRationales": [
+        "Incorrect: Reducing HR visibility eliminates accountability and blocks fairness auditing across teams.",
+        "Correct: Outcome-based rubrics, stripped cues, and calibrated human review counter echoed bias in source comments.",
+        "Incorrect: Swapping adjectives randomly masks uneven standards without ensuring comparable evaluation criteria.",
+        "Incorrect: Ranking solely by tenure ignores job performance and introduces a different fairness distortion."
+      ],
+      "keyPoints": [
+        "amplified bias",
+        "standardized rubric",
+        "calibrated review",
+        "HR fairness"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-08",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Retention policy",
+        "Audit trail",
+        "Vendor governance"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A regional bank's vendor-risk officer reviews an enterprise proposal to use Claude for internal policy QA and credit-memo preparation. Which two governance questions should the officer prioritize with IT and Legal before rollout? (Select two.)",
+      "options": [
+        "Whether Claude's default font color matches the bank's retail credit-card logo palette on employee desktop monitors.",
+        "Whether the bank can skip recording which employees access sensitive credit memos so annual audit reviews run more quickly.",
+        "Whether role-based access, SSO, and contractual zero-training protections apply uniformly across all approved business users.",
+        "Whether every branch teller can independently install unvetted browser extensions that forward screen captures outside IT control.",
+        "Whether data retention windows, workspace audit logs, and legal-hold requirements satisfy internal and regulatory record rules."
+      ],
+      "correctIndices": [
+        2,
+        4
+      ],
+      "concept": "Enterprise governance reviews verify concrete security and compliance guarantees: retention/audit/legal-hold alignment alongside SSO, RBAC, and contractual zero-training protections across the entire user base.",
+      "missingCheck": "Trap: Overlooking record retention, auditability, or shadow extensions during vendor onboarding in regulated finance.",
+      "optionRationales": [
+        "Incorrect: UI font coloring is a minor cosmetic preference, not a material risk or compliance control.",
+        "Incorrect: Skipping access logs undermines auditability and breaches regulatory accountability requirements.",
+        "Correct: Consistent SSO, RBAC, and zero-training terms ensure confidential credit data stays protected everywhere.",
+        "Incorrect: Unvetted screen-capture extensions create shadow-IT leakage outside enterprise governance boundaries.",
+        "Correct: Retention, audit logs, and legal-hold support are mandatory compliance checks for regulated financial institutions."
+      ],
+      "keyPoints": [
+        "audit logs",
+        "data retention",
+        "SSO and RBAC",
+        "zero-training"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-09",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Multi-step prompting",
+        "Evidence extraction",
+        "RFP response"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A business development manager needs to draft answers to a 45-question client RFP using an approved library of past proposals. Asking Claude to 'answer all 45 RFP questions thoroughly' leads to skipped questions and blended boilerplate. Which prompt strategy solves this best?",
+      "options": [
+        "Paste all 45 questions into a single short paragraph without numbering so Claude can decide freely which items deserve focus.",
+        "Group questions by section, map each question to exact source excerpts first, flag gaps as MISSING, then draft reviewed answers.",
+        "Ask Claude to invent typical enterprise security certifications whenever the approved proposal library lacks a matching answer.",
+        "Request 10-word answers to every single RFP question so the entire proposal response fits cleanly onto one printed page."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Batching large questionnaires by section and separating source-mapping (with explicit MISSING flags) from drafting keeps coverage complete and prevents fabricated compliance claims.",
+      "missingCheck": "Trap: Trying to answer 45 complex RFP items in one leap without gap-flagging encourages skipped items and invented commitments.",
+      "optionRationales": [
+        "Incorrect: Removing numbering makes it harder to verify coverage and track unanswered RFP requirements.",
+        "Correct: Sectioned mapping plus explicit MISSING flags catches knowledge gaps early and keeps every answer tied to approved text.",
+        "Incorrect: Inventing security certifications creates fraudulent bid representations and major legal liability.",
+        "Incorrect: Extreme brevity strips required compliance detail and makes responses non-responsive."
+      ],
+      "keyPoints": [
+        "RFP batching",
+        "MISSING flag",
+        "source mapping",
+        "gap detection"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-10",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Decision criteria",
+        "Rubric prompting",
+        "Tradeoff matrix"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A telecom vendor-selection lead asks Claude to compare three contact-center software bids and recommend a winner. Because no weights were specified, Claude favors the cheapest vendor even though uptime guarantees and multilingual support matter far more to leadership. How should the prompt be updated?",
+      "options": [
+        "Define weighted evaluation criteria, mandatory pass/fail thresholds, and require scoring evidence tied to each vendor's bid text.",
+        "Delete pricing information from all three bids so Claude cannot accidentally factor software fees into the final evaluation.",
+        "Ask Claude to keep the recommendation brief and place the winning software vendor's name inside the opening sentence.",
+        "Paste each vendor's marketing homepage URL without listing requirements so Claude applies industry-average ranking priorities."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "When asking Claude to evaluate options, supply explicit weights, must-have thresholds, and a requirement to cite bid text. Unstated priorities default to generic heuristics like lowest price.",
+      "missingCheck": "Trap: Asking for a 'best winner' recommendation without giving your organization's actual decision weights and non-negotiable gates.",
+      "optionRationales": [
+        "Correct: Weighted criteria, pass/fail thresholds, and cited evidence turn subjective comparisons into transparent decision support.",
+        "Incorrect: Removing price blinds the comparison instead of appropriately weighting cost alongside uptime and language support.",
+        "Incorrect: Formatting placement does not fix missing evaluation weights or unbalanced selection logic.",
+        "Incorrect: Marketing homepages promote buzzwords rather than your company's weighted operational criteria."
+      ],
+      "keyPoints": [
+        "weighted criteria",
+        "pass-fail thresholds",
+        "cited scoring",
+        "vendor selection"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-11",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Model selection",
+        "Opus vs Sonnet",
+        "Complex analysis"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A healthcare strategy director is comparing five dense 60-page regulatory impact memos containing complex tables, cross-referenced charts, and conflicting reimbursement scenarios. Routine Sonnet drafts missed subtle table footnotes. Which model adjustment is most appropriate here?",
+      "options": [
+        "Drop down to Claude Haiku 5.5 and repeat the same single prompt three times to see if shorter replies catch dense footnotes.",
+        "Keep Sonnet 5.6 but remove the attached charts and footnotes to make the five impact memos easier and faster to summarize.",
+        "Move the entire organization's routine calendar invitations permanently to Claude Fable 5.2 to avoid switching models occasionally.",
+        "Escalate this demanding cross-document and chart-heavy analysis to Claude Opus 5.6 while keeping daily emails on Sonnet 5.6."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Reserve stronger tiers like Claude Opus 5.6 for complex, dense, multi-document or chart-heavy reasoning tasks where nuance matters, while keeping routine work on fast, economical tiers like Sonnet 5.6 or Haiku 5.5.",
+      "missingCheck": "Trap: Either refusing to escalate genuinely complex table/footnote work or unnecessarily moving every trivial task to the costliest model.",
+      "optionRationales": [
+        "Incorrect: Haiku 5.5 optimizes for speed and low cost on simple tasks, not subtle multi-document table footnotes.",
+        "Incorrect: Stripping charts and footnotes discards the exact regulatory nuances causing the reimbursement discrepancy.",
+        "Incorrect: Moving simple calendar invites to Fable 5.2 wastes budget across unrelated low-complexity tasks.",
+        "Correct: Selective escalation to Opus 5.6 matches deeper structural and visual capability strictly to the high-complexity analysis."
+      ],
+      "keyPoints": [
+        "selective escalation",
+        "Opus 5.6",
+        "dense charts",
+        "model tiering"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-12",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Context hygiene",
+        "Handoff summary",
+        "Long sessions"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A merchandising manager has been iterating on an autumn pricing plan in one long chat for six hours, including dozens of rejected drafts and tangent questions. Replies now seem to mix numbers from rejected options into the latest table. What is the cleanest way to continue?",
+      "options": [
+        "Paste all rejected draft tables into the chat again labeled 'OLD' so Claude can visually contrast them against newer tables.",
+        "Ask Claude to list the agreed decisions and active figures only, verify that compact summary, then continue inside a fresh chat.",
+        "Switch off the computer for ten minutes and reopen the identical chat thread expecting the earlier rejected drafts to disappear.",
+        "Keep working inside the exact same six-hour chat while repeating 'ONLY USE MY LATEST MESSAGE' in capital letters every turn."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Long exploratory threads accumulate stale drafts that confuse later calculations. Creating a verified handoff summary and opening a fresh thread resets attention cleanly onto current decisions only.",
+      "missingCheck": "Trap: Continuing to pile iterations onto a cluttered thread full of superseded numbers instead of compacting into a clean handoff.",
+      "optionRationales": [
+        "Incorrect: Re-pasting old tables keeps superseded numbers inside active context and raises confusion further.",
+        "Correct: A verified compact handoff summary strips rejected drafts and restores crisp focus inside a fresh conversation.",
+        "Incorrect: Reopening the same thread preserves the entire cluttered conversation history unchanged.",
+        "Incorrect: Capitalized reminders fight noise without actually clearing outdated drafts from the thread history."
+      ],
+      "keyPoints": [
+        "handoff summary",
+        "context hygiene",
+        "rejected drafts",
+        "fresh chat"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-13",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Knowledge architecture",
+        "Project separation",
+        "Client confidentiality"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An agency account director manages competing retail brands—NorthStar Apparel and CrestLine Footwear. Initially, the team planned to put both clients' brand guides, launch calendars, and confidential promo budgets into one shared Project to save setup clicks. Why should the director separate them?",
+      "options": [
+        "Keeping separate Projects requires less typing only when both clients sell identical footwear products inside the same mall chain.",
+        "Combining two competing brands in one Project speeds up approval workflows whenever promotional pricing overlaps across seasons.",
+        "Separate Projects prevent cross-client data bleed, protect confidentiality walls, and keep brand voice instructions strictly isolated.",
+        "Separate Projects are mandatory solely because Claude limits every shared Project to holding no more than two uploaded PDFs."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Isolating competing clients into dedicated Projects enforces confidentiality boundaries, stops promo numbers or voice cues from bleeding across accounts, and simplifies access removal when team assignments change.",
+      "missingCheck": "Trap: Pooling rival clients' confidential files into one shared Project for minor setup convenience.",
+      "optionRationales": [
+        "Incorrect: Separation matters most precisely when competing clients must never cross-pollinate data or strategy.",
+        "Incorrect: Mixing promo budgets between rivals violates client trust and risks serious confidentiality breaches.",
+        "Correct: Dedicated per-client Projects enforce information barriers, accurate brand voice, and clean access management.",
+        "Incorrect: The reason for isolation is confidentiality and context integrity, not an artificial two-PDF cap."
+      ],
+      "keyPoints": [
+        "Project isolation",
+        "client confidentiality",
+        "cross-client bleed",
+        "access walls"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-14",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Memory vs Project knowledge",
+        "Instruction placement",
+        "Scope"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A finance operations lead is deciding what goes into personal memory/preferences, what goes into a shared Team Project, and what belongs only in a one-off chat prompt. Which three placements are correctly matched? (Select three.)",
+      "options": [
+        "Putting a single one-time conference vendor quote inside permanent personal memory so every unrelated future chat recalls it.",
+        "Putting raw Social Security numbers from payroll corrections inside Project custom instructions so every teammate sees exact examples.",
+        "Putting the company's current approved expense-policy PDF inside the shared Finance Operations Team Project knowledge base.",
+        "Putting a specific Q3 marketing event's temporary agenda inside that single ad-hoc chat prompt rather than shared Finance rules.",
+        "Putting a personal preference for concise executive bullet summaries inside user memory/preferences rather than repeating it daily.",
+        "Putting confidential CFO board notes into an unapproved personal account's Project so they stay separate from corporate IT visibility."
+      ],
+      "correctIndices": [
+        2,
+        3,
+        4
+      ],
+      "concept": "Place context at its natural lifespan and audience scope: shared authoritative policies in Team Projects, personal style habits in user memory/preferences, and temporary one-off details inside the single chat prompt.",
+      "missingCheck": "Trap: Putting temporary one-off quotes into permanent memory, or placing sensitive PII and confidential records in improper scopes.",
+      "optionRationales": [
+        "Incorrect: One-time quotes create clutter inside permanent memory and leak stale numbers into unrelated future chats.",
+        "Incorrect: Payroll SSNs must never be stored in shared Project instructions.",
+        "Correct: Authoritative shared policies belong inside the shared Team Project so every finance teammate uses the current version.",
+        "Correct: Temporary event agendas belong strictly in the single ad-hoc conversation that needs them.",
+        "Correct: Personal stylistic preferences belong in user memory/preferences because they persist safely across tasks.",
+        "Incorrect: Moving CFO notes to personal accounts bypasses enterprise governance and creates severe confidentiality exposure."
+      ],
+      "keyPoints": [
+        "context scope",
+        "memory vs Project",
+        "one-off prompt",
+        "knowledge placement"
+      ]
+    },
+    {
+      "id": "CCAO-F-S03-15",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "afternoon",
+      "setNumber": 3,
+      "difficulty": "intermediate",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Knowledge ownership",
+        "Review cadence",
+        "Stale guidance"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Six months after launching a shared Customer Support Project, agents complain that Claude still recommends an expired free-trial length and cites a retired phone hotline. No one was assigned to maintain the uploaded files after launch. What governance practice fixes this sustainably?",
+      "options": [
+        "Tell support agents to ignore the shared Project and write private policy answers from personal memory during live customer calls.",
+        "Upload a weekly screenshot of old Slack announcements mentioning retired hotlines so Claude guesses which rule is newest.",
+        "Assign a named knowledge owner and a scheduled review cadence triggered whenever pricing, trial terms, or hotlines change.",
+        "Disable Project knowledge permanently across the company so staff retype active trial terms manually for every support ticket."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Shared knowledge bases decay unless owned. Assigning a clear maintainer and tying updates to real policy or product change triggers keeps Project knowledge accurate over time.",
+      "missingCheck": "Trap: Treating a shared Project as 'set and forget' with no designated owner or update trigger when policies change.",
+      "optionRationales": [
+        "Incorrect: Relying on individual memory creates inconsistent trial promises and hurts customer trust.",
+        "Incorrect: Appending raw Slack screenshots piles conflicting messages together without deleting obsolete rules.",
+        "Correct: Named ownership plus event-driven and periodic reviews keep shared knowledge aligned with live policies.",
+        "Incorrect: Abandoning Projects throws away efficiency instead of fixing simple content stewardship."
+      ],
+      "keyPoints": [
+        "knowledge owner",
+        "review cadence",
+        "change triggers",
+        "prevent staleness"
+      ]
+    }
+  ]
+}

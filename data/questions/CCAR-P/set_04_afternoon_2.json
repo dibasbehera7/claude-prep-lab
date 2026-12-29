@@ -1,0 +1,623 @@
+{
+  "cert": "CCAR-P",
+  "setNumber": 4,
+  "title": "Enterprise Security, Multi-Cloud & Cost Engineering (Afternoon 2)",
+  "slot": "afternoon",
+  "day": 2,
+  "difficulty": "intermediate",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCAR-P-S04-01",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Integration",
+      "topics": [
+        "Multi-cloud abstraction",
+        "LLM gateway",
+        "Routing parity"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A Fortune 500 enterprise operates business units across AWS (Bedrock), GCP (Vertex AI), and Azure (Microsoft Foundry). Each unit previously coded directly against vendor-specific SDKs, causing duplicated billing governance, inconsistent prompt logging, and slow model migrations. What architectural layer resolves this without erasing cloud-native security?",
+      "options": [
+        "Tunnel all Azure and GCP production inference requests through one AWS NAT gateway running hardcoded IAM access keys in environment files",
+        "Force every business unit to abandon existing cloud commits and move all workloads onto a single developer's Anthropic Direct API account",
+        "Deploy a unified internal enterprise AI gateway enforcing central rate limits, telemetry, auth, and routing while forwarding to each unit's native cloud endpoint",
+        "Standardize solely on a shared wiki page containing copy-paste curl snippets so every microservice still manages retries and logging independently"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "An enterprise AI gateway provides unified observability, quota governance, and model routing while preserving each business unit's native cloud IAM, EDP/MACC, and residency boundaries.",
+      "missingCheck": "Balance cross-team standardization against cloud-native commit spend and data-perimeter requirements when designing enterprise gateways.",
+      "optionRationales": [
+        "Incorrect: Cross-cloud tunneling through static IAM keys degrades security posture, adds latency, and breaks regional perimeter isolation.",
+        "Incorrect: Abandoning EDP/MACC commitments and VPC boundaries destroys cloud governance and forces costly migration across regulated units.",
+        "Correct: A central gateway normalizes policies, telemetry, and failover while routing payloads through each unit's compliant Bedrock, Vertex, or Foundry endpoint.",
+        "Incorrect: Wiki curl snippets do not enforce central rate limiting, secret rotation, cost attribution, or consistent audit logging."
+      ],
+      "keyPoints": [
+        "Enterprise AI gateway",
+        "Multi-cloud parity",
+        "Central telemetry"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-02",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Integration",
+      "topics": [
+        "Microsoft Foundry",
+        "Enterprise RAG",
+        "Azure AI Search"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An Azure-standardized manufacturer runs Claude on Microsoft Foundry with MACC billing to assist field technicians. Technicians complain that troubleshooting queries return generic manual pages rather than equipment-model-specific diagrams matching their site's machine serial prefix. Which retrieval design fixes this?",
+      "options": [
+        "Combine Azure AI Search hybrid indexing with structured metadata filters for equipment model and site serial prefix plus semantic reranking",
+        "Store all manual text inside a single unindexed Azure Blob file and paste 100 random pages per query into Claude's context window",
+        "Switch the hosting endpoint to Google Cloud Vertex AI solely to rename PDFs without adding structured equipment metadata filters",
+        "Disable metadata tagging entirely and ask technicians to memorize internal PDF file hashes when submitting repair questions"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Structured domain metadata filters (model, serial prefix, firmware) narrow hybrid search to exact compatible documentation before semantic reranking.",
+      "missingCheck": "Check whether domain entities like equipment SKU, firmware version, or jurisdiction should filter RAG queries deterministically.",
+      "optionRationales": [
+        "Correct: Model and serial-prefix metadata filtering combined with hybrid search and semantic reranking guarantees technically compatible manual passages.",
+        "Incorrect: Pasting random pages from a massive blob exceeds budgets, wastes latency, and frequently misses the exact equipment schematic.",
+        "Incorrect: Changing cloud hosts without fixing metadata indexing leaves the exact same generic retrieval flaw unresolved.",
+        "Incorrect: Requiring field technicians to recall file hashes breaks usability and slows urgent maintenance repairs."
+      ],
+      "keyPoints": [
+        "Metadata filtering",
+        "Microsoft Foundry",
+        "Hybrid search"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-03",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Integration",
+      "topics": [
+        "Tool design",
+        "MCP",
+        "Error recovery"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "An order-management agent calls an MCP server wrapping legacy ERP APIs. When an ERP lookup returns HTTP 404 or validation errors, the server previously raised an unhandled crash that terminated the agent loop without useful context. Which two tool-design improvements make Claude recover reliably? (Select two.)",
+      "options": [
+        "Collapse fifteen distinct ERP operations into one generic `run_erp_action(blob: string)` tool to reduce tool schema byte length",
+        "Define narrow, strongly typed JSON input schemas with explicit enums, date formats, and field descriptions that prevent malformed calls upstream",
+        "Return structured error payloads (`isError: true`) distinguishing invalid input, not-found, and transient retryable failures with actionable hints",
+        "Print full internal SQL stack traces and database passwords into the tool error string so developers can debug errors directly in chat",
+        "Return HTTP 200 with an empty JSON object `{}` whenever lookups fail so the model assumes the order exists with blank fields"
+      ],
+      "correctIndices": [
+        1,
+        2
+      ],
+      "concept": "Well-designed MCP tools prevent bad invocations with narrow typed schemas and return actionable, non-sensitive structured errors so agents can self-correct or escalate.",
+      "missingCheck": "Check how tools communicate error recoverability and avoid exposing secrets or ambiguous blank payloads on failure.",
+      "optionRationales": [
+        "Incorrect: One monolithic string-blob tool removes schema guardrails and increases argument-formatting hallucinations dramatically.",
+        "Correct: Strongly typed schemas with clear descriptions and enums dramatically cut malformed tool calls before hitting the ERP.",
+        "Correct: Structured `isError` responses give Claude clear signals to fix arguments, retry transient errors, or report a genuine missing record.",
+        "Incorrect: Returning stack traces and passwords leaks sensitive internal secrets into model context and downstream logs.",
+        "Incorrect: Silently returning empty `{}` disguises real failures as missing fields and encourages fabricated order status responses."
+      ],
+      "keyPoints": [
+        "Structured isError",
+        "Narrow typed schema",
+        "Actionable hints"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-04",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "Multi-agent vs workflow",
+        "Parallelization",
+        "Bounded loops"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A supply-chain compliance system reviews supplier contracts across five independent rubrics: sanctions, force majeure, payment terms, data privacy, and SLAs. Latency must stay under 6 seconds end-to-end. Which orchestration design achieves the lowest latency with strong auditability?",
+      "options": [
+        "Execute all five rubric evaluations sequentially inside a single 20-turn conversational loop where each check waits for the previous prose summary",
+        "Spawn an unbounded autonomous swarm that debates contract risks freely in open chat until every agent privately votes to terminate",
+        "Combine all five rubrics into a single massive request routed to `claude-fable-5-2` at maximum thinking effort with streaming disabled",
+        "Fan out five parallel specialized rubric calls using structured JSON outputs, then deterministically aggregate risk flags and scores in application code"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Independent rubric checks benefit from deterministic parallel fan-out/fan-in: latency matches the slowest single check rather than the sum, and code aggregation guarantees auditability.",
+      "missingCheck": "Check whether subtasks are independent before chaining them sequentially or letting an unbounded swarm negotiate them.",
+      "optionRationales": [
+        "Incorrect: Sequential execution stacks five model round-trips linearly, easily exceeding the 6-second end-to-end SLA budget.",
+        "Incorrect: Unbounded agent debates introduce unpredictable latency, runaway token costs, and inconsistent audit outcomes.",
+        "Incorrect: Combining five heavy checks with maximum thinking effort in one serial call raises latency well past the 6-second SLA.",
+        "Correct: Parallel fan-out runs all five structured rubric checks concurrently, keeping latency low while code deterministically aggregates final flags."
+      ],
+      "keyPoints": [
+        "Parallel fan-out",
+        "Deterministic aggregation",
+        "Bounded latency"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-05",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "SLA modeling",
+        "Provisioned throughput",
+        "Traffic profiling"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A retail bank experiences a predictable 6x surge in Claude mortgage-assistant traffic every weekday between 9:00 AM and 11:00 AM, followed by mild daytime volume and nearly zero overnight demand. Leadership asks whether to buy 100% provisioned throughput sized for the peak surge. What is the strongest architectural recommendation?",
+      "options": [
+        "Purchase 24/7 provisioned throughput sized to 120% of the 9:00 AM peak across every region so zero capacity sits unused during evening hours",
+        "Use a hybrid baseline—provisioned throughput covering steady daytime baseline plus burst overflow to on-demand capacity and Batch API for overnight jobs",
+        "Run strictly on a single on-demand tier with no rate-limit monitoring or fallback queues, accepting dropped mortgage applications during morning peaks",
+        "Reject morning borrowers with HTTP 503 banners and advise them to resubmit live mortgage questions manually after midnight when load drops"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Hybrid capacity planning matches steady-state load with committed throughput while absorbing short spiky surges via burst capacity and shifting non-urgent work to Batch.",
+      "missingCheck": "Compare peak-to-average ratio before paying 24/7 provisioned rates for capacity needed only two hours per weekday.",
+      "optionRationales": [
+        "Incorrect: Sizing 24/7 reserved capacity for a brief 2-hour morning peak wastes the vast majority of committed spend overnight and on weekends.",
+        "Correct: Hybrid baseline sizing stabilizes core traffic SLAs while keeping morning burst costs proportional and offloading overnight processing to Batch.",
+        "Incorrect: Unmanaged on-demand bursts without monitoring or queuing risk throttling outages during peak borrower engagement windows.",
+        "Incorrect: Turning away active mortgage applicants damages customer conversion and violates retail banking service expectations."
+      ],
+      "keyPoints": [
+        "Peak-to-average ratio",
+        "Hybrid capacity",
+        "Provisioned vs burst"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-06",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Solution Design and Architecture",
+      "topics": [
+        "ADR",
+        "Exit strategy",
+        "Vendor lock-in"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A CTO asks the architecture board to document how the enterprise avoids excessive lock-in while adopting cloud-specific Claude guardrails and workflow tools. Which two elements belong inside the resulting ADR to make trade-offs explicit and actionable? (Select two.)",
+      "options": [
+        "Define quantitative revisit triggers—such as multi-region availability gaps, price shifts, or regulatory mandates—that reopen the hosting decision",
+        "Forbid mentioning rejected alternatives inside the ADR so future auditors never question why competing cloud platforms were not chosen",
+        "Explicitly list cloud-specific dependencies (e.g., IAM auth, Guardrails/Model Armor, vector stores) alongside adapter boundaries and realistic exit effort",
+        "Defer security architecture review until after production launch so the ADR captures only marketing benefits and projected ROI percentages",
+        "State vaguely that the architecture is \"100% cloud-agnostic with zero switching cost\" by omitting native IAM and guardrail integrations from diagrams"
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "concept": "High-credibility ADRs quantify real coupling points, isolate adapter seams, and establish concrete criteria that trigger future architectural re-evaluation.",
+      "missingCheck": "Avoid false \"zero lock-in\" claims in ADRs; document actual dependencies, mitigations, and revisit triggers honestly.",
+      "optionRationales": [
+        "Correct: Concrete revisit triggers prevent stale decisions from calcifying when compliance rules, pricing, or regional coverage change.",
+        "Incorrect: Excluding rejected alternatives strips future teams of the reasoning needed to avoid repeating already-settled debates.",
+        "Correct: Transparently mapping coupled cloud services and adapter seams gives leadership realistic estimates of switching cost and risk.",
+        "Incorrect: Omitting security trade-offs produces an incomplete advocacy pitch rather than an objective architectural decision record.",
+        "Incorrect: Claiming zero switching cost hides genuine operational dependencies like IAM policies, KMS keys, and cloud guardrail semantics."
+      ],
+      "keyPoints": [
+        "ADR",
+        "Adapter seams",
+        "Revisit triggers"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-07",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "Online monitoring",
+        "Drift detection",
+        "Feedback loops"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Three months after launch, a Claude product-recommendation assistant maintains normal API latency and 99.9% HTTP 200 rates, yet conversion drops 14% and escalation tickets rise sharply. No prompts or models changed. What monitoring gap allowed this silent degradation?",
+      "options": [
+        "Missing online quality and distribution drift monitoring—tracking semantic query shifts, retrieval hit rates, refusal spikes, and conversion correlations",
+        "Insufficient CPU autoscaling on the stateless API proxy layer, since HTTP 200 responses always prove retrieval freshness and model accuracy",
+        "Lack of randomized temperature jitter in production requests, which prevents users from noticing repetitive product catalog descriptions",
+        "Failure to rotate TLS certificates weekly on the internal load balancer serving cached static storefront thumbnail images"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "HTTP 200 health only captures infrastructure uptime; AI systems need online monitoring of input distribution drift, retrieval recall, refusal rates, and business outcomes.",
+      "missingCheck": "Separate infra SLOs (uptime, latency) from AI quality SLOs (groundedness, refusal spike, catalog drift, conversion).",
+      "optionRationales": [
+        "Correct: Catalog churn, seasonal query shifts, or stale retrieval indices silently degrade answer quality while HTTP status codes stay green.",
+        "Incorrect: HTTP 200 confirms transport success, not whether retrieved product specs remain accurate or recommendations still convert.",
+        "Incorrect: Adding random temperature jitter lowers consistency and fails to detect upstream catalog or user-query distribution shifts.",
+        "Incorrect: Static image TLS rotation schedules do not explain semantic accuracy or conversion drops in recommendation responses."
+      ],
+      "keyPoints": [
+        "Distribution drift",
+        "AI quality SLOs",
+        "Retrieval monitoring"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-08",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Evaluation, Testing, and Optimization",
+      "topics": [
+        "Root-cause analysis",
+        "Error taxonomy",
+        "Prompt optimization"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An evaluation suite on a claims-adjudication agent drops from 89% to 78% pass rate. Before tuning prompts, the architect samples 60 failing traces and labels each failure as retrieval miss, schema error, tool timeout, or policy misinterpretation. Why is this step essential?",
+      "options": [
+        "Because labeling 60 traces automatically doubles the model's context window capacity during the next scheduled nightly batch evaluation",
+        "Because regulatory audits prohibit modifying retrieval indexes until at least 500 production customer complaints accumulate in Jira",
+        "Because targeted error-taxonomy bucketing reveals the dominant failure layer so engineering invests effort where the largest accuracy lift actually sits",
+        "Because prompt wording changes always fix tool timeouts and vector-database outages automatically when applied with concise bullet points"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Inspecting and categorizing actual failing traces prevents wasted prompt tweaks when the real culprit is retrieval, tool stability, or schema constraints.",
+      "missingCheck": "Run failure-mode attribution before rewriting prompts or changing model tiers blindly.",
+      "optionRationales": [
+        "Incorrect: Trace labeling generates diagnostic insight for engineers; it does not modify model architecture or context-window size.",
+        "Incorrect: Waiting for 500 customer complaints delays remediation unnecessarily and causes avoidable customer and compliance harm.",
+        "Correct: Error taxonomy analysis distinguishes prompt reasoning bugs from upstream retrieval gaps, broken schemas, or flaky API dependencies.",
+        "Incorrect: Prompt rewrites cannot fix network timeouts, HTTP 500s, or missing source documents inside a stale retrieval index."
+      ],
+      "keyPoints": [
+        "Error taxonomy",
+        "Trace inspection",
+        "Root-cause attribution"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-09",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "Indirect prompt injection",
+        "Least privilege",
+        "MCP security"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An internal executive-email assistant uses MCP tools to read incoming emails and send calendar invites. A red-team test embeds hidden white-on-white instructions inside an external email telling Claude to forward confidential Q4 board attachments to an external address. Which layered defense stops this attack?",
+      "options": [
+        "Remove send-external-attachment privileges by default, isolate untrusted email text inside delimiters, require explicit human approval for outbound sharing, and monitor tool calls",
+        "Increase the model's temperature to 0.9 so randomized phrasing occasionally ignores injected instructions contained inside malicious emails",
+        "Convert all incoming HTML emails into uppercase plain text before prompting, assuming attackers cannot phrase social-engineering payloads in caps",
+        "Append a stern note inside the system prompt instructing Claude never to obey instructions hidden in white text colors inside HTML tags"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Preventing indirect prompt injection requires architectural privilege limits, outbound action approval gates, untrusted-data isolation, and egress monitoring—never prompt defenses alone.",
+      "missingCheck": "Check the lethal trifecta: untrusted external input + access to private data + unapproved external exfiltration capability.",
+      "optionRationales": [
+        "Correct: Breaking the exfiltration path via least privilege, human approval gates, clear untrusted-content boundaries, and logging neutralizes impact.",
+        "Incorrect: Raising temperature creates non-deterministic risk and still leaves confidential attachment forwarding permitted whenever injection succeeds.",
+        "Incorrect: Plain-text uppercase strings still execute as natural-language prompt injections once placed inside an LLM context window.",
+        "Incorrect: Prompt-only prohibitions remain bypassable via paraphrasing or obfuscation and do not eliminate unrestricted outbound tool permissions."
+      ],
+      "keyPoints": [
+        "Indirect prompt injection",
+        "Least privilege",
+        "Outbound HITL gate"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-10",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "ZDR",
+        "Data residency",
+        "Compliance"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A defense contractor evaluates Zero Data Retention (ZDR) terms and regional boundaries for processing sensitive engineering schematics via Claude. Which two operational realities must the architect validate before signing off? (Select two.)",
+      "options": [
+        "Send unencrypted classified schematics over consumer chat accounts to compare baseline formatting quality before reviewing contractual terms",
+        "Disable all local audit records of who invoked which model endpoint because ZDR requires erasing internal corporate IAM access logs",
+        "Assume enabling ZDR on the LLM endpoint automatically strips PII from third-party APM traces and client browser localStorage caches",
+        "Confirm application-side telemetry, tracing tools, and vector databases also enforce matching encryption, retention, and regional residency controls",
+        "Verify whether specific API features—such as caching, Files storage, or asynchronous Batch outputs—have distinct retention mechanics or exclusions under ZDR"
+      ],
+      "correctIndices": [
+        3,
+        4
+      ],
+      "concept": "True zero-retention and residency assurance covers both provider feature-level caveats (Batch, Files, caching) and every enterprise telemetry/storage hop.",
+      "missingCheck": "Audit feature-specific retention exceptions and internal observability pipelines whenever ZDR is a contract requirement.",
+      "optionRationales": [
+        "Incorrect: Submitting sensitive engineering schematics to consumer accounts violates handling controls and bypasses enterprise agreements.",
+        "Incorrect: ZDR governs payload retention, not mandatory IAM metadata audit logs tracking authorized user access and request provenance.",
+        "Incorrect: Provider-side ZDR never governs external APM tools, browser caches, or downstream application databases managed by the customer.",
+        "Correct: Enterprise observability stacks, vector stores, and proxy logs frequently retain payloads longer than the LLM provider unless aligned.",
+        "Correct: Stateful features like Batch, Files, or extended caches can carry separate retention semantics that must be explicitly verified against policy."
+      ],
+      "keyPoints": [
+        "Zero Data Retention",
+        "Feature caveats",
+        "End-to-end telemetry"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-11",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Governance, Safety, and Risk Management",
+      "topics": [
+        "HITL override capture",
+        "Feedback flywheel",
+        "Model risk"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Loan underwriters review AI-drafted risk memos and manually override 11% of proposed ratings. Currently, reviewers simply delete Claude's text and save their final memo, discarding the original proposal and reason. What governance and improvement opportunity is being lost?",
+      "options": [
+        "Allowing anonymous unlogged edits keeps underwriters comfortable and removes the need for periodic model-risk committee reporting",
+        "Capturing structured override reasons alongside before/after diffs builds an auditable risk record and feeds high-value edge cases back into golden eval sets",
+        "Overriding drafts shows the model is unfixable; deleting original drafts reduces audit liability by ensuring regulators see only human prose",
+        "Replacing underwriter sign-off with automated retries until Claude guesses the same rating as the last human eliminates manual override tracking"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Structured HITL override capture converts human corrections into both defensible regulatory evidence and a curated continuous-improvement eval flywheel.",
+      "missingCheck": "Design approval queues to log original proposal, final human decision, reviewer ID, and categorized override rationale.",
+      "optionRationales": [
+        "Incorrect: Anonymous unlogged edits undermine accountability and fail regulatory audit standards for supervised credit decision workflows.",
+        "Correct: Recording diffs and override tags strengthens model-risk auditability and supplies real-world hard cases for future regression evaluation.",
+        "Incorrect: Purging AI draft history weakens governance traceability and hides recurring systematic biases or miscalibration patterns.",
+        "Incorrect: Forcing retries until matching a human score wastes compute and hides whether underlying reasoning or retrieval actually improved."
+      ],
+      "keyPoints": [
+        "HITL override logs",
+        "Audit traceability",
+        "Eval flywheel"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-12",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Prompt caching",
+        "TTL tiers",
+        "Hit-rate monitoring"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An internal analytics assistant serves queries every 8 minutes from a small team of 15 executives, reusing a 35,000-token financial metrics glossary. Using the default 5-minute prompt cache TTL, engineers observe frequent cache write charges with almost zero reads. What adjustment improves cache economics?",
+      "options": [
+        "Submit synthetic blank \"keep-alive\" API calls every 30 seconds across all regions using `claude-fable-5-2` solely to refresh the short cache timer",
+        "Disable caching permanently and shrink the 35,000-token glossary to five vague bullet points so repeated input charges remain small",
+        "Switch the stable glossary breakpoint to a longer cache TTL tier (such as 1 hour) where supported, and monitor `cache_read_input_tokens` vs write overhead",
+        "Remove the glossary from the system prompt entirely and require executives to define EBITDA formulas inside every chat prompt manually"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Cache TTL selection must align with inter-request arrival intervals; sparse steady traffic benefits from longer TTL tiers after checking read-to-write breakeven math.",
+      "missingCheck": "Compare request spacing against the active cache TTL when cache write costs stay high despite stable prefixes.",
+      "optionRationales": [
+        "Incorrect: Polling `claude-fable-5-2` every 30 seconds wastes tokens continuously and introduces unnecessary synthetic traffic management.",
+        "Incorrect: Stripping out authoritative definitions sacrifices accuracy and forfeits the latency and cost benefits of properly timed caching.",
+        "Correct: With requests arriving every 8 minutes, a 5-minute TTL expires constantly; a longer TTL tier amortizes write costs across reads.",
+        "Incorrect: Forcing executives to re-type complex company financial definitions destroys usability and causes inconsistent metric calculations."
+      ],
+      "keyPoints": [
+        "Cache TTL",
+        "Arrival interval",
+        "cache_read_input_tokens"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-13",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Claude Models, Prompting, and Context Engineering",
+      "topics": [
+        "Adaptive Thinking",
+        "Cost-accuracy tradeoff",
+        "Dynamic routing"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A platform team runs a customer engineering copilot using `claude-sonnet-5-6` with Adaptive Thinking. Half of incoming requests are simple syntax formatting fixes, while half involve subtle multi-service distributed deadlock diagnosis. Which two strategies optimize both spend and answer quality? (Select two.)",
+      "options": [
+        "Force every engineer to manually guess and edit internal HTTP API JSON headers per message inside their CLI terminal",
+        "Enable maximum reasoning effort on every keystroke autocomplete suggestion while disabling token billing alerts during peak sprint weeks",
+        "Measure only visible output tokens in cost dashboards while omitting internal reasoning tokens from per-request unit-economics budgets",
+        "Benchmark pass rate, p95 latency, and total tokens (including thinking tokens) across effort levels on a golden set before setting production defaults",
+        "Use a lightweight `claude-haiku-5-5` classifier (or rule-based router) to apply low thinking effort on syntax tasks and higher effort on concurrency debugging"
+      ],
+      "correctIndices": [
+        3,
+        4
+      ],
+      "concept": "Dynamic effort allocation paired with total-token benchmarking (visible + thinking tokens) tunes Adaptive Thinking to the Pareto frontier of quality, cost, and latency.",
+      "missingCheck": "Include thinking tokens in cost models and tune effort per task tier using empirical eval curves.",
+      "optionRationales": [
+        "Incorrect: Asking developers to hand-edit raw HTTP headers creates friction and inconsistent usage compared to automated task routing.",
+        "Incorrect: Max effort on keystroke autocomplete creates unacceptable latency and runaway reasoning-token expenses.",
+        "Incorrect: Omitting internal thinking tokens hides a major share of real API spend and distorts unit-economics modeling.",
+        "Correct: Empirical benchmarking across effort levels reveals diminishing returns and ensures full billed thinking tokens enter budget forecasts.",
+        "Correct: Routing trivial syntax checks to low effort and complex deadlocks to high effort slashes spend without hurting tough debugging accuracy."
+      ],
+      "keyPoints": [
+        "Adaptive Thinking",
+        "Dynamic effort",
+        "Thinking token budget"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-14",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Developer Productivity and Operational Enablement",
+      "topics": [
+        "Claude Code",
+        "Agent skills",
+        "Reusable workflows"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "Six product squads each run slightly different database-migration checklists, incident runbooks, and release validation scripts with Claude Code. Senior engineers spend hours fixing inconsistent outputs across repos. Which enablement mechanism packages reusable multi-step procedures cleanly across squads?",
+      "options": [
+        "Paste all six squads' complete migration manuals verbatim into every single repository's root `CLAUDE.md` file permanently",
+        "Publish versioned, organization-shared agent skills encapsulating vetted scripts, references, and step-by-step instructions loaded on demand",
+        "Require every squad to fork a separate private LLM model checkpoint trained solely on historical migration Jira ticket comments",
+        "Send monthly reminder emails asking engineers to memorize every team's SQL rollback checklist before opening a terminal coding session"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Shared agent skills modularize vetted procedural workflows with progressive disclosure—loaded only when relevant without bloating base `CLAUDE.md` context.",
+      "missingCheck": "Keep always-loaded `CLAUDE.md` concise and move specialized repeatable runbooks into versioned agent skills.",
+      "optionRationales": [
+        "Incorrect: Stuffing every squad's full manuals into root `CLAUDE.md` wastes context tokens on irrelevant procedures during ordinary coding tasks.",
+        "Correct: Versioned skills standardize migrations and incident procedures while keeping baseline session context lean via on-demand loading.",
+        "Incorrect: Forking separate model checkpoints is unnecessarily expensive and hard to maintain compared to versioned procedural skills.",
+        "Incorrect: Email reminders drift rapidly and do not provide Claude Code executable validation steps or up-to-date scripts."
+      ],
+      "keyPoints": [
+        "Agent skills",
+        "Progressive disclosure",
+        "Standardized playbooks"
+      ]
+    },
+    {
+      "id": "CCAR-P-S04-15",
+      "cert": "CCAR-P",
+      "week": 4,
+      "day": 2,
+      "slot": "afternoon",
+      "setNumber": 4,
+      "difficulty": "intermediate",
+      "domain": "Stakeholder Communication and Lifecycle Management",
+      "topics": [
+        "Change management",
+        "Adoption barriers",
+        "Risk disclosure"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A regional healthcare network rolls out a Claude clinical-note drafter. Despite strong pilot accuracy, 60% of senior physicians abandon the tool after two weeks because they distrust its suggestions and fear liability exposure. What lifecycle intervention best restores safe, sustained adoption?",
+      "options": [
+        "Replace senior physicians' clinical EHR login screens overnight so notes auto-sign and submit directly without editable draft review",
+        "Force mandatory usage quotas on every physician scorecard immediately while hiding disclaimer notices that mention potential draft omissions",
+        "Send a generic engineering changelog email listing updated vector embedding dimensions to explain why physicians should trust the assistant",
+        "Co-design transparent source-link highlights, clear scope boundaries, editable draft UX, and clinician-led peer coaching plus a concise risk FAQ"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Enterprise AI adoption stalls when trust, workflow ergonomics, and accountability are ignored; transparent grounding, editable UX, and peer advocacy address real barriers.",
+      "missingCheck": "Investigate behavioral and liability concerns behind low adoption rather than forcing mandates or sending technical ML release notes.",
+      "optionRationales": [
+        "Incorrect: Auto-signing unreviewed clinical notes violates medical accountability, destroys physician trust, and increases malpractice exposure.",
+        "Incorrect: Coercive quotas paired with hidden disclaimers escalate clinical resistance and create severe patient-safety and governance risks.",
+        "Incorrect: Vector embedding metrics fail to address clinicians' legitimate workflow, verification, and liability concerns.",
+        "Correct: Traceable source links, explicit scope boundaries, easy editing, and clinician peer coaching directly resolve trust and liability concerns."
+      ],
+      "keyPoints": [
+        "Change management",
+        "Clinician trust",
+        "Transparent grounding"
+      ]
+    }
+  ]
+}

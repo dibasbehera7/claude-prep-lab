@@ -1,0 +1,91 @@
+{
+  "timezone": "Asia/Kolkata",
+  "planName": "8-Week Full-Lecture + Mock Mastery Plan (4 Exams)",
+  "planStartDate": "2027-01-01",
+  "readyToBookScore": 800,
+  "defaultTimerMode": "standard",
+  "studyCoachMinutesPerQuestion": "3-5",
+  "audioWarningsEnabled": true,
+  "warningMinutes": [
+    30,
+    10,
+    5
+  ],
+  "notifications": {
+    "desktopEnabled": true,
+    "gmailSmtpEnabled": false,
+    "dailyProgressEmailEnabled": true,
+    "recipientEmail": "your-email@gmail.com",
+    "slots": {
+      "morning": {
+        "label": "Morning · Learn (40%)",
+        "time": "08:00",
+        "enabled": true,
+        "message": "Official course theory & docs first. Capture 1-line exam triggers."
+      },
+      "afternoon": {
+        "label": "Afternoon · Build (30%)",
+        "time": "13:30",
+        "enabled": true,
+        "message": "Complete today's mini hands-on lab, then run Study Mode practice."
+      },
+      "evening": {
+        "label": "Evening · Drill (20%)",
+        "time": "18:30",
+        "enabled": true,
+        "message": "Run your timed set or mock in Exam Mode. Tag guesses with U!"
+      },
+      "night": {
+        "label": "Night · Lock (10%, No Exam)",
+        "time": "21:30",
+        "enabled": true,
+        "message": "No new exam! Run Mistake Drill and review the 1-page Cheat Sheet."
+      },
+      "daily_summary": {
+        "label": "Daily Progress Email Report",
+        "time": "22:00",
+        "enabled": true,
+        "message": "Automated daily digest: Learn/Build/Drill/Lock completion, quiz scores, weak areas & tomorrow's topic."
+      }
+    }
+  },
+  "examDates": {
+    "CCAO-F": "2027-01-16",
+    "CCDV-F": "2027-01-30",
+    "CCAR-P": "2027-02-13",
+    "CCDV-P": "2027-02-27"
+  },
+  "examTimeSlots": {
+    "CCAO-F": {
+      "checkIn": "15:15 IST",
+      "window": "15:45 - 18:00 IST",
+      "activeMinutes": 120,
+      "seatMinutes": 135
+    },
+    "CCDV-F": {
+      "checkIn": "15:15 IST",
+      "window": "15:45 - 18:00 IST",
+      "activeMinutes": 120,
+      "seatMinutes": 135
+    },
+    "CCAR-P": {
+      "checkIn": "15:15 IST",
+      "window": "15:45 - 18:00 IST",
+      "activeMinutes": 120,
+      "seatMinutes": 135
+    },
+    "CCDV-P": {
+      "checkIn": "15:15 IST",
+      "window": "15:45 - 18:00 IST",
+      "activeMinutes": 120,
+      "seatMinutes": 135
+    }
+  },
+  "examBookingStatus": {
+    "CCAO-F": "booked",
+    "CCDV-F": "booked",
+    "CCAR-P": "booked",
+    "CCDV-P": "booked"
+  },
+  "dailyStudyHours": 3
+}

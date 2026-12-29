@@ -1,0 +1,231 @@
+{
+  "program": "Anthropic Claude Certification Program (Late 2026 Blueprints)",
+  "updated": "2026-12-29",
+  "passingScore": 720,
+  "scoreMin": 100,
+  "scoreMax": 1000,
+  "defaultDurationMinutes": 120,
+  "defaultSeatTimeMinutes": 135,
+  "seatTimeNote": "120 min active question timer + ~15 min Pearson VUE NDA, tutorial & post-exam survey (135 min total seat time).",
+  "validityMonths": 12,
+  "retakePolicy": "1st retake: 14 days | 2nd retake: 30 days | 3rd retake: 90 days | Max 4 attempts per 12 months",
+  "certs": [
+    {
+      "id": "CCAO-F",
+      "order": 1,
+      "week": 1,
+      "name": "Claude Certified Associate - Foundations",
+      "shortName": "Associate Foundations",
+      "tier": "Foundations",
+      "blueprintVersion": "v1.1 (eff. Dec 7, 2026)",
+      "feeUsd": 99,
+      "officialQuestionCount": 70,
+      "scoredCount": 60,
+      "unscoredCount": 10,
+      "durationMinutes": 120,
+      "seatTimeMinutes": 135,
+      "passingScore": 720,
+      "studyStart": "2027-01-01",
+      "examDate": "2027-01-16",
+      "examCheckIn": "15:15 IST",
+      "examTimeSlot": "15:45 - 18:00 IST",
+      "accent": "#d97757",
+      "sourceUrl": "https://anthropic-partners.skilljar.com/path/claude-certified-associate-foundations",
+      "description": "Non-developer professionals using Claude safely and effectively for business workflows, quality control, governance, prompting, and knowledge management.",
+      "focusHighlights": [
+        "Hallucination detection, verification & citation checking",
+        "Human-in-the-loop business workflow design",
+        "Data protection, PII anonymization & enterprise governance",
+        "Structured task definition, Projects, memory & model selection"
+      ],
+      "domains": [
+        { "id": "D1", "name": "Output Evaluation and Quality Control", "weight": 20, "mockCount": 14 },
+        { "id": "D2", "name": "Workflow Design and Integration", "weight": 18, "mockCount": 13 },
+        { "id": "D3", "name": "Responsible Use, Data Protection, and Governance", "weight": 17, "mockCount": 12 },
+        { "id": "D4", "name": "Task Definition and Prompting", "weight": 15, "mockCount": 11 },
+        { "id": "D5", "name": "Capability, Model, and Context Selection", "weight": 15, "mockCount": 10 },
+        { "id": "D6", "name": "Configuration and Knowledge Management", "weight": 15, "mockCount": 10 }
+      ]
+    },
+    {
+      "id": "CCDV-F",
+      "order": 2,
+      "week": 2,
+      "name": "Claude Certified Developer - Foundations",
+      "shortName": "Developer Foundations",
+      "tier": "Foundations",
+      "blueprintVersion": "v1.1 (eff. Dec 7, 2026)",
+      "feeUsd": 125,
+      "officialQuestionCount": 70,
+      "scoredCount": 60,
+      "unscoredCount": 10,
+      "durationMinutes": 120,
+      "seatTimeMinutes": 135,
+      "passingScore": 720,
+      "studyStart": "2027-01-17",
+      "examDate": "2027-01-30",
+      "examCheckIn": "15:15 IST",
+      "examTimeSlot": "15:45 - 18:00 IST",
+      "accent": "#10b981",
+      "sourceUrl": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations",
+      "description": "Software and AI engineers building production apps via Messages API, streaming, Batch API, Prompt Caching, Tool Use, MCP, Agent SDK, Claude Code, evals, and safety.",
+      "focusHighlights": [
+        "Messages API, streaming, prompt caching & error handling",
+        "Agent SDK loops, subagents & tool orchestration",
+        "Adaptive/Extended Thinking effort tuning & model tiering",
+        "Eval datasets, debugging, MCP integration & security basics"
+      ],
+      "domains": [
+        { "id": "D1", "name": "Applications and Integration", "weight": 20, "mockCount": 14 },
+        { "id": "D2", "name": "Agents and Workflows", "weight": 17, "mockCount": 12 },
+        { "id": "D3", "name": "Prompt and Context Engineering", "weight": 15, "mockCount": 10 },
+        { "id": "D4", "name": "Model Selection and Optimization", "weight": 12, "mockCount": 8 },
+        { "id": "D5", "name": "Eval, Testing, and Debugging", "weight": 10, "mockCount": 7 },
+        { "id": "D6", "name": "Tools and MCPs", "weight": 10, "mockCount": 7 },
+        { "id": "D7", "name": "Claude Code", "weight": 8, "mockCount": 6 },
+        { "id": "D8", "name": "Security and Safety", "weight": 8, "mockCount": 6 }
+      ]
+    },
+    {
+      "id": "CCAR-P",
+      "order": 3,
+      "week": 3,
+      "name": "Claude Certified Architect - Professional",
+      "shortName": "Architect Professional",
+      "tier": "Professional",
+      "blueprintVersion": "v1.1 (eff. Dec 7, 2026)",
+      "feeUsd": 175,
+      "officialQuestionCount": 70,
+      "scoredCount": 60,
+      "unscoredCount": 10,
+      "durationMinutes": 120,
+      "seatTimeMinutes": 135,
+      "passingScore": 720,
+      "studyStart": "2027-01-31",
+      "examDate": "2027-02-13",
+      "examCheckIn": "15:15 IST",
+      "examTimeSlot": "15:45 - 18:00 IST",
+      "accent": "#8b5cf6",
+      "sourceUrl": "https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional",
+      "description": "Senior architects designing, integrating, governing, and optimizing enterprise-grade Claude solutions across Direct API, Amazon Bedrock, Google Cloud Vertex AI, and Microsoft Foundry.",
+      "focusHighlights": [
+        "Enterprise integration, RAG pipelines & multi-cloud parity (Bedrock/Vertex/Foundry)",
+        "End-to-end solution design, multi-agent tradeoffs & ADRs",
+        "Evaluation frameworks, A/B testing & failure root-cause analysis",
+        "Governance, regulatory compliance, HITL gates & stakeholder handoff"
+      ],
+      "domains": [
+        { "id": "D1", "name": "Integration", "weight": 21, "mockCount": 15 },
+        { "id": "D2", "name": "Solution Design and Architecture", "weight": 18, "mockCount": 13 },
+        { "id": "D3", "name": "Evaluation, Testing, and Optimization", "weight": 17, "mockCount": 12 },
+        { "id": "D4", "name": "Governance, Safety, and Risk Management", "weight": 16, "mockCount": 11 },
+        { "id": "D5", "name": "Claude Models, Prompting, and Context Engineering", "weight": 13, "mockCount": 9 },
+        { "id": "D6", "name": "Developer Productivity and Operational Enablement", "weight": 8, "mockCount": 5 },
+        { "id": "D7", "name": "Stakeholder Communication and Lifecycle Management", "weight": 7, "mockCount": 5 }
+      ]
+    },
+    {
+      "id": "CCDV-P",
+      "order": 4,
+      "week": 4,
+      "name": "Claude Certified Developer - Professional",
+      "shortName": "Developer Professional",
+      "tier": "Professional",
+      "blueprintVersion": "2026 Current",
+      "feeUsd": 175,
+      "officialQuestionCount": 70,
+      "scoredCount": 60,
+      "unscoredCount": 10,
+      "durationMinutes": 120,
+      "seatTimeMinutes": 135,
+      "passingScore": 720,
+      "studyStart": "2027-02-14",
+      "examDate": "2027-02-27",
+      "examCheckIn": "15:15 IST",
+      "examTimeSlot": "15:45 - 18:00 IST",
+      "accent": "#0ea5e9",
+      "sourceUrl": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-professional",
+      "description": "Senior/staff engineers operating, scaling, securing, monitoring, and debugging production-grade Claude applications, multi-agent systems, and coding-agent fleets.",
+      "focusHighlights": [
+        "Production reliability, throughput, MCP hardening & RAG grounding at scale",
+        "Durable multi-agent orchestration, state recovery & memory architecture",
+        "OpenTelemetry instrumentation, LLM-as-a-judge & online QA pipelines",
+        "Runtime guardrails, PreToolUse hooks, incident response & cost/latency tuning"
+      ],
+      "domains": [
+        { "id": "D1", "name": "Production Integration, Reliability, and Knowledge Grounding", "weight": 20, "mockCount": 14 },
+        { "id": "D2", "name": "Advanced Agent Architecture and Orchestration", "weight": 17, "mockCount": 12 },
+        { "id": "D3", "name": "Observability and Production Monitoring", "weight": 12, "mockCount": 8 },
+        { "id": "D4", "name": "Evaluation Engineering and Quality Assurance", "weight": 12, "mockCount": 8 },
+        { "id": "D5", "name": "Runtime Guardrails and Production Security", "weight": 11, "mockCount": 8 },
+        { "id": "D6", "name": "Advanced Debugging and Incident Response", "weight": 10, "mockCount": 7 },
+        { "id": "D7", "name": "Agent Fleet Operations for Software Delivery", "weight": 10, "mockCount": 7 },
+        { "id": "D8", "name": "Cost and Latency Optimization at Scale", "weight": 8, "mockCount": 6 }
+      ]
+    }
+  ],
+  "models2026": [
+    {
+      "family": "Claude Haiku",
+      "apiId": "claude-haiku-5-5",
+      "inputPerMTok": "$0.10",
+      "outputPerMTok": "$0.50",
+      "latency": "Fastest",
+      "bestFor": "High-volume routing, classification, extraction, compaction, real-time chat widgets, lightweight subagents"
+    },
+    {
+      "family": "Claude Sonnet",
+      "apiId": "claude-sonnet-5-6",
+      "inputPerMTok": "$2.00",
+      "outputPerMTok": "$10.00",
+      "latency": "Fast",
+      "bestFor": "Default daily workhorse: coding, PR reviews, tool-calling agents, drafting, balanced production traffic"
+    },
+    {
+      "family": "Claude Opus",
+      "apiId": "claude-opus-5-6",
+      "inputPerMTok": "$4.00",
+      "outputPerMTok": "$20.00",
+      "latency": "Moderate",
+      "bestFor": "Long-running agentic coding, deep structural analysis, dense vision/charts, complex architecture & legal work"
+    },
+    {
+      "family": "Claude Fable",
+      "apiId": "claude-fable-5-2",
+      "inputPerMTok": "Premium tier",
+      "outputPerMTok": "Premium tier",
+      "latency": "Deep reasoning",
+      "bestFor": "Ultra-demanding reasoning paths, scientific/financial verification, long-horizon agentic workflows"
+    }
+  ],
+  "cloudDeploymentComparison": [
+    {
+      "platform": "Anthropic Direct API",
+      "auth": "ANTHROPIC_API_KEY",
+      "strengths": "Day-zero native features (Adaptive Thinking, Batch API, Prompt Caching, Code Execution, latest tools)",
+      "guardrails": "Native safety + custom app hooks",
+      "bestWhen": "Fastest feature access, minimal cloud middleware, direct billing"
+    },
+    {
+      "platform": "Amazon Bedrock",
+      "auth": "AWS IAM / SigV4 / Bedrock keys",
+      "strengths": "AWS EDP drawdown, VPC PrivateLink, KMS, HIPAA/FedRAMP, cross-region inference profiles",
+      "guardrails": "Amazon Bedrock Guardrails (PII, denied topics, injection)",
+      "bestWhen": "AWS-native enterprise, strict compliance & existing commit spend"
+    },
+    {
+      "platform": "Google Cloud Vertex AI",
+      "auth": "GCP IAM / Service Account OAuth",
+      "strengths": "BigQuery integration, Vertex Agent Dev Kit, GCP VPC-SC & data residency",
+      "guardrails": "Vertex safety filters + Model Armor",
+      "bestWhen": "GCP data pipelines, analytics & multi-model Gemini+Claude stacks"
+    },
+    {
+      "platform": "Microsoft Foundry",
+      "auth": "Entra ID / Managed Identity / API Key",
+      "strengths": "Unified Azure AI Projects hub (formerly Azure AI Foundry), MACC spend, centralized governance",
+      "guardrails": "Azure AI Content Safety",
+      "bestWhen": "Azure-standardized enterprises needing Entra ID & unified catalog"
+    }
+  ]
+}

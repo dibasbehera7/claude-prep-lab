@@ -1,0 +1,885 @@
+{
+  "generatedBy": "scripts/build_bank.py",
+  "totalQuestions": 1200,
+  "totalSets": 36,
+  "certs": {
+    "CCAO-F": {
+      "totalQuestions": 300,
+      "singleCount": 230,
+      "multiCount": 70,
+      "multiPct": 23.3,
+      "avgCorrectLen": 125.7,
+      "avgIncorrectLen": 123.6,
+      "lengthRatio": 1.017,
+      "letterDistribution": {
+        "A": 86,
+        "B": 93,
+        "C": 92,
+        "D": 82,
+        "E": 30,
+        "F": 10
+      },
+      "domainCounts": {
+        "Output Evaluation and Quality Control": 60,
+        "Workflow Design and Integration": 56,
+        "Responsible Use, Data Protection, and Governance": 51,
+        "Task Definition and Prompting": 46,
+        "Capability, Model, and Context Selection": 43,
+        "Configuration and Knowledge Management": 44
+      },
+      "sets": [
+        {
+          "setFile": "set_01_morning_1",
+          "setNumber": 1,
+          "title": "Foundations Warm-Up: Day 1 Morning",
+          "slot": "morning",
+          "day": 1,
+          "difficulty": "beginner",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 12,
+          "multiCount": 3,
+          "domainCounts": {
+            "Output Evaluation and Quality Control": 3,
+            "Workflow Design and Integration": 3,
+            "Responsible Use, Data Protection, and Governance": 3,
+            "Task Definition and Prompting": 2,
+            "Capability, Model, and Context Selection": 2,
+            "Configuration and Knowledge Management": 2
+          }
+        },
+        {
+          "setFile": "set_02_morning_2",
+          "setNumber": 2,
+          "title": "Foundations Warm-Up: Day 2 Morning",
+          "slot": "morning",
+          "day": 2,
+          "difficulty": "beginner",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 12,
+          "multiCount": 3,
+          "domainCounts": {
+            "Output Evaluation and Quality Control": 3,
+            "Workflow Design and Integration": 2,
+            "Responsible Use, Data Protection, and Governance": 3,
+            "Task Definition and Prompting": 3,
+            "Capability, Model, and Context Selection": 2,
+            "Configuration and Knowledge Management": 2
+          }
+        },
+        {
+          "setFile": "set_03_afternoon_1",
+          "setNumber": 3,
+          "title": "Applied Scenarios: Day 1 Afternoon",
+          "slot": "afternoon",
+          "day": 1,
+          "difficulty": "intermediate",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Output Evaluation and Quality Control": 3,
+            "Workflow Design and Integration": 3,
+            "Responsible Use, Data Protection, and Governance": 2,
+            "Task Definition and Prompting": 2,
+            "Capability, Model, and Context Selection": 2,
+            "Configuration and Knowledge Management": 3
+          }
+        },
+        {
+          "setFile": "set_04_afternoon_2",
+          "setNumber": 4,
+          "title": "Applied Scenarios: Day 2 Afternoon",
+          "slot": "afternoon",
+          "day": 2,
+          "difficulty": "intermediate",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Output Evaluation and Quality Control": 3,
+            "Workflow Design and Integration": 3,
+            "Responsible Use, Data Protection, and Governance": 2,
+            "Task Definition and Prompting": 2,
+            "Capability, Model, and Context Selection": 3,
+            "Configuration and Knowledge Management": 2
+          }
+        },
+        {
+          "setFile": "set_05_evening_1",
+          "setNumber": 5,
+          "title": "Deep Synthesis: Day 1 Evening",
+          "slot": "evening",
+          "day": 1,
+          "difficulty": "advanced",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Output Evaluation and Quality Control": 3,
+            "Workflow Design and Integration": 3,
+            "Responsible Use, Data Protection, and Governance": 3,
+            "Task Definition and Prompting": 2,
+            "Capability, Model, and Context Selection": 2,
+            "Configuration and Knowledge Management": 2
+          }
+        },
+        {
+          "setFile": "set_06_evening_2",
+          "setNumber": 6,
+          "title": "Deep Synthesis: Day 2 Evening",
+          "slot": "evening",
+          "day": 2,
+          "difficulty": "advanced",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Output Evaluation and Quality Control": 3,
+            "Workflow Design and Integration": 3,
+            "Responsible Use, Data Protection, and Governance": 2,
+            "Task Definition and Prompting": 2,
+            "Capability, Model, and Context Selection": 2,
+            "Configuration and Knowledge Management": 3
+          }
+        },
+        {
+          "setFile": "set_07_full_mock",
+          "setNumber": 7,
+          "title": "Full-Length Official-Weighted Mock Exam (70 Qs)",
+          "slot": "full_mock",
+          "day": 3,
+          "difficulty": "mixed",
+          "recommendedMinutes": 120,
+          "questionCount": 70,
+          "singleCount": 54,
+          "multiCount": 16,
+          "domainCounts": {
+            "Output Evaluation and Quality Control": 14,
+            "Workflow Design and Integration": 13,
+            "Responsible Use, Data Protection, and Governance": 12,
+            "Task Definition and Prompting": 11,
+            "Capability, Model, and Context Selection": 10,
+            "Configuration and Knowledge Management": 10
+          }
+        },
+        {
+          "setFile": "set_08_full_mock_2",
+          "setNumber": 8,
+          "title": "Official Full Mock #2 — v1.1 Dec 2026 Focus (70 Qs)",
+          "slot": "full_mock",
+          "day": 4,
+          "difficulty": "mixed",
+          "recommendedMinutes": 120,
+          "questionCount": 70,
+          "singleCount": 54,
+          "multiCount": 16,
+          "domainCounts": {
+            "Output Evaluation and Quality Control": 14,
+            "Workflow Design and Integration": 13,
+            "Responsible Use, Data Protection, and Governance": 12,
+            "Task Definition and Prompting": 11,
+            "Capability, Model, and Context Selection": 10,
+            "Configuration and Knowledge Management": 10
+          }
+        },
+        {
+          "setFile": "set_09_full_mock_3",
+          "setNumber": 9,
+          "title": "Official Full Mock #3 — Capstone Scenario Synthesis (70 Qs)",
+          "slot": "full_mock",
+          "day": 5,
+          "difficulty": "mixed",
+          "recommendedMinutes": 120,
+          "questionCount": 70,
+          "singleCount": 54,
+          "multiCount": 16,
+          "domainCounts": {
+            "Output Evaluation and Quality Control": 14,
+            "Workflow Design and Integration": 13,
+            "Responsible Use, Data Protection, and Governance": 12,
+            "Task Definition and Prompting": 11,
+            "Capability, Model, and Context Selection": 10,
+            "Configuration and Knowledge Management": 10
+          }
+        }
+      ]
+    },
+    "CCDV-F": {
+      "totalQuestions": 300,
+      "singleCount": 229,
+      "multiCount": 71,
+      "multiPct": 23.7,
+      "avgCorrectLen": 114.9,
+      "avgIncorrectLen": 110.9,
+      "lengthRatio": 1.036,
+      "letterDistribution": {
+        "A": 89,
+        "B": 92,
+        "C": 86,
+        "D": 84,
+        "E": 29,
+        "F": 10
+      },
+      "domainCounts": {
+        "Applications and Integration": 60,
+        "Agents and Workflows": 51,
+        "Prompt and Context Engineering": 44,
+        "Model Selection and Optimization": 35,
+        "Eval, Testing, and Debugging": 30,
+        "Tools and MCPs": 30,
+        "Claude Code": 25,
+        "Security and Safety": 25
+      },
+      "sets": [
+        {
+          "setFile": "set_01_morning_1",
+          "setNumber": 1,
+          "title": "Morning Warmup 1: Developer Foundations",
+          "slot": "morning",
+          "day": 1,
+          "difficulty": "beginner",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 12,
+          "multiCount": 3,
+          "domainCounts": {
+            "Applications and Integration": 3,
+            "Agents and Workflows": 3,
+            "Prompt and Context Engineering": 2,
+            "Model Selection and Optimization": 2,
+            "Eval, Testing, and Debugging": 2,
+            "Tools and MCPs": 1,
+            "Claude Code": 1,
+            "Security and Safety": 1
+          }
+        },
+        {
+          "setFile": "set_02_morning_2",
+          "setNumber": 2,
+          "title": "Morning Warmup 2: Core APIs & Tooling",
+          "slot": "morning",
+          "day": 2,
+          "difficulty": "beginner",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 12,
+          "multiCount": 3,
+          "domainCounts": {
+            "Applications and Integration": 3,
+            "Agents and Workflows": 2,
+            "Prompt and Context Engineering": 3,
+            "Model Selection and Optimization": 2,
+            "Eval, Testing, and Debugging": 1,
+            "Tools and MCPs": 2,
+            "Claude Code": 1,
+            "Security and Safety": 1
+          }
+        },
+        {
+          "setFile": "set_03_afternoon_1",
+          "setNumber": 3,
+          "title": "Afternoon Practice 1: Integration & Patterns",
+          "slot": "afternoon",
+          "day": 1,
+          "difficulty": "intermediate",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Applications and Integration": 3,
+            "Agents and Workflows": 3,
+            "Prompt and Context Engineering": 2,
+            "Model Selection and Optimization": 2,
+            "Eval, Testing, and Debugging": 1,
+            "Tools and MCPs": 2,
+            "Claude Code": 1,
+            "Security and Safety": 1
+          }
+        },
+        {
+          "setFile": "set_04_afternoon_2",
+          "setNumber": 4,
+          "title": "Afternoon Practice 2: State, Evals & Hardening",
+          "slot": "afternoon",
+          "day": 2,
+          "difficulty": "intermediate",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Applications and Integration": 3,
+            "Agents and Workflows": 2,
+            "Prompt and Context Engineering": 3,
+            "Model Selection and Optimization": 2,
+            "Eval, Testing, and Debugging": 2,
+            "Tools and MCPs": 1,
+            "Claude Code": 1,
+            "Security and Safety": 1
+          }
+        },
+        {
+          "setFile": "set_05_evening_1",
+          "setNumber": 5,
+          "title": "Evening Deep-Dive 1: Production Tradeoffs",
+          "slot": "evening",
+          "day": 1,
+          "difficulty": "advanced",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 10,
+          "multiCount": 5,
+          "domainCounts": {
+            "Applications and Integration": 3,
+            "Agents and Workflows": 3,
+            "Prompt and Context Engineering": 2,
+            "Model Selection and Optimization": 2,
+            "Eval, Testing, and Debugging": 1,
+            "Tools and MCPs": 1,
+            "Claude Code": 2,
+            "Security and Safety": 1
+          }
+        },
+        {
+          "setFile": "set_06_evening_2",
+          "setNumber": 6,
+          "title": "Evening Deep-Dive 2: Resilience & Operations",
+          "slot": "evening",
+          "day": 2,
+          "difficulty": "advanced",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Applications and Integration": 3,
+            "Agents and Workflows": 2,
+            "Prompt and Context Engineering": 2,
+            "Model Selection and Optimization": 1,
+            "Eval, Testing, and Debugging": 2,
+            "Tools and MCPs": 2,
+            "Claude Code": 1,
+            "Security and Safety": 2
+          }
+        },
+        {
+          "setFile": "set_07_full_mock",
+          "setNumber": 7,
+          "title": "Full-Length Official-Weighted Mock Exam (70 Qs)",
+          "slot": "full_mock",
+          "day": 3,
+          "difficulty": "mixed",
+          "recommendedMinutes": 120,
+          "questionCount": 70,
+          "singleCount": 54,
+          "multiCount": 16,
+          "domainCounts": {
+            "Applications and Integration": 14,
+            "Agents and Workflows": 12,
+            "Prompt and Context Engineering": 10,
+            "Model Selection and Optimization": 8,
+            "Eval, Testing, and Debugging": 7,
+            "Tools and MCPs": 7,
+            "Claude Code": 6,
+            "Security and Safety": 6
+          }
+        },
+        {
+          "setFile": "set_08_full_mock_2",
+          "setNumber": 8,
+          "title": "Official Full Mock #2 — v1.1 Dec 2026 Focus (70 Qs)",
+          "slot": "full_mock",
+          "day": 4,
+          "difficulty": "mixed",
+          "recommendedMinutes": 120,
+          "questionCount": 70,
+          "singleCount": 54,
+          "multiCount": 16,
+          "domainCounts": {
+            "Applications and Integration": 14,
+            "Agents and Workflows": 12,
+            "Prompt and Context Engineering": 10,
+            "Model Selection and Optimization": 8,
+            "Eval, Testing, and Debugging": 7,
+            "Tools and MCPs": 7,
+            "Claude Code": 6,
+            "Security and Safety": 6
+          }
+        },
+        {
+          "setFile": "set_09_full_mock_3",
+          "setNumber": 9,
+          "title": "Official Full Mock #3 — Capstone Scenario Synthesis (70 Qs)",
+          "slot": "full_mock",
+          "day": 5,
+          "difficulty": "mixed",
+          "recommendedMinutes": 120,
+          "questionCount": 70,
+          "singleCount": 54,
+          "multiCount": 16,
+          "domainCounts": {
+            "Applications and Integration": 14,
+            "Agents and Workflows": 12,
+            "Prompt and Context Engineering": 10,
+            "Model Selection and Optimization": 8,
+            "Eval, Testing, and Debugging": 7,
+            "Tools and MCPs": 7,
+            "Claude Code": 6,
+            "Security and Safety": 6
+          }
+        }
+      ]
+    },
+    "CCAR-P": {
+      "totalQuestions": 300,
+      "singleCount": 229,
+      "multiCount": 71,
+      "multiPct": 23.7,
+      "avgCorrectLen": 148.0,
+      "avgIncorrectLen": 141.4,
+      "lengthRatio": 1.046,
+      "letterDistribution": {
+        "A": 87,
+        "B": 90,
+        "C": 88,
+        "D": 84,
+        "E": 31,
+        "F": 9
+      },
+      "domainCounts": {
+        "Integration": 63,
+        "Solution Design and Architecture": 55,
+        "Evaluation, Testing, and Optimization": 52,
+        "Governance, Safety, and Risk Management": 48,
+        "Claude Models, Prompting, and Context Engineering": 39,
+        "Developer Productivity and Operational Enablement": 22,
+        "Stakeholder Communication and Lifecycle Management": 21
+      },
+      "sets": [
+        {
+          "setFile": "set_01_morning_1",
+          "setNumber": 1,
+          "title": "Enterprise Foundations & Multi-Cloud Integration (Morning 1)",
+          "slot": "morning",
+          "day": 1,
+          "difficulty": "beginner",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 12,
+          "multiCount": 3,
+          "domainCounts": {
+            "Integration": 3,
+            "Solution Design and Architecture": 3,
+            "Evaluation, Testing, and Optimization": 2,
+            "Governance, Safety, and Risk Management": 2,
+            "Claude Models, Prompting, and Context Engineering": 2,
+            "Developer Productivity and Operational Enablement": 2,
+            "Stakeholder Communication and Lifecycle Management": 1
+          }
+        },
+        {
+          "setFile": "set_02_morning_2",
+          "setNumber": 2,
+          "title": "Cloud Parity, RAG Chunking & Governance Basics (Morning 2)",
+          "slot": "morning",
+          "day": 2,
+          "difficulty": "beginner",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 12,
+          "multiCount": 3,
+          "domainCounts": {
+            "Integration": 3,
+            "Solution Design and Architecture": 2,
+            "Evaluation, Testing, and Optimization": 3,
+            "Governance, Safety, and Risk Management": 3,
+            "Claude Models, Prompting, and Context Engineering": 2,
+            "Developer Productivity and Operational Enablement": 1,
+            "Stakeholder Communication and Lifecycle Management": 1
+          }
+        },
+        {
+          "setFile": "set_03_afternoon_1",
+          "setNumber": 3,
+          "title": "Enterprise RAG, Multi-Agent Tradeoffs & A/B Evals (Afternoon 1)",
+          "slot": "afternoon",
+          "day": 1,
+          "difficulty": "intermediate",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Integration": 3,
+            "Solution Design and Architecture": 3,
+            "Evaluation, Testing, and Optimization": 3,
+            "Governance, Safety, and Risk Management": 2,
+            "Claude Models, Prompting, and Context Engineering": 2,
+            "Developer Productivity and Operational Enablement": 1,
+            "Stakeholder Communication and Lifecycle Management": 1
+          }
+        },
+        {
+          "setFile": "set_04_afternoon_2",
+          "setNumber": 4,
+          "title": "Enterprise Security, Multi-Cloud & Cost Engineering (Afternoon 2)",
+          "slot": "afternoon",
+          "day": 2,
+          "difficulty": "intermediate",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Integration": 3,
+            "Solution Design and Architecture": 3,
+            "Evaluation, Testing, and Optimization": 2,
+            "Governance, Safety, and Risk Management": 3,
+            "Claude Models, Prompting, and Context Engineering": 2,
+            "Developer Productivity and Operational Enablement": 1,
+            "Stakeholder Communication and Lifecycle Management": 1
+          }
+        },
+        {
+          "setFile": "set_05_evening_1",
+          "setNumber": 5,
+          "title": "Complex Multi-Agent Systems, Zero-Trust & Eval Science (Evening 1)",
+          "slot": "evening",
+          "day": 1,
+          "difficulty": "advanced",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 10,
+          "multiCount": 5,
+          "domainCounts": {
+            "Integration": 3,
+            "Solution Design and Architecture": 3,
+            "Evaluation, Testing, and Optimization": 3,
+            "Governance, Safety, and Risk Management": 2,
+            "Claude Models, Prompting, and Context Engineering": 2,
+            "Developer Productivity and Operational Enablement": 1,
+            "Stakeholder Communication and Lifecycle Management": 1
+          }
+        },
+        {
+          "setFile": "set_06_evening_2",
+          "setNumber": 6,
+          "title": "Enterprise Hardening, Regulatory Audits & Architecture Mastery (Evening 2)",
+          "slot": "evening",
+          "day": 2,
+          "difficulty": "advanced",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Integration": 3,
+            "Solution Design and Architecture": 2,
+            "Evaluation, Testing, and Optimization": 3,
+            "Governance, Safety, and Risk Management": 3,
+            "Claude Models, Prompting, and Context Engineering": 2,
+            "Developer Productivity and Operational Enablement": 1,
+            "Stakeholder Communication and Lifecycle Management": 1
+          }
+        },
+        {
+          "setFile": "set_07_full_mock",
+          "setNumber": 7,
+          "title": "Full-Length Official-Weighted Mock Exam (70 Qs)",
+          "slot": "full_mock",
+          "day": 3,
+          "difficulty": "mixed",
+          "recommendedMinutes": 120,
+          "questionCount": 70,
+          "singleCount": 54,
+          "multiCount": 16,
+          "domainCounts": {
+            "Integration": 15,
+            "Solution Design and Architecture": 13,
+            "Evaluation, Testing, and Optimization": 12,
+            "Governance, Safety, and Risk Management": 11,
+            "Claude Models, Prompting, and Context Engineering": 9,
+            "Developer Productivity and Operational Enablement": 5,
+            "Stakeholder Communication and Lifecycle Management": 5
+          }
+        },
+        {
+          "setFile": "set_08_full_mock_2",
+          "setNumber": 8,
+          "title": "Official Full Mock #2 — v1.1 Dec 2026 Focus (70 Qs)",
+          "slot": "full_mock",
+          "day": 4,
+          "difficulty": "mixed",
+          "recommendedMinutes": 120,
+          "questionCount": 70,
+          "singleCount": 54,
+          "multiCount": 16,
+          "domainCounts": {
+            "Integration": 15,
+            "Solution Design and Architecture": 13,
+            "Evaluation, Testing, and Optimization": 12,
+            "Governance, Safety, and Risk Management": 11,
+            "Claude Models, Prompting, and Context Engineering": 9,
+            "Developer Productivity and Operational Enablement": 5,
+            "Stakeholder Communication and Lifecycle Management": 5
+          }
+        },
+        {
+          "setFile": "set_09_full_mock_3",
+          "setNumber": 9,
+          "title": "Official Full Mock #3 — Capstone Scenario Synthesis (70 Qs)",
+          "slot": "full_mock",
+          "day": 5,
+          "difficulty": "mixed",
+          "recommendedMinutes": 120,
+          "questionCount": 70,
+          "singleCount": 54,
+          "multiCount": 16,
+          "domainCounts": {
+            "Integration": 15,
+            "Solution Design and Architecture": 13,
+            "Evaluation, Testing, and Optimization": 12,
+            "Governance, Safety, and Risk Management": 11,
+            "Claude Models, Prompting, and Context Engineering": 9,
+            "Developer Productivity and Operational Enablement": 5,
+            "Stakeholder Communication and Lifecycle Management": 5
+          }
+        }
+      ]
+    },
+    "CCDV-P": {
+      "totalQuestions": 300,
+      "singleCount": 230,
+      "multiCount": 70,
+      "multiPct": 23.3,
+      "avgCorrectLen": 137.7,
+      "avgIncorrectLen": 138.1,
+      "lengthRatio": 0.997,
+      "letterDistribution": {
+        "A": 90,
+        "B": 91,
+        "C": 86,
+        "D": 83,
+        "E": 31,
+        "F": 13
+      },
+      "domainCounts": {
+        "Production Integration, Reliability, and Knowledge Grounding": 60,
+        "Advanced Agent Architecture and Orchestration": 51,
+        "Observability and Production Monitoring": 35,
+        "Evaluation Engineering and Quality Assurance": 35,
+        "Runtime Guardrails and Production Security": 34,
+        "Advanced Debugging and Incident Response": 30,
+        "Agent Fleet Operations for Software Delivery": 30,
+        "Cost and Latency Optimization at Scale": 25
+      },
+      "sets": [
+        {
+          "setFile": "set_01_morning_1",
+          "setNumber": 1,
+          "title": "Morning Drill 1: Production Fundamentals & Reliability",
+          "slot": "morning",
+          "day": 1,
+          "difficulty": "beginner",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 12,
+          "multiCount": 3,
+          "domainCounts": {
+            "Production Integration, Reliability, and Knowledge Grounding": 3,
+            "Advanced Agent Architecture and Orchestration": 3,
+            "Observability and Production Monitoring": 2,
+            "Evaluation Engineering and Quality Assurance": 2,
+            "Runtime Guardrails and Production Security": 2,
+            "Advanced Debugging and Incident Response": 1,
+            "Agent Fleet Operations for Software Delivery": 1,
+            "Cost and Latency Optimization at Scale": 1
+          }
+        },
+        {
+          "setFile": "set_02_morning_2",
+          "setNumber": 2,
+          "title": "Morning Drill 2: Hardening MCP, State, & Guardrails",
+          "slot": "morning",
+          "day": 2,
+          "difficulty": "beginner",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 12,
+          "multiCount": 3,
+          "domainCounts": {
+            "Production Integration, Reliability, and Knowledge Grounding": 3,
+            "Advanced Agent Architecture and Orchestration": 2,
+            "Observability and Production Monitoring": 2,
+            "Evaluation Engineering and Quality Assurance": 2,
+            "Runtime Guardrails and Production Security": 1,
+            "Advanced Debugging and Incident Response": 2,
+            "Agent Fleet Operations for Software Delivery": 2,
+            "Cost and Latency Optimization at Scale": 1
+          }
+        },
+        {
+          "setFile": "set_03_afternoon_1",
+          "setNumber": 3,
+          "title": "Afternoon Drill 1: Multi-Cloud Failover, Sagas & Online QA",
+          "slot": "afternoon",
+          "day": 1,
+          "difficulty": "intermediate",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Production Integration, Reliability, and Knowledge Grounding": 3,
+            "Advanced Agent Architecture and Orchestration": 3,
+            "Observability and Production Monitoring": 2,
+            "Evaluation Engineering and Quality Assurance": 2,
+            "Runtime Guardrails and Production Security": 2,
+            "Advanced Debugging and Incident Response": 1,
+            "Agent Fleet Operations for Software Delivery": 1,
+            "Cost and Latency Optimization at Scale": 1
+          }
+        },
+        {
+          "setFile": "set_04_afternoon_2",
+          "setNumber": 4,
+          "title": "Afternoon Drill 2: Deep Observability, Thinking & Code Execution",
+          "slot": "afternoon",
+          "day": 2,
+          "difficulty": "intermediate",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Production Integration, Reliability, and Knowledge Grounding": 3,
+            "Advanced Agent Architecture and Orchestration": 2,
+            "Observability and Production Monitoring": 2,
+            "Evaluation Engineering and Quality Assurance": 2,
+            "Runtime Guardrails and Production Security": 1,
+            "Advanced Debugging and Incident Response": 2,
+            "Agent Fleet Operations for Software Delivery": 2,
+            "Cost and Latency Optimization at Scale": 1
+          }
+        },
+        {
+          "setFile": "set_05_evening_1",
+          "setNumber": 5,
+          "title": "Evening Drill 1: Staff-Level Resilience, Caching & Security",
+          "slot": "evening",
+          "day": 1,
+          "difficulty": "advanced",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Production Integration, Reliability, and Knowledge Grounding": 3,
+            "Advanced Agent Architecture and Orchestration": 3,
+            "Observability and Production Monitoring": 2,
+            "Evaluation Engineering and Quality Assurance": 1,
+            "Runtime Guardrails and Production Security": 2,
+            "Advanced Debugging and Incident Response": 1,
+            "Agent Fleet Operations for Software Delivery": 1,
+            "Cost and Latency Optimization at Scale": 2
+          }
+        },
+        {
+          "setFile": "set_06_evening_2",
+          "setNumber": 6,
+          "title": "Evening Drill 2: Complex Incidents, Fleet Scaling & Optimization",
+          "slot": "evening",
+          "day": 2,
+          "difficulty": "advanced",
+          "recommendedMinutes": 25,
+          "questionCount": 15,
+          "singleCount": 11,
+          "multiCount": 4,
+          "domainCounts": {
+            "Production Integration, Reliability, and Knowledge Grounding": 3,
+            "Advanced Agent Architecture and Orchestration": 2,
+            "Observability and Production Monitoring": 1,
+            "Evaluation Engineering and Quality Assurance": 2,
+            "Runtime Guardrails and Production Security": 2,
+            "Advanced Debugging and Incident Response": 2,
+            "Agent Fleet Operations for Software Delivery": 2,
+            "Cost and Latency Optimization at Scale": 1
+          }
+        },
+        {
+          "setFile": "set_07_full_mock",
+          "setNumber": 7,
+          "title": "Full-Length Official-Weighted Mock Exam (70 Qs)",
+          "slot": "full_mock",
+          "day": 3,
+          "difficulty": "mixed",
+          "recommendedMinutes": 120,
+          "questionCount": 70,
+          "singleCount": 54,
+          "multiCount": 16,
+          "domainCounts": {
+            "Production Integration, Reliability, and Knowledge Grounding": 14,
+            "Advanced Agent Architecture and Orchestration": 12,
+            "Observability and Production Monitoring": 8,
+            "Evaluation Engineering and Quality Assurance": 8,
+            "Runtime Guardrails and Production Security": 8,
+            "Advanced Debugging and Incident Response": 7,
+            "Agent Fleet Operations for Software Delivery": 7,
+            "Cost and Latency Optimization at Scale": 6
+          }
+        },
+        {
+          "setFile": "set_08_full_mock_2",
+          "setNumber": 8,
+          "title": "Official Full Mock #2 — Production Ops Focus (70 Qs)",
+          "slot": "full_mock",
+          "day": 4,
+          "difficulty": "mixed",
+          "recommendedMinutes": 120,
+          "questionCount": 70,
+          "singleCount": 54,
+          "multiCount": 16,
+          "domainCounts": {
+            "Production Integration, Reliability, and Knowledge Grounding": 14,
+            "Advanced Agent Architecture and Orchestration": 12,
+            "Observability and Production Monitoring": 8,
+            "Evaluation Engineering and Quality Assurance": 8,
+            "Runtime Guardrails and Production Security": 8,
+            "Advanced Debugging and Incident Response": 7,
+            "Agent Fleet Operations for Software Delivery": 7,
+            "Cost and Latency Optimization at Scale": 6
+          }
+        },
+        {
+          "setFile": "set_09_full_mock_3",
+          "setNumber": 9,
+          "title": "Official Full Mock #3 — Capstone Scenario Synthesis (70 Qs)",
+          "slot": "full_mock",
+          "day": 5,
+          "difficulty": "mixed",
+          "recommendedMinutes": 120,
+          "questionCount": 70,
+          "singleCount": 54,
+          "multiCount": 16,
+          "domainCounts": {
+            "Production Integration, Reliability, and Knowledge Grounding": 14,
+            "Advanced Agent Architecture and Orchestration": 12,
+            "Observability and Production Monitoring": 8,
+            "Evaluation Engineering and Quality Assurance": 8,
+            "Runtime Guardrails and Production Security": 8,
+            "Advanced Debugging and Incident Response": 7,
+            "Agent Fleet Operations for Software Delivery": 7,
+            "Cost and Latency Optimization at Scale": 6
+          }
+        }
+      ]
+    }
+  }
+}

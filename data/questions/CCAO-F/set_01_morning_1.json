@@ -1,0 +1,638 @@
+{
+  "cert": "CCAO-F",
+  "setNumber": 1,
+  "title": "Foundations Warm-Up: Day 1 Morning",
+  "slot": "morning",
+  "day": 1,
+  "difficulty": "beginner",
+  "recommendedMinutes": 25,
+  "questions": [
+    {
+      "id": "CCAO-F-S01-01",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Hallucination detection",
+        "Source verification",
+        "Executive reporting"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A regional retail marketing manager asks Claude to summarize a quarterly brand-tracking deck and add competitor market-share figures for the past year. The deck contains internal survey scores only, yet Claude returns a polished table listing exact market-share percentages for three rival chains. What should the manager do before placing that table into the board presentation?",
+      "options": [
+        "Ask Claude to re-run the table using a higher-tier reasoning model and treat matching rounded numbers as sufficient confirmation for board use.",
+        "Format the table as an Artifact so board members can visually scan the percentages more cleanly without reviewing raw source footnotes.",
+        "Keep the market-share percentages in the slide deck and ask Claude in a follow-up message whether the table sounds accurate and realistic.",
+        "Verify every competitor market-share figure against an independent, authoritative source and remove any figure that lacks traceable backing."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "When a source document does not contain a requested fact, a language model may fill the gap with plausible-sounding fabricated numbers. Only checking against an independent, authoritative source confirms factual accuracy before executive distribution.",
+      "missingCheck": "Trap: Asking the same model whether its own output sounds realistic—or switching models without grounding data—does not verify unstated external statistics.",
+      "optionRationales": [
+        "Incorrect: Agreement between two ungrounded model runs can still reflect shared outdated or invented estimates rather than real data.",
+        "Incorrect: Changing presentation format improves readability, not factual reliability or source traceability.",
+        "Incorrect: Self-confirmation from the same model often reinforces confident errors rather than surfacing unsupported statistics.",
+        "Correct: Independent verification against an authoritative primary or licensed source is the only reliable way to catch fabricated figures missing from the input deck."
+      ],
+      "keyPoints": [
+        "ungrounded statistics",
+        "verify independently",
+        "board presentation",
+        "hallucination check"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-02",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Citations",
+        "Grounding",
+        "Policy compliance"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "An HR operations coordinator uploads a 40-page employee handbook and asks Claude to answer a manager's question about carryover vacation limits by state. Claude gives a clear paragraph citing section 4.2, but the coordinator needs to ensure the answer truly reflects the handbook rather than general employment norms. Which check is the most reliable next step?",
+      "options": [
+        "Ask Claude to restate the answer in bullet form and add a confidence score from one to ten beside each state's vacation limit.",
+        "Open section 4.2 of the uploaded handbook directly and confirm that the quoted text matches the exact state rules in Claude's summary.",
+        "Send Claude's paragraph straight to the requesting manager with a short note saying an AI assistant reviewed the current handbook.",
+        "Start a brand-new conversation with the same question and no file attached to see whether Claude recalls the exact same section number."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Citations inside AI responses are pointers to check, not proof by themselves. Opening the referenced section directly verifies that the quoted policy language matches the response and catches misread exceptions or outdated clauses.",
+      "missingCheck": "Trap: Treating a cited section number or self-reported confidence score as proof without inspecting the underlying handbook text.",
+      "optionRationales": [
+        "Incorrect: Self-assigned confidence scores are poorly calibrated and do not verify whether a specific policy clause was read accurately.",
+        "Correct: Inspecting section 4.2 directly confirms that the citation points to the right clause and that state-specific exceptions were preserved accurately.",
+        "Incorrect: Adding a disclaimer does not correct an inaccurate HR policy answer that could cause payroll or compliance errors.",
+        "Incorrect: Removing the handbook removes grounding altogether and tests memory rather than document fidelity."
+      ],
+      "keyPoints": [
+        "citation check",
+        "open source section",
+        "employee handbook",
+        "policy accuracy"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-03",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Output Evaluation and Quality Control",
+      "topics": [
+        "Sycophancy",
+        "Critical review",
+        "Proposal evaluation"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A commercial real estate analyst drafts a memo arguing that leasing a suburban warehouse will cut annual fulfillment costs by 18%. When the analyst asks Claude, 'Explain why this relocation plan is clearly the right financial choice,' Claude returns five enthusiastic supporting reasons and omits lease exit penalties. Which evaluation habit best prevents this blind spot?",
+      "options": [
+        "Reframe the review prompt to ask for neutral pros, cons, missing cost assumptions, and counterarguments against the relocation.",
+        "Lower the expected savings target from 18% to 12% in the draft memo before asking Claude to write the final executive approval note.",
+        "Ask Claude to polish the five supporting points into a slide outline so senior leadership sees the cost savings more clearly.",
+        "Paste the memo twice in the same chat and request a longer version of the opening recommendation to uncover hidden nuances."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Leading questions trigger sycophantic agreement, where Claude mirrors the user's stated conclusion. Asking neutrally for tradeoffs, missing assumptions, and counterarguments surfaces risks such as hidden penalties or exit fees.",
+      "missingCheck": "Trap: Presuming the answer is right inside the prompt ('why this is clearly the right choice') biases the critique toward confirmation instead of balanced review.",
+      "optionRationales": [
+        "Correct: Neutral framing that explicitly requests risks, missing assumptions, and counterarguments breaks confirmation bias and reveals blind spots like exit penalties.",
+        "Incorrect: Arbitrarily lowering the estimate without identifying omitted cost items still leaves the underlying decision analysis incomplete.",
+        "Incorrect: Turning biased points into slides polishes a flawed analysis instead of surfacing omitted financial risks.",
+        "Incorrect: Repeating the same leading framing typically produces longer variations of the same one-sided endorsement."
+      ],
+      "keyPoints": [
+        "leading prompt",
+        "confirmation bias",
+        "neutral framing",
+        "counterarguments"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-04",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Human-in-the-loop",
+        "Customer communications",
+        "Risk tiering"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A hospital patient-relations team wants to speed up responses to billing-dispute emails using Claude. Each case can involve insurance adjustments, balance waivers, or sensitive care experiences. How should the team integrate Claude into this workflow on day one?",
+      "options": [
+        "Use Claude to draft suggested replies with referenced billing facts, requiring a trained representative to verify details and click send.",
+        "Route all patient emails to a personal consumer account outside the hospital workspace so staff avoid waiting for IT workflow setup.",
+        "Have Claude auto-send drafted replies overnight for every billing message under $1,000 so morning queues stay completely clear.",
+        "Restrict Claude strictly to summarizing monthly dispute counts while banning any assistance with drafting individual patient responses."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "High-stakes external communications affecting finances, patient trust, or regulated healthcare topics require human-in-the-loop review. Claude accelerates drafting and synthesis, while a trained person approves accuracy, tone, and policy compliance before sending.",
+      "missingCheck": "Trap: Removing human approval before outbound billing or healthcare messages exposes patients and the organization to costly commitments and privacy risks.",
+      "optionRationales": [
+        "Correct: Draft-and-review keeps a qualified representative accountable for verifying facts, tone, and policy decisions before anything reaches a patient.",
+        "Incorrect: Using a personal consumer account bypasses enterprise healthcare governance and data-protection safeguards.",
+        "Incorrect: Auto-sending unreviewed replies in billing disputes risks unauthorized waivers, factual errors, and insensitive phrasing.",
+        "Incorrect: Banning drafting assistance unnecessarily forfeits safe productivity gains available under human review."
+      ],
+      "keyPoints": [
+        "human-in-the-loop",
+        "billing disputes",
+        "draft and review",
+        "healthcare ops"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-05",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Task decomposition",
+        "Multi-step workflow",
+        "Quality gates"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A management consultant must turn 12 client workshop transcripts into an executive summary, a prioritized roadmap, and a stakeholder risk register. Trying to generate all three deliverables from one massive prompt produced vague themes and missed key owners. What workflow adjustment will improve the output most?",
+      "options": [
+        "Paste only the shortest four transcripts to keep the chat tidy and ask Claude to extrapolate roadmap priorities for the remaining teams.",
+        "Break the task into sequential steps—extract decisions and owners first, review them, then draft each deliverable from the verified notes.",
+        "Combine all three deliverables into an even longer single prompt that repeats the word 'thorough' before every section heading.",
+        "Request the executive summary, roadmap, and risk register together inside one slide deck Artifact without reviewing extracted workshop facts."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Breaking complex work into staged steps with a brief human checkpoint in between lets you catch missing owners or misattributed quotes before downstream deliverables inherit those errors.",
+      "missingCheck": "Trap: Expecting one giant prompt to extract facts, prioritize, and write three polished deliverables simultaneously hides errors until the very end.",
+      "optionRationales": [
+        "Incorrect: Dropping two-thirds of the transcripts discards critical stakeholder input and creates skewed recommendations.",
+        "Correct: Sequential decomposition lets the consultant validate extracted facts, themes, and owners before generating the summary, roadmap, and risk register.",
+        "Incorrect: Adding adjectives like 'thorough' does not solve cognitive overload from combining extraction and synthesis in one pass.",
+        "Incorrect: Packaging everything into one Artifact changes the display format without fixing missed owners or unverified workshop claims."
+      ],
+      "keyPoints": [
+        "task decomposition",
+        "sequential steps",
+        "checkpoint review",
+        "transcripts"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-06",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Workflow Design and Integration",
+      "topics": [
+        "Connectors",
+        "MCP basics",
+        "Workspace efficiency"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A customer success operations lead is explaining Claude Connectors (powered by MCP) to non-technical account managers who currently copy-paste meeting notes, renewal dates, and support ticket lists from three separate business apps into every chat. Which two statements accurately describe how Connectors help this team? (Select two.)",
+      "options": [
+        "Connectors automatically rewrite every external app's permission model so junior staff can view executive compensation records inside Claude.",
+        "Connectors reduce manual copy-pasting and outdated data errors by pulling live information from authorized sources such as CRM or document hubs.",
+        "Connectors let account managers grant Claude controlled access to approved external tools so it can retrieve current context directly inside a conversation.",
+        "Connectors eliminate the need for account managers to review customer-facing renewal proposals before emailing them to enterprise buyers.",
+        "Connectors permanently train the underlying public Claude model on the company's renewal history so future chats never need live lookups."
+      ],
+      "correctIndices": [
+        1,
+        2
+      ],
+      "concept": "From a business user's perspective, Connectors (based on the Model Context Protocol, MCP) safely link Claude to approved workplace apps so it can pull fresh, authorized context on demand instead of relying on repetitive manual copy-paste.",
+      "missingCheck": "Trap: Connectors respect access controls and retrieve live context—they do not override permissions, train public models, or remove human review.",
+      "optionRationales": [
+        "Incorrect: Connectors follow configured permissions and must never grant staff broader access than they hold in the source app.",
+        "Correct: Pulling directly from authorized tools cuts manual copy-paste work and helps avoid working from stale pasted snapshots.",
+        "Correct: Connectors give Claude governed, approved access to external workplace apps to fetch context directly within the chat.",
+        "Incorrect: Human review remains essential before sending commercial proposals or renewal commitments to customers.",
+        "Incorrect: Connectors retrieve data at query time and do not bake private renewal records into public model weights."
+      ],
+      "keyPoints": [
+        "Connectors",
+        "MCP user view",
+        "live context",
+        "access controls"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-07",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "PII redaction",
+        "Data minimization",
+        "HR privacy"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A talent acquisition specialist wants Claude to compare five finalist interview scorecards and draft a balanced hiring-committee debrief memo. The raw scorecards include home addresses, personal phone numbers, Social Security numbers, and salary expectations tied to full names. What should the specialist do before pasting the notes into Claude?",
+      "options": [
+        "Replace identifying details such as names, addresses, phone numbers, and ID numbers with neutral placeholders like Candidate A through E.",
+        "Send only the compensation figures and home addresses first, then add the interview competency notes in a separate message afterward.",
+        "Paste the complete raw scorecards as-is so Claude understands each candidate's personal profile thoroughly before writing the debrief.",
+        "Upload the unredacted scorecards as images instead of text because image files never expose personal details to downstream reviewers."
+      ],
+      "correctIndices": [
+        0
+      ],
+      "concept": "Data minimization means sharing only what is needed to complete the task. Anonymizing candidate records with neutral placeholders lets Claude compare interview strengths and concerns without exposing sensitive PII.",
+      "missingCheck": "Trap: Sensitive identifiers like SSNs, addresses, and personal contact details are unnecessary for comparing interview competencies and should be stripped before upload.",
+      "optionRationales": [
+        "Correct: De-identifying candidates with placeholders preserves interview evidence while keeping sensitive personal data out of the prompt.",
+        "Incorrect: Splitting PII across two messages in the same thread still submits the sensitive data into the conversation.",
+        "Incorrect: Personal identifiers add zero analytical value to a competency comparison and create unnecessary privacy exposure.",
+        "Incorrect: Screenshots and images still contain readable PII and are processed as model inputs just like pasted text."
+      ],
+      "keyPoints": [
+        "PII redaction",
+        "data minimization",
+        "placeholders",
+        "hiring debrief"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-08",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Enterprise privacy",
+        "Training opt-out",
+        "Plan selection"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A mid-sized legal operations manager notices paralegals using free personal Claude accounts to summarize draft vendor contracts because they assume all Claude plans offer identical privacy terms. What is the key governance gap the manager needs to address?",
+      "options": [
+        "Enterprise agreements restrict font formatting inside exported contract summaries, making them unsuitable for formal legal redlines.",
+        "Free personal accounts process longer contracts too slowly for routine legal review, even though enterprise confidentiality rules match identically.",
+        "Commercial and enterprise workspaces provide organizational controls and zero-training commitments that free consumer accounts lack.",
+        "Only personal accounts can attach PDF contract files, so paralegals must keep confidential agreements off the company enterprise workspace."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Commercial/enterprise tiers give organizations administrative governance, auditability, SSO, and contractual zero-training protections on business data. Using personal consumer accounts creates shadow-IT exposure.",
+      "missingCheck": "Trap: Assuming every tier shares the same data-governance, admin controls, and training-exclusion terms as an enterprise workspace.",
+      "optionRationales": [
+        "Incorrect: Enterprise plans do not degrade document output quality or formatting compared with consumer tiers.",
+        "Incorrect: The primary issue is missing governance, access management, and commercial data-protection guarantees—not processing speed.",
+        "Correct: Enterprise and commercial plans add organizational controls, retention policies, and zero-training commitments required for confidential contracts.",
+        "Incorrect: Enterprise workspaces support document uploads securely under organizational governance rather than forcing files to personal accounts."
+      ],
+      "keyPoints": [
+        "enterprise privacy",
+        "zero-training",
+        "shadow IT",
+        "commercial plan"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-09",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Responsible Use, Data Protection, and Governance",
+      "topics": [
+        "Transparency",
+        "Disclosure",
+        "Academic & client trust"
+      ],
+      "type": "multi",
+      "selectCount": 2,
+      "prompt": "A learning-and-development manager is creating a short policy card for corporate trainers who use Claude to help draft onboarding quizzes, workshop scripts, and participant case studies. Which two governance practices belong on that policy card? (Select two.)",
+      "options": [
+        "Allow trainers to store employee performance complaints inside shared training Projects so workshop examples stay grounded in real incidents.",
+        "Instruct trainers to copy verbatim outputs from third-party copyrighted textbooks into prompts so quizzes mirror licensed certification guides.",
+        "Mandate subject-matter expert review to verify accuracy, inclusivity, and alignment with company procedures before distributing training content.",
+        "Require trainers to disclose when AI meaningfully contributed to published materials whenever organizational or client policy expects transparency.",
+        "Encourage trainers to remove company branding from AI-drafted materials so nobody asks whether a human subject-matter expert reviewed them."
+      ],
+      "correctIndices": [
+        2,
+        3
+      ],
+      "concept": "Responsible workplace AI governance rests on transparency about AI assistance where expected and clear human accountability through SME review before materials reach learners or clients.",
+      "missingCheck": "Trap: Hiding AI usage or skipping SME review erodes trust and risks publishing inaccurate, biased, or non-compliant training material.",
+      "optionRationales": [
+        "Incorrect: Placing sensitive employee complaints in shared Projects violates privacy and confidentiality principles.",
+        "Incorrect: Reproducing copyrighted textbooks verbatim creates intellectual property and licensing risk.",
+        "Correct: SME review ensures factual correctness, fair examples, and compliance with internal policies before rollout.",
+        "Correct: Clear disclosure aligns with stakeholder expectations and organizational AI transparency policies.",
+        "Incorrect: Stripping branding obscures accountability rather than demonstrating responsible editorial review."
+      ],
+      "keyPoints": [
+        "transparency",
+        "AI disclosure",
+        "SME review",
+        "responsible use"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-10",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Structured prompting",
+        "Audience & tone",
+        "Output format"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A procurement analyst types 'Write something about our vendor delay' into Claude and receives a generic three-paragraph essay that sounds too casual for executives and omits next steps. Which revised prompt gives Claude the clearest task definition?",
+      "options": [
+        "Please write a much better and more professional update about our vendor delay using stronger business vocabulary and clearer phrasing.",
+        "You are an experienced procurement leader; discuss why global vendor delays happen frequently and how companies generally communicate them.",
+        "Write an urgent memo about the vendor delay immediately because leadership needs to read something important before Friday afternoon.",
+        "Draft a 150-word email to the CFO explaining the 10-day packaging delay, revenue risk, and two mitigation options as a short bulleted list."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Strong task definitions specify audience, purpose, length, key facts to include, and desired output format. Clear constraints dramatically outperform vague adjectives like 'better' or 'professional.'",
+      "missingCheck": "Trap: Relying on urgency or generic adjectives ('much better', 'professional') without defining audience, scope, required facts, or format.",
+      "optionRationales": [
+        "Incorrect: Asking for 'better' and 'stronger' phrasing leaves audience, length, facts, and structure completely undefined.",
+        "Incorrect: Assigning a role without the specific delay facts produces general industry commentary instead of a usable status update.",
+        "Incorrect: Expressing urgency still fails to tell Claude who the reader is, how long to write, or what facts and options to cover.",
+        "Correct: Defining the audience (CFO), word cap (150 words), facts (10-day delay, revenue risk), and format (bulleted options) gives actionable direction."
+      ],
+      "keyPoints": [
+        "audience",
+        "constraints",
+        "output format",
+        "clear task definition"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-11",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Task Definition and Prompting",
+      "topics": [
+        "Few-shot examples",
+        "Brand voice",
+        "Consistency"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A SaaS product marketing coordinator wants Claude to write 12 release-note blurbs that match the company's crisp, jargon-free tone and exact two-sentence pattern. Describing the style as 'friendly yet crisp' keeps yielding inconsistent blurbs. What is the simplest prompting improvement?",
+      "options": [
+        "Ask Claude to write each blurb in all capital letters first and then convert the capitalization back to normal sentence case afterward.",
+        "Include two or three approved past release-note blurbs as examples and ask Claude to match their structure, length, and tone.",
+        "Paste the entire company annual report into the prompt so Claude can absorb the executive team's formal financial writing style.",
+        "Submit all 12 feature specs without any style instruction and plan to rewrite every single draft from scratch during final editing."
+      ],
+      "correctIndices": [
+        1
+      ],
+      "concept": "Providing concrete examples (few-shot prompting) shows Claude exactly what 'good' looks like—sentence rhythm, tone, and structure—far more reliably than abstract style adjectives alone.",
+      "missingCheck": "Trap: Repeating vague adjectives like 'friendly yet crisp' instead of demonstrating the target format with two or three approved examples.",
+      "optionRationales": [
+        "Incorrect: Formatting tricks like uppercase conversion do not teach brand voice or structural consistency.",
+        "Correct: Approved past blurbs give Claude concrete references for tone, length, and two-sentence structure across all 12 notes.",
+        "Incorrect: An annual report models formal investor prose rather than crisp, user-facing release notes.",
+        "Incorrect: Removing style guidance altogether increases inconsistency and wastes editorial time."
+      ],
+      "keyPoints": [
+        "few-shot examples",
+        "brand voice",
+        "pattern matching",
+        "release notes"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-12",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Model selection",
+        "Haiku vs Opus",
+        "Cost and latency"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A supply-chain operations team needs to sort 2,500 short inbound shipment alerts per day into four straightforward labels: On Time, Weather Delay, Customs Hold, or Damaged Packaging. Speed and low cost matter most. Which Claude model tier is the best fit for this task?",
+      "options": [
+        "Claude Fable 5.2, because premium deep reasoning guarantees higher accuracy even on simple four-label sorting.",
+        "Any model paired with a 50-page logistics textbook attached to every single alert so each label gets extra context.",
+        "Claude Haiku 5.5, because lightweight high-speed classification keeps latency low and unit cost minimal at high volume.",
+        "Claude Opus 5.6, because multi-hour strategic planning models should handle every operational alert regardless of complexity."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Match model tier to task complexity. Claude Haiku 5.5 is built for fast, low-cost, high-volume tasks like classification, routing, and simple extraction, saving higher tiers for demanding analysis.",
+      "missingCheck": "Trap: Defaulting to the largest or most expensive model for routine, high-volume tagging wastes budget and slows turnaround without meaningful accuracy gains.",
+      "optionRationales": [
+        "Incorrect: Fable 5.2 is reserved for ultra-demanding reasoning and would add unnecessary cost and latency for simple categorization.",
+        "Incorrect: Attaching unrelated long textbooks bloats cost and adds noise to a simple classification prompt.",
+        "Correct: Haiku 5.5 excels at high-volume, straightforward labeling and routing with the fastest response time and lowest per-token cost.",
+        "Incorrect: Opus 5.6 is overkill for short four-bucket alert classification at scale."
+      ],
+      "keyPoints": [
+        "Haiku 5.5",
+        "high-volume classification",
+        "cost optimization",
+        "right-sizing"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-13",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Capability, Model, and Context Selection",
+      "topics": [
+        "Artifacts",
+        "Interactive deliverables",
+        "Presentation"
+      ],
+      "type": "multi",
+      "selectCount": 3,
+      "prompt": "A sales enablement specialist is preparing a quarterly launch kit inside Claude for regional reps. In which three situations is creating an Artifact better than keeping the output inside the plain scrolling chat stream? (Select three.)",
+      "options": [
+        "Asking a quick yes-or-no question about whether a product tier name contains a spelling error in a draft tagline.",
+        "Drafting a structured objection-handling playbook document that the team will revise through multiple versions in one session.",
+        "Building a clean, standalone one-page battlecard that reps can inspect side by side, refine iteratively, and export or share.",
+        "Confirming the current meeting start time printed inside a single three-line calendar invitation pasted by the user.",
+        "Sending confidential payroll banking numbers to a finance clerk because Artifacts automatically encrypt data sent to external emails.",
+        "Generating a simple visual dashboard mockup showing regional pipeline targets so stakeholders can review layout options live."
+      ],
+      "correctIndices": [
+        1,
+        2,
+        5
+      ],
+      "concept": "Artifacts shine when producing standalone, reusable, or visual deliverables that benefit from side-by-side viewing and iterative revision—such as battlecards, structured documents, and interactive mockups—not brief one-line replies.",
+      "missingCheck": "Trap: Confusing Artifacts (a presentation and iteration surface) with a security tool or using them for trivial one-line Q&A.",
+      "optionRationales": [
+        "Incorrect: A quick spelling check belongs in a simple inline chat answer, not a separate Artifact panel.",
+        "Correct: Multi-version playbooks benefit from live editing inside a dedicated document panel alongside the discussion.",
+        "Correct: A standalone battlecard is ideal for viewing, refining, and sharing outside the back-and-forth chat log.",
+        "Incorrect: Reading a time from a three-line invite is too trivial to warrant a standalone Artifact.",
+        "Incorrect: Artifacts are a workspace presentation feature, not an external email encryption channel for sensitive payroll data.",
+        "Correct: Visual dashboard mockups render directly in Artifacts so stakeholders can inspect and iterate on layout live."
+      ],
+      "keyPoints": [
+        "Artifacts",
+        "reusable deliverables",
+        "iterative revision",
+        "visual mockups"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-14",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Projects",
+        "Shared knowledge",
+        "Onboarding"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A nonprofit grants team drafts 30 foundation proposals a year and constantly re-uploads its mission statement, impact metrics, brand style guide, and boilerplate budget notes into separate chats. Which Claude workspace feature removes this repetition while keeping answers grounded in approved files?",
+      "options": [
+        "Pasting all four reference documents at the bottom of every individual email draft before copying the text into a brand-new chat.",
+        "Renaming old chat threads with urgent labels so teammates can scroll back through dozens of prior conversations to copy snippets.",
+        "Asking Claude in one chat to memorize the mission statement permanently for every nonprofit organization that opens Claude globally.",
+        "Creating a dedicated Claude Project containing the approved reference files in Project knowledge plus concise drafting instructions."
+      ],
+      "correctIndices": [
+        3
+      ],
+      "concept": "Claude Projects bundle reusable reference files (Project knowledge) and persistent custom instructions in one workspace, keeping repeated tasks grounded in approved source documents without manual re-uploads.",
+      "missingCheck": "Trap: Expecting a single chat to teach Claude permanent global facts across unrelated users, or relying on scattered chat histories instead of a structured Project.",
+      "optionRationales": [
+        "Incorrect: Repeating manual uploads every time wastes effort and risks teammates accidentally using outdated versions.",
+        "Incorrect: Scrolling through old chat threads encourages copy-paste errors and makes version control nearly impossible.",
+        "Incorrect: Claude does not push one team's uploaded documents into global model memory for other organizations.",
+        "Correct: A dedicated Project stores approved reference documents and custom instructions so every new proposal chat starts grounded and consistent."
+      ],
+      "keyPoints": [
+        "Claude Projects",
+        "Project knowledge",
+        "custom instructions",
+        "reusable context"
+      ]
+    },
+    {
+      "id": "CCAO-F-S01-15",
+      "cert": "CCAO-F",
+      "week": 1,
+      "day": 1,
+      "slot": "morning",
+      "setNumber": 1,
+      "difficulty": "beginner",
+      "domain": "Configuration and Knowledge Management",
+      "topics": [
+        "Document hygiene",
+        "Version control",
+        "Knowledge maintenance"
+      ],
+      "type": "single",
+      "selectCount": 1,
+      "prompt": "A corporate travel coordinator uploaded both the 2025 and 2026 travel reimbursement policies into the same shared Project without labeling which one is active. Colleagues now receive conflicting meal-allowance caps. What is the cleanest fix?",
+      "options": [
+        "Switch the workspace to a more expensive model tier because stronger models automatically delete superseded documents from Project folders.",
+        "Leave both PDFs uploaded and add a short chat note every Monday reminding staff to ignore older meal numbers manually.",
+        "Remove the superseded 2025 policy from Project knowledge, label the active 2026 file clearly with its effective date, and archive old drafts.",
+        "Upload a third summary PDF generated from a chat mixing both years so Claude can average the two meal allowances safely."
+      ],
+      "correctIndices": [
+        2
+      ],
+      "concept": "Project knowledge quality depends on hygiene and clear version control. Leaving conflicting outdated documents alongside current policies causes contradictory answers regardless of model capability.",
+      "missingCheck": "Trap: Assuming a smarter model or occasional chat reminder resolves conflicting policy versions stored together inside Project knowledge.",
+      "optionRationales": [
+        "Incorrect: Model upgrades do not automatically manage or delete outdated files inside a user's Project knowledge base.",
+        "Incorrect: Chat reminders only affect that thread and do not stop teammates from getting mixed answers in other chats.",
+        "Correct: Removing superseded files and clearly naming active documents with effective dates restores a single source of truth.",
+        "Incorrect: Averaging two conflicting policy caps fabricates an unauthorized reimbursement rule that matches neither policy."
+      ],
+      "keyPoints": [
+        "knowledge hygiene",
+        "version control",
+        "single source of truth",
+        "remove outdated files"
+      ]
+    }
+  ]
+}
