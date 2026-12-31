@@ -307,6 +307,121 @@
     return { res, data };
   }
 
+  function csvCell(val) {
+    const s = String(val ?? "");
+    if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+    return s;
+  }
+
+  function triggerBrowserDownload(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportUserProgressCsv() {
+    const lines = [];
+    const userLabel = state.user?.email || state.user?.displayName || "Guest";
+    const exportedAt = new Date().toISOString();
+    lines.push(["Claude Certifications Exam Prep Lab — Live Progress Export"].map(csvCell).join(","));
+    lines.push(["User", userLabel, "Exported At", exportedAt, "Overall Streak (days)", state.progress?.overallStreakDays || 0].map(csvCell).join(","));
+    lines.push("");
+
+    lines.push(["Certification Summary"].map(csvCell).join(","));
+    lines.push(["Cert", "Best Scaled Score", "Attempts", "Wrong Pool", "Unsure Pool", "Flagged Pool", "Streak (days)"].map(csvCell).join(","));
+    for (const c of state.certsMeta?.certs || []) {
+      const cs = getCertState(c.id);
+      lines.push([
+        c.id,
+        cs.bestScaledScore || 0,
+        (cs.attempts || []).length,
+        (cs.wrongIds || []).length,
+        (cs.unsureIds || []).length,
+        (cs.flaggedIds || []).length,
+        cs.streakDays || 0,
+      ].map(csvCell).join(","));
+    }
+    lines.push("");
+
+    lines.push(["Attempt History"].map(csvCell).join(","));
+    lines.push(["Cert", "Completed At", "Set Title", "Mode", "Correct", "Total", "Raw %", "Scaled Score", "Unsure", "Flagged"].map(csvCell).join(","));
+    for (const c of state.certsMeta?.certs || []) {
+      const cs = getCertState(c.id);
+      for (const a of cs.attempts || []) {
+        lines.push([
+          c.id,
+          a.completedAt || "",
+          a.setTitle || a.setId || "",
+          a.mode || "",
+          a.correctCount ?? a.correct ?? 0,
+          a.totalCount ?? a.total ?? 0,
+          a.rawPct ?? "",
+          a.scaledScore ?? 0,
+          a.unsureCount ?? 0,
+          a.flaggedCount ?? 0,
+        ].map(csvCell).join(","));
+      }
+    }
+    lines.push("");
+
+    lines.push(["Mistake / Review Pool"].map(csvCell).join(","));
+    lines.push(["Cert", "Question ID", "Reasons"].map(csvCell).join(","));
+    for (const c of state.certsMeta?.certs || []) {
+      const cs = getCertState(c.id);
+      const ids = new Set([...(cs.wrongIds || []), ...(cs.unsureIds || []), ...(cs.flaggedIds || [])]);
+      for (const qid of ids) {
+        const reasons = [];
+        if ((cs.wrongIds || []).includes(qid)) reasons.push("wrong");
+        if ((cs.unsureIds || []).includes(qid)) reasons.push("unsure");
+        if ((cs.flaggedIds || []).includes(qid)) reasons.push("flagged");
+        lines.push([c.id, qid, reasons.join(" | ")].map(csvCell).join(","));
+      }
+    }
+
+    const stamp = new Date().toISOString().slice(0, 10);
+    triggerBrowserDownload(`Claude_Certs_Progress_${stamp}.csv`, "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+    showToast("Downloaded your live progress report (.csv — opens in Excel & Sheets).", "ok");
+  }
+
+  function exportUserSummaryHtml() {
+    const userLabel = esc(state.user?.email || state.user?.displayName || "Guest");
+    const exportedAt = esc(new Date().toLocaleString());
+    const certRows = (state.certsMeta?.certs || []).map((c) => {
+      const cs = getCertState(c.id);
+      const pool = new Set([...(cs.wrongIds || []), ...(cs.unsureIds || []), ...(cs.flaggedIds || [])]).size;
+      return `<tr><td>${esc(c.id)}</td><td>${cs.bestScaledScore || "—"}</td><td>${(cs.attempts || []).length}</td><td>${pool}</td><td>${cs.streakDays || 0}d</td></tr>`;
+    }).join("");
+
+    const attemptRows = (state.certsMeta?.certs || []).flatMap((c) =>
+      (getCertState(c.id).attempts || []).map((a) =>
+        `<tr><td>${esc(c.id)}</td><td>${esc(String(a.completedAt || "").slice(0, 16).replace("T", " "))}</td><td>${esc(a.setTitle || a.setId || "")}</td><td>${a.correctCount ?? a.correct ?? 0}/${a.totalCount ?? a.total ?? 0}</td><td><strong>${a.scaledScore ?? 0}</strong></td></tr>`
+      )
+    ).join("") || `<tr><td colspan="5">No attempts logged yet.</td></tr>`;
+
+    const html = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Claude Certs Progress Summary</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#0f172a}
+table{width:100%;border-collapse:collapse;margin:12px 0 24px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;font-size:13px}
+th{background:#f1f5f9}.meta{color:#475569;font-size:13px;margin-bottom:16px}</style></head>
+<body><h1>Claude Certifications Exam Prep Lab — Live Report</h1>
+<div class="meta">User: ${userLabel} · Exported: ${exportedAt} · Overall Streak: ${state.progress?.overallStreakDays || 0} days</div>
+<h2>Certification Summary</h2>
+<table><thead><tr><th>Cert</th><th>Best Score</th><th>Attempts</th><th>Review Pool</th><th>Streak</th></tr></thead><tbody>${certRows}</tbody></table>
+<h2>Attempt History</h2>
+<table><thead><tr><th>Cert</th><th>Date</th><th>Set</th><th>Raw</th><th>Scaled Score</th></tr></thead><tbody>${attemptRows}</tbody></table>
+</body></html>`;
+
+    const stamp = new Date().toISOString().slice(0, 10);
+    triggerBrowserDownload(`Claude_Certs_Report_${stamp}.html`, html, "text/html;charset=utf-8");
+    showToast("Downloaded your live HTML report (print to PDF or open in Word).", "ok");
+  }
+
   function applyCloudUiState() {
     const pill = $("saveStatus");
     if (pill) {
@@ -324,8 +439,45 @@
         pill.title = "Progress is saved in this browser (localStorage).";
       }
     }
-    const localOnlyIds = ["btnSyncHeader", "btnSyncExam", "btnSyncResults", "btnSendDailyEmail", "btnTestNotify"];
-    localOnlyIds.forEach((id) => {
+
+    const syncLabels = {
+      btnSyncHeader: "Export CSV",
+      btnSyncExam: "Export CSV",
+      btnSyncResults: "Export CSV",
+    };
+    Object.entries(syncLabels).forEach(([id, label]) => {
+      const btn = $(id);
+      if (btn) {
+        btn.textContent = label;
+        btn.title = "Download your live progress & attempt history as CSV (opens in Excel & Sheets)";
+      }
+    });
+
+    const dlXlsx = $("dlXlsx");
+    if (dlXlsx && !dlXlsx._cloudBound) {
+      dlXlsx._cloudBound = true;
+      dlXlsx.textContent = "Progress (.csv)";
+      dlXlsx.title = "Download your live scores & mistake pool as CSV (Excel compatible)";
+      dlXlsx.addEventListener("click", (e) => {
+        if (!isCloudMode()) return;
+        e.preventDefault();
+        exportUserProgressCsv();
+      });
+    }
+
+    const dlDocx = $("dlDocx");
+    if (dlDocx && !dlDocx._cloudBound) {
+      dlDocx._cloudBound = true;
+      dlDocx.textContent = "Report (.html)";
+      dlDocx.title = "Download your live progress report as printable HTML";
+      dlDocx.addEventListener("click", (e) => {
+        if (!isCloudMode()) return;
+        e.preventDefault();
+        exportUserSummaryHtml();
+      });
+    }
+
+    ["btnSendDailyEmail", "btnTestNotify"].forEach((id) => {
       const btn = $(id);
       if (btn) {
         btn.title = "Requires the local Python server (start.bat / server.py)";
@@ -445,7 +597,8 @@
 
   async function syncExports() {
     if (isCloudMode()) {
-      showToast("Excel/Word regeneration requires the local Python server (server.py). Use the download buttons for bundled files.", "err");
+      await saveProgress();
+      exportUserProgressCsv();
       return;
     }
     const btnIds = ["btnSyncHeader", "btnSyncExam", "btnSyncResults"];

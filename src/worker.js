@@ -239,6 +239,8 @@ async function syncAttemptsToHistory(db, userId, progress) {
       const completedAt = Number.isNaN(parsedDate.getTime()) ? new Date() : parsedDate;
       const rawId = a.id || `${a.setId || "set"}_${completedAt.toISOString()}_${a.scaledScore ?? 0}`;
       const attemptId = `${userId}:${certId}:${String(rawId)}`;
+      const rawCorrect = a.correctCount ?? a.correct;
+      const rawTotal = a.totalCount ?? a.total;
       rows.push({
         id: attemptId,
         userId,
@@ -247,8 +249,8 @@ async function syncAttemptsToHistory(db, userId, progress) {
         setTitle: a.setTitle ? String(a.setTitle) : null,
         mode: a.mode ? String(a.mode) : null,
         isDrill: Boolean(a.isDrill),
-        correct: Number.isFinite(Number(a.correct)) ? Math.round(Number(a.correct)) : 0,
-        total: Number.isFinite(Number(a.total)) ? Math.round(Number(a.total)) : 0,
+        correct: Number.isFinite(Number(rawCorrect)) ? Math.round(Number(rawCorrect)) : 0,
+        total: Number.isFinite(Number(rawTotal)) ? Math.round(Number(rawTotal)) : 0,
         scaledScore: Number.isFinite(Number(a.scaledScore)) ? Math.round(Number(a.scaledScore)) : 100,
         durationSec:
           a.durationSeconds != null && Number.isFinite(Number(a.durationSeconds))
