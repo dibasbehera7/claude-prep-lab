@@ -184,7 +184,7 @@
       const script = document.createElement("script");
       script.async = true;
       script.crossOrigin = "anonymous";
-      script.src = `${frontendApiUrl.replace(/\/$/, "")}/npm/@clerk/clerk-js@5/dist/clerk.browser.js`;
+      script.src = `${frontendApiUrl.replace(/\/$/, "")}/npm/@clerk/clerk-js@6/dist/clerk.browser.js`;
       script.setAttribute("data-clerk-publishable-key", publishableKey);
       script.setAttribute("data-clerk-script", "1");
       script.onload = () => resolve(window.Clerk);
