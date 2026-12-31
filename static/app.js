@@ -165,32 +165,51 @@
     return headers;
   }
 
-  function loadClerkScript(publishableKey, frontendApiUrl) {
+  function loadExternalScript(src, attrName, attrs = {}) {
     return new Promise((resolve, reject) => {
-      if (window.Clerk) {
-        resolve(window.Clerk);
-        return;
-      }
-      const existing = document.querySelector("script[data-clerk-script]");
+      const existing = document.querySelector(`script[${attrName}]`);
       if (existing) {
-        existing.addEventListener("load", () => resolve(window.Clerk));
-        existing.addEventListener("error", () => reject(new Error("Clerk script failed to load")));
-        return;
-      }
-      if (!frontendApiUrl) {
-        reject(new Error("Missing Clerk frontend API URL"));
+        if (existing.dataset.loaded === "1") {
+          resolve();
+          return;
+        }
+        existing.addEventListener("load", () => resolve());
+        existing.addEventListener("error", () => reject(new Error(`Failed to load ${src}`)));
         return;
       }
       const script = document.createElement("script");
       script.async = true;
       script.crossOrigin = "anonymous";
-      script.src = `${frontendApiUrl.replace(/\/$/, "")}/npm/@clerk/clerk-js@6/dist/clerk.browser.js`;
-      script.setAttribute("data-clerk-publishable-key", publishableKey);
-      script.setAttribute("data-clerk-script", "1");
-      script.onload = () => resolve(window.Clerk);
-      script.onerror = () => reject(new Error("Failed to load Clerk authentication SDK"));
+      script.src = src;
+      script.setAttribute(attrName, "1");
+      for (const [k, v] of Object.entries(attrs)) {
+        script.setAttribute(k, v);
+      }
+      script.onload = () => {
+        script.dataset.loaded = "1";
+        resolve();
+      };
+      script.onerror = () => reject(new Error(`Failed to load ${src}`));
       document.head.appendChild(script);
     });
+  }
+
+  async function loadClerkScript(publishableKey, frontendApiUrl) {
+    if (!frontendApiUrl) {
+      throw new Error("Missing Clerk frontend API URL");
+    }
+    const base = frontendApiUrl.replace(/\/$/, "");
+    await Promise.all([
+      window.__internal_ClerkUICtor
+        ? Promise.resolve()
+        : loadExternalScript(`${base}/npm/@clerk/ui@1/dist/ui.browser.js`, "data-clerk-ui-script"),
+      window.Clerk
+        ? Promise.resolve()
+        : loadExternalScript(`${base}/npm/@clerk/clerk-js@6/dist/clerk.browser.js`, "data-clerk-script", {
+            "data-clerk-publishable-key": publishableKey,
+          }),
+    ]);
+    return window.Clerk;
   }
 
   function showAuthGate() {
@@ -247,7 +266,10 @@
     state.clerkInitialized = true;
     try {
       const clerk = await loadClerkScript(state.publishableKey, state.frontendApiUrl);
-      await clerk.load();
+      const loadOpts = window.__internal_ClerkUICtor
+        ? { ui: { ClerkUI: window.__internal_ClerkUICtor } }
+        : {};
+      await clerk.load(loadOpts);
       state.clerk = clerk;
       state.lastAuthUserId = clerk.user?.id || null;
       renderAuthControls();
