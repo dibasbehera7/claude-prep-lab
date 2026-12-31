@@ -3,6 +3,7 @@
   "name": "claude-prep-lab",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

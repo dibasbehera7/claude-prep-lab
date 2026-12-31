@@ -21,3 +21,5 @@ Thumbs.db
 # Cloudflare Workers build output & local state
 dist/
 .wrangler/
+.dev.vars
+node_modules/

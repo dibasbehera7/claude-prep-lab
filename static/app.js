@@ -8,6 +8,15 @@
 
   const state = {
     mode: "local", // local | cloudflare
+    storage: "local", // local | browser | neon
+    authEnabled: false,
+    dbEnabled: false,
+    publishableKey: "",
+    frontendApiUrl: "",
+    clerk: null,
+    clerkInitialized: false,
+    lastAuthUserId: null,
+    user: null,
     certsMeta: null,
     config: null,
     bankIndex: null,
@@ -141,6 +150,103 @@
     return state.mode === "cloudflare";
   }
 
+  function isCloudSynced() {
+    return isCloudMode() && state.storage === "neon" && Boolean(state.user);
+  }
+
+  async function getAuthHeaders(extra = {}) {
+    const headers = { ...extra };
+    try {
+      if (state.clerk?.session) {
+        const token = await state.clerk.session.getToken();
+        if (token) headers.Authorization = `Bearer ${token}`;
+      }
+    } catch (_) {}
+    return headers;
+  }
+
+  function loadClerkScript(publishableKey, frontendApiUrl) {
+    return new Promise((resolve, reject) => {
+      if (window.Clerk) {
+        resolve(window.Clerk);
+        return;
+      }
+      const existing = document.querySelector("script[data-clerk-script]");
+      if (existing) {
+        existing.addEventListener("load", () => resolve(window.Clerk));
+        existing.addEventListener("error", () => reject(new Error("Clerk script failed to load")));
+        return;
+      }
+      if (!frontendApiUrl) {
+        reject(new Error("Missing Clerk frontend API URL"));
+        return;
+      }
+      const script = document.createElement("script");
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.src = `${frontendApiUrl.replace(/\/$/, "")}/npm/@clerk/clerk-js@5/dist/clerk.browser.js`;
+      script.setAttribute("data-clerk-publishable-key", publishableKey);
+      script.setAttribute("data-clerk-script", "1");
+      script.onload = () => resolve(window.Clerk);
+      script.onerror = () => reject(new Error("Failed to load Clerk authentication SDK"));
+      document.head.appendChild(script);
+    });
+  }
+
+  function renderAuthControls() {
+    const container = $("authControls");
+    if (!container) return;
+    if (!isCloudMode() || !state.authEnabled) {
+      container.innerHTML = "";
+      return;
+    }
+    if (state.clerk?.user) {
+      container.innerHTML = `<div id="clerkUserButton" class="auth-user-slot"></div>`;
+      const slot = $("clerkUserButton");
+      if (slot && typeof state.clerk.mountUserButton === "function") {
+        state.clerk.mountUserButton(slot, { afterSignOutUrl: window.location.href });
+      }
+    } else {
+      container.innerHTML = `<button id="btnClerkSignIn" class="btn btn-ghost btn-auth" type="button">Sign In</button>`;
+      const btn = $("btnClerkSignIn");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          if (state.clerk && typeof state.clerk.openSignIn === "function") {
+            state.clerk.openSignIn();
+          }
+        });
+      }
+    }
+  }
+
+  async function initClerkAuth() {
+    if (!isCloudMode() || !state.authEnabled || !state.publishableKey || state.clerkInitialized) {
+      return false;
+    }
+    state.clerkInitialized = true;
+    try {
+      const clerk = await loadClerkScript(state.publishableKey, state.frontendApiUrl);
+      await clerk.load();
+      state.clerk = clerk;
+      state.lastAuthUserId = clerk.user?.id || null;
+      renderAuthControls();
+
+      clerk.addListener(({ user }) => {
+        const nextId = user?.id || null;
+        if (nextId !== state.lastAuthUserId) {
+          state.lastAuthUserId = nextId;
+          renderAuthControls();
+          bootstrap({ skipClerkInit: true });
+        }
+      });
+
+      return Boolean(clerk.user);
+    } catch (err) {
+      showToast(`Auth unavailable (using browser storage): ${err.message}`, "err");
+      return false;
+    }
+  }
+
   async function fetchJson(url, options) {
     const res = await fetch(url, options);
     const text = await res.text();
@@ -161,9 +267,19 @@
   function applyCloudUiState() {
     const pill = $("saveStatus");
     if (pill) {
-      pill.textContent = "Browser Saved";
-      pill.className = "status-pill status-ok";
-      pill.title = "Progress is saved in this browser (localStorage). Cloud sync coming in Step 2.";
+      if (isCloudSynced()) {
+        pill.textContent = "Cloud Synced";
+        pill.className = "status-pill status-ok";
+        pill.title = `Synced to Neon Postgres for ${state.user?.email || state.user?.id || "your account"}.`;
+      } else if (state.authEnabled && state.dbEnabled) {
+        pill.textContent = "Browser Saved";
+        pill.className = "status-pill status-warn";
+        pill.title = "Saved in this browser only. Sign in to sync progress across devices.";
+      } else {
+        pill.textContent = "Browser Saved";
+        pill.className = "status-pill status-ok";
+        pill.title = "Progress is saved in this browser (localStorage).";
+      }
     }
     const localOnlyIds = ["btnSyncHeader", "btnSyncExam", "btnSyncResults", "btnSendDailyEmail", "btnTestNotify"];
     localOnlyIds.forEach((id) => {
@@ -248,8 +364,24 @@
     } catch (_) {}
     const pill = $("saveStatus");
     if (isCloudMode()) {
-      pill.textContent = "Browser Saved";
-      pill.className = "status-pill status-ok";
+      if (!isCloudSynced()) {
+        applyCloudUiState();
+        return;
+      }
+      try {
+        const headers = await getAuthHeaders({ "Content-Type": "application/json" });
+        const { res } = await fetchJson("/api/progress", {
+          method: "POST",
+          headers,
+          body: JSON.stringify(state.progress),
+        });
+        if (!res.ok) throw new Error("Cloud save failed");
+        pill.textContent = "Cloud Synced";
+        pill.className = "status-pill status-ok";
+      } catch (_) {
+        pill.textContent = "Browser Saved";
+        pill.className = "status-pill status-warn";
+      }
       return;
     }
     try {
@@ -298,11 +430,18 @@
   }
 
   // ── Bootstrap ─────────────────────────────────────────────────────
-  async function bootstrap() {
+  async function bootstrap(opts = {}) {
     try {
-      const { res, data } = await fetchJson("/api/bootstrap");
+      const headers = await getAuthHeaders();
+      const { res, data } = await fetchJson("/api/bootstrap", { headers });
       if (!res.ok || !data.ok) throw new Error(data.error || `Bootstrap failed (${res.status})`);
       state.mode = data.mode === "cloudflare" ? "cloudflare" : "local";
+      state.storage = data.storage || (state.mode === "cloudflare" ? "browser" : "local");
+      state.authEnabled = Boolean(data.authEnabled);
+      state.dbEnabled = Boolean(data.dbEnabled);
+      state.publishableKey = data.publishableKey || "";
+      state.frontendApiUrl = data.frontendApiUrl || "";
+      state.user = data.user || null;
       state.certsMeta = data.certs;
       state.config = data.config;
       state.bankIndex = data.bankIndex;
@@ -310,14 +449,24 @@
       state.progress = data.progress;
 
       if (isCloudMode()) {
-        try {
-          const savedProg = localStorage.getItem(LS_KEY);
-          if (savedProg) state.progress = mergeSavedProgress(state.progress, JSON.parse(savedProg));
-        } catch (_) {}
-        try {
-          const savedCfg = localStorage.getItem(LS_CONFIG_KEY);
-          if (savedCfg) state.config = { ...state.config, ...JSON.parse(savedCfg) };
-        } catch (_) {}
+        if (!opts.skipClerkInit && state.authEnabled) {
+          const signedInNow = await initClerkAuth();
+          if (signedInNow && !data.authenticated) {
+            await bootstrap({ skipClerkInit: true });
+            return;
+          }
+        }
+        if (!isCloudSynced()) {
+          try {
+            const savedProg = localStorage.getItem(LS_KEY);
+            if (savedProg) state.progress = mergeSavedProgress(state.progress, JSON.parse(savedProg));
+          } catch (_) {}
+          try {
+            const savedCfg = localStorage.getItem(LS_CONFIG_KEY);
+            if (savedCfg) state.config = { ...state.config, ...JSON.parse(savedCfg) };
+          } catch (_) {}
+        }
+        renderAuthControls();
         applyCloudUiState();
       } else {
         const pill = $("saveStatus");
@@ -1447,6 +1596,24 @@
       try {
         localStorage.setItem(LS_CONFIG_KEY, JSON.stringify(cfg));
       } catch (_) {}
+      if (isCloudSynced()) {
+        try {
+          const headers = await getAuthHeaders({ "Content-Type": "application/json" });
+          const { res, data } = await fetchJson("/api/config", {
+            method: "POST",
+            headers,
+            body: JSON.stringify(cfg),
+          });
+          if (!res.ok || !data.ok) throw new Error(data.error || "Failed to save");
+          state.config = data.config || cfg;
+          $("settingsModal").classList.add("hidden");
+          renderDashboard();
+          showToast("Settings saved to Neon cloud!", "ok");
+          return;
+        } catch (err) {
+          showToast(`Cloud settings error (saved locally): ${err.message}`, "err");
+        }
+      }
       state.config = cfg;
       $("settingsModal").classList.add("hidden");
       renderDashboard();

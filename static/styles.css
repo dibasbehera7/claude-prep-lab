@@ -910,3 +910,20 @@ kbd {
   .settings-grid-2 { grid-template-columns: 1fr; }
   .review-grid { grid-template-columns: repeat(6, 1fr); }
 }
+
+/* Clerk Auth Controls (cloud mode only) */
+.auth-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.auth-user-slot {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+.btn-auth {
+  padding: 0.35rem 0.72rem;
+  font-size: 0.78rem;
+  border-radius: 999px;
+}
