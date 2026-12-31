@@ -11,7 +11,7 @@
  *   - DATABASE_URL
  */
 
-import { verifyToken } from "@clerk/backend";
+import { createClerkClient, verifyToken } from "@clerk/backend";
 import { desc, eq } from "drizzle-orm";
 import { createDb } from "./db/client.js";
 import { attemptHistory, users, userState } from "./db/schema.js";
@@ -154,25 +154,76 @@ function mergeProgressWithDefaults(base, saved) {
   return merged;
 }
 
-async function ensureDbUser(db, user) {
+async function fetchClerkUserProfile(cfg, userId) {
+  if (!cfg.secretKey || !userId) return { email: null, displayName: null };
+  try {
+    const client = createClerkClient({ secretKey: cfg.secretKey });
+    const clerkUser = await client.users.getUser(userId);
+    const primaryEmail =
+      clerkUser.emailAddresses?.find((e) => e.id === clerkUser.primaryEmailAddressId)
+        ?.emailAddress ||
+      clerkUser.emailAddresses?.[0]?.emailAddress ||
+      null;
+    const fullName = [clerkUser.firstName, clerkUser.lastName]
+      .filter(Boolean)
+      .join(" ")
+      .trim();
+    const displayName =
+      fullName || clerkUser.username || (primaryEmail ? primaryEmail.split("@")[0] : null);
+    return {
+      email: primaryEmail || null,
+      displayName: displayName || null,
+    };
+  } catch {
+    return { email: null, displayName: null };
+  }
+}
+
+async function ensureDbUser(db, cfg, user) {
   const now = new Date();
+  let email = user.email || null;
+  let displayName = user.displayName || null;
+
+  // Check if row exists and whether email/display_name are missing
+  const existing = await db
+    .select()
+    .from(users)
+    .where(eq(users.id, user.id))
+    .limit(1);
+
+  const needsProfile =
+    existing.length === 0 ||
+    !existing[0].email ||
+    !existing[0].displayName;
+
+  if (needsProfile && (!email || !displayName)) {
+    const profile = await fetchClerkUserProfile(cfg, user.id);
+    if (!email && profile.email) email = profile.email;
+    if (!displayName && profile.displayName) displayName = profile.displayName;
+  }
+
+  const finalEmail = email || existing[0]?.email || null;
+  const finalName = displayName || existing[0]?.displayName || null;
+
   await db
     .insert(users)
     .values({
       id: user.id,
-      email: user.email || null,
-      displayName: user.displayName || null,
+      email: finalEmail,
+      displayName: finalName,
       createdAt: now,
       updatedAt: now,
     })
     .onConflictDoUpdate({
       target: users.id,
       set: {
-        email: user.email || undefined,
-        displayName: user.displayName || undefined,
+        email: finalEmail,
+        displayName: finalName,
         updatedAt: now,
       },
     });
+
+  return { id: user.id, email: finalEmail, displayName: finalName };
 }
 
 async function syncAttemptsToHistory(db, userId, progress) {
@@ -352,7 +403,7 @@ export default {
         if (auth.user && cfg.dbEnabled) {
           try {
             const db = createDb(cfg.databaseUrl);
-            await ensureDbUser(db, auth.user);
+            const dbUser = await ensureDbUser(db, cfg, auth.user);
             const existing = await db
               .select()
               .from(userState)
@@ -366,7 +417,7 @@ export default {
               }
             }
             storage = "neon";
-            user = auth.user;
+            user = dbUser;
           } catch (err) {
             return errorJson(`Database error during bootstrap: ${err.message}`, 500);
           }
@@ -494,7 +545,7 @@ export default {
           }
           try {
             const db = createDb(cfg.databaseUrl);
-            await ensureDbUser(db, auth.user);
+            await ensureDbUser(db, cfg, auth.user);
             const existing = await db
               .select()
               .from(userState)
@@ -562,7 +613,7 @@ export default {
           }
           try {
             const db = createDb(cfg.databaseUrl);
-            await ensureDbUser(db, auth.user);
+            await ensureDbUser(db, cfg, auth.user);
             const existing = await db
               .select()
               .from(userState)
