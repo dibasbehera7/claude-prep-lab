@@ -315,13 +315,29 @@ export default {
       }
 
       if (route === "/api/bootstrap") {
-        const [certs, baseConfig, bankIndex, studyPlan, exports, auth] = await Promise.all([
+        const auth = await authenticateRequest(request, cfg);
+
+        if (cfg.authEnabled && !auth.user) {
+          return jsonResponse({
+            ok: true,
+            mode: "cloudflare",
+            storage: "clerk-required",
+            authEnabled: cfg.authEnabled,
+            dbEnabled: cfg.dbEnabled,
+            publishableKey: cfg.publishableKey,
+            frontendApiUrl: cfg.frontendApiUrl,
+            authenticated: false,
+            user: null,
+            version: APP_VERSION,
+          });
+        }
+
+        const [certs, baseConfig, bankIndex, studyPlan, exports] = await Promise.all([
           fetchAssetJson(env, "/data/certs.json", { certs: [] }),
           fetchAssetJson(env, "/data/config.json", {}),
           fetchAssetJson(env, "/data/questions/index.json", { certs: {}, totalQuestions: 0 }),
           fetchAssetJson(env, "/data/study_plan.json", { days: [], certWindows: [] }),
           getExportStatus(env),
-          authenticateRequest(request, cfg),
         ]);
 
         if (!certs || !Array.isArray(certs.certs) || !certs.certs.length) {
@@ -408,6 +424,12 @@ export default {
       }
 
       if (route.startsWith("/api/questions/")) {
+        if (cfg.authEnabled) {
+          const auth = await authenticateRequest(request, cfg);
+          if (!auth.user) {
+            return errorJson("Authentication required.", 401);
+          }
+        }
         const certId = route.split("/").pop().toUpperCase();
         const setId = url.searchParams.get("set") || null;
         if (setId && (setId.includes("/") || setId.includes("\\") || setId.includes(".."))) {
@@ -421,6 +443,12 @@ export default {
       }
 
       if (route.startsWith("/api/download/")) {
+        if (cfg.authEnabled) {
+          const auth = await authenticateRequest(request, cfg);
+          if (!auth.user) {
+            return errorJson("Authentication required.", 401);
+          }
+        }
         const filename = route.split("/").pop();
         const contentType = ALLOWED_DOWNLOADS[filename];
         if (!contentType) {

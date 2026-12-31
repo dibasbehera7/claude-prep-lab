@@ -193,6 +193,27 @@
     });
   }
 
+  function showAuthGate() {
+    $("authGateView")?.classList.remove("hidden");
+    $("dashboardView")?.classList.add("hidden");
+    $("examView")?.classList.add("hidden");
+    $("resultsView")?.classList.add("hidden");
+    const btn = $("btnGateSignIn");
+    if (btn && !btn._bound) {
+      btn._bound = true;
+      btn.addEventListener("click", () => {
+        if (state.clerk && typeof state.clerk.openSignIn === "function") {
+          state.clerk.openSignIn();
+        }
+      });
+    }
+  }
+
+  function showDashboard() {
+    $("authGateView")?.classList.add("hidden");
+    $("dashboardView")?.classList.remove("hidden");
+  }
+
   function renderAuthControls() {
     const container = $("authControls");
     if (!container) return;
@@ -331,9 +352,10 @@
     if (!order.length) return [];
 
     const qmap = new Map();
+    const headers = await getAuthHeaders();
     await Promise.all(
       [...neededByCert.keys()].map(async (cid) => {
-        const { res, data } = await fetchJson(`/api/questions/${encodeURIComponent(cid)}`);
+        const { res, data } = await fetchJson(`/api/questions/${encodeURIComponent(cid)}`, { headers });
         if (res.ok && data.ok && Array.isArray(data.questions)) {
           for (const q of data.questions) {
             qmap.set(q.id, q);
@@ -456,6 +478,12 @@
             return;
           }
         }
+        if (state.authEnabled && !data.authenticated) {
+          renderAuthControls();
+          showAuthGate();
+          return;
+        }
+        showDashboard();
         if (!isCloudSynced()) {
           try {
             const savedProg = localStorage.getItem(LS_KEY);
@@ -469,6 +497,7 @@
         renderAuthControls();
         applyCloudUiState();
       } else {
+        showDashboard();
         const pill = $("saveStatus");
         if (pill) {
           pill.textContent = "Disk Synced";
@@ -980,7 +1009,8 @@
   // ── Session Launchers ─────────────────────────────────────────────
   async function launchSet(certId, setFile) {
     try {
-      const { res, data } = await fetchJson(`/api/questions/${encodeURIComponent(certId)}?set=${encodeURIComponent(setFile)}`);
+      const headers = await getAuthHeaders();
+      const { res, data } = await fetchJson(`/api/questions/${encodeURIComponent(certId)}?set=${encodeURIComponent(setFile)}`, { headers });
       if (!res.ok || !data.ok || !data.questions.length) throw new Error(data.error || "No questions found");
       const setMeta = (state.bankIndex?.certs?.[certId]?.sets || []).find((s) => s.setFile === setFile) || {};
       const mins = setMeta.recommendedMinutes || 25;
@@ -1311,7 +1341,8 @@
         const url = p.isDrill
           ? `/api/questions/mistake-pool/${encodeURIComponent(p.certId)}`
           : `/api/questions/${encodeURIComponent(p.certId)}?set=${encodeURIComponent(p.setId)}`;
-        const { res, data } = await fetchJson(url);
+        const headers = await getAuthHeaders();
+        const { res, data } = await fetchJson(url, { headers });
         if (!res.ok || !data.ok || !data.questions.length) throw new Error("Could not restore paused questions");
         questions = data.questions;
       }

@@ -10,8 +10,28 @@
   <!-- Global Toast -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <!-- ═══ AUTH GATE VIEW (Cloudflare + Clerk only) ═══ -->
+  <div id="authGateView" class="auth-gate hidden" role="main" aria-label="Sign in required">
+    <div class="auth-gate-card">
+      <div class="auth-gate-brand">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <div>
+          <div class="auth-gate-title">Claude Certifications Exam Prep Lab</div>
+          <div class="auth-gate-sub">CCAO-F · CCDV-F · CCAR-P · CCDV-P · 1,200 Practice Questions</div>
+        </div>
+      </div>
+      <p class="auth-gate-desc">
+        Sign in to access the exam simulator, 58-day mastery plan, mistake drill pool, and your personal cloud-synced progress history.
+      </p>
+      <div class="auth-gate-actions">
+        <button id="btnGateSignIn" class="btn btn-accent auth-gate-btn" type="button">Sign In to Continue</button>
+      </div>
+      <div class="auth-gate-note">Your scores and attempt history are stored privately per account.</div>
+    </div>
+  </div>
+
   <!-- ═══ DASHBOARD VIEW ═══ -->
-  <div id="dashboardView" class="view">
+  <div id="dashboardView" class="view hidden">
     <header class="topbar">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">C</span>
