@@ -4,8 +4,10 @@
 
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
   const LS_KEY = "claude_prep_progress_fallback_v1";
+  const LS_CONFIG_KEY = "claude_prep_config_fallback_v1";
 
   const state = {
+    mode: "local", // local | cloudflare
     certsMeta: null,
     config: null,
     bankIndex: null,
@@ -135,12 +137,121 @@
     state.progress.lastActiveDate = t;
   }
 
+  function isCloudMode() {
+    return state.mode === "cloudflare";
+  }
+
+  async function fetchJson(url, options) {
+    const res = await fetch(url, options);
+    const text = await res.text();
+    let data = null;
+    if (text) {
+      try {
+        data = JSON.parse(text);
+      } catch (_) {
+        throw new Error(`HTTP ${res.status}: unexpected non-JSON response`);
+      }
+    }
+    if (!data) {
+      throw new Error(`HTTP ${res.status}: empty response from server`);
+    }
+    return { res, data };
+  }
+
+  function applyCloudUiState() {
+    const pill = $("saveStatus");
+    if (pill) {
+      pill.textContent = "Browser Saved";
+      pill.className = "status-pill status-ok";
+      pill.title = "Progress is saved in this browser (localStorage). Cloud sync coming in Step 2.";
+    }
+    const localOnlyIds = ["btnSyncHeader", "btnSyncExam", "btnSyncResults", "btnSendDailyEmail", "btnTestNotify"];
+    localOnlyIds.forEach((id) => {
+      const btn = $(id);
+      if (btn) {
+        btn.title = "Requires the local Python server (start.bat / server.py)";
+      }
+    });
+  }
+
+  function mergeSavedProgress(baseProgress, savedProgress) {
+    if (!savedProgress || typeof savedProgress !== "object") return baseProgress;
+    const merged = {
+      ...baseProgress,
+      ...savedProgress,
+      dailyPlanProgress: savedProgress.dailyPlanProgress || baseProgress.dailyPlanProgress || {},
+      certs: { ...(baseProgress.certs || {}) },
+    };
+    for (const [cid, cdata] of Object.entries(savedProgress.certs || {})) {
+      if (cdata && typeof cdata === "object") {
+        merged.certs[cid] = { ...(merged.certs[cid] || {}), ...cdata };
+      }
+    }
+    return merged;
+  }
+
+  async function buildMistakePoolQuestions(certId) {
+    const targetCert = String(certId || "").toUpperCase();
+    const certKeys = targetCert === "ALL" ? Object.keys(state.progress?.certs || {}) : [targetCert];
+    const neededByCert = new Map();
+    const order = [];
+    const seen = new Set();
+
+    for (const cid of certKeys) {
+      const cstate = state.progress?.certs?.[cid] || {};
+      const ids = [];
+      for (const key of ["wrongIds", "unsureIds", "flaggedIds"]) {
+        for (const qid of cstate[key] || []) {
+          if (!seen.has(qid)) {
+            seen.add(qid);
+            order.push({ cid, qid });
+            ids.push(qid);
+          }
+        }
+      }
+      if (ids.length) neededByCert.set(cid, new Set(ids));
+    }
+
+    if (!order.length) return [];
+
+    const qmap = new Map();
+    await Promise.all(
+      [...neededByCert.keys()].map(async (cid) => {
+        const { res, data } = await fetchJson(`/api/questions/${encodeURIComponent(cid)}`);
+        if (res.ok && data.ok && Array.isArray(data.questions)) {
+          for (const q of data.questions) {
+            qmap.set(q.id, q);
+          }
+        }
+      })
+    );
+
+    const questions = [];
+    for (const { cid, qid } of order) {
+      const baseQ = qmap.get(qid);
+      if (!baseQ) continue;
+      const cstate = state.progress?.certs?.[cid] || {};
+      const reasons = [];
+      if ((cstate.wrongIds || []).includes(qid)) reasons.push("wrong");
+      if ((cstate.unsureIds || []).includes(qid)) reasons.push("unsure");
+      if ((cstate.flaggedIds || []).includes(qid)) reasons.push("flagged");
+      questions.push({ ...baseQ, mistakeReasons: reasons });
+    }
+    return questions;
+  }
+
   async function saveProgress() {
     state.progress.activeCert = state.activeCert;
+    state.progress.updatedAt = new Date().toISOString();
     try {
       localStorage.setItem(LS_KEY, JSON.stringify(state.progress));
     } catch (_) {}
     const pill = $("saveStatus");
+    if (isCloudMode()) {
+      pill.textContent = "Browser Saved";
+      pill.className = "status-pill status-ok";
+      return;
+    }
     try {
       const res = await fetch("/api/progress", {
         method: "POST",
@@ -157,6 +268,10 @@
   }
 
   async function syncExports() {
+    if (isCloudMode()) {
+      showToast("Excel/Word regeneration requires the local Python server (server.py). Use the download buttons for bundled files.", "err");
+      return;
+    }
     const btnIds = ["btnSyncHeader", "btnSyncExam", "btnSyncResults"];
     btnIds.forEach((id) => {
       const b = $(id);
@@ -164,8 +279,7 @@
     });
     try {
       await saveProgress();
-      const res = await fetch("/api/sync", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
-      const data = await res.json();
+      const { res, data } = await fetchJson("/api/sync", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
       if (!res.ok || !data.ok) throw new Error(data.error || "Sync failed");
       state.exports = data.exports;
       const s = data.summary;
@@ -186,14 +300,33 @@
   // ── Bootstrap ─────────────────────────────────────────────────────
   async function bootstrap() {
     try {
-      const res = await fetch("/api/bootstrap");
-      const data = await res.json();
-      if (!data.ok) throw new Error("Bootstrap failed");
+      const { res, data } = await fetchJson("/api/bootstrap");
+      if (!res.ok || !data.ok) throw new Error(data.error || `Bootstrap failed (${res.status})`);
+      state.mode = data.mode === "cloudflare" ? "cloudflare" : "local";
       state.certsMeta = data.certs;
       state.config = data.config;
       state.bankIndex = data.bankIndex;
       state.studyPlan = data.studyPlan || { days: [], certWindows: [] };
       state.progress = data.progress;
+
+      if (isCloudMode()) {
+        try {
+          const savedProg = localStorage.getItem(LS_KEY);
+          if (savedProg) state.progress = mergeSavedProgress(state.progress, JSON.parse(savedProg));
+        } catch (_) {}
+        try {
+          const savedCfg = localStorage.getItem(LS_CONFIG_KEY);
+          if (savedCfg) state.config = { ...state.config, ...JSON.parse(savedCfg) };
+        } catch (_) {}
+        applyCloudUiState();
+      } else {
+        const pill = $("saveStatus");
+        if (pill) {
+          pill.textContent = "Disk Synced";
+          pill.className = "status-pill status-ok";
+        }
+      }
+
       state.progress.dailyPlanProgress = state.progress.dailyPlanProgress || {};
       state.exports = data.exports;
       state.activeCert = state.progress.activeCert || "CCAO-F";
@@ -201,7 +334,12 @@
       $("muteToggle").checked = state.muted;
       renderDashboard();
     } catch (err) {
-      showToast(`Failed to connect to local server: ${err.message}`, "err");
+      const pill = $("saveStatus");
+      if (pill) {
+        pill.textContent = "Offline / Error";
+        pill.className = "status-pill status-warn";
+      }
+      showToast(`Failed to connect to server: ${err.message}`, "err");
       const fallback = localStorage.getItem(LS_KEY);
       if (fallback) {
         state.progress = JSON.parse(fallback);
@@ -341,15 +479,18 @@
   }
 
   async function previewDailyEmail() {
+    if (isCloudMode()) {
+      showToast("Daily email preview requires the local Python server (server.py).", "err");
+      return;
+    }
     try {
       await saveProgress();
       const day = getActivePlanDay();
-      const res = await fetch("/api/daily-report/preview", {
+      const { res, data } = await fetchJson("/api/daily-report/preview", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ date: day?.date || null }),
       });
-      const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "Preview failed");
       const r = data.report;
       $("dailyEmailSubject").textContent = r.subject;
@@ -362,16 +503,19 @@
   }
 
   async function sendDailyEmail() {
+    if (isCloudMode()) {
+      showToast("Sending email digests requires the local Python server (server.py).", "err");
+      return;
+    }
     try {
       await saveProgress();
       const day = getActivePlanDay();
       const wantEmail = Boolean(state.config?.notifications?.gmailSmtpEnabled);
-      const res = await fetch("/api/daily-report/send", {
+      const { res, data } = await fetchJson("/api/daily-report/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ date: day?.date || null, email: wantEmail }),
       });
-      const data = await res.json();
       if (!res.ok || !data.ok) {
         showToast(`Daily report saved; check SMTP/desktop: ${data.stderr || data.stdout}`, "err");
       } else {
@@ -687,8 +831,7 @@
   // ── Session Launchers ─────────────────────────────────────────────
   async function launchSet(certId, setFile) {
     try {
-      const res = await fetch(`/api/questions/${encodeURIComponent(certId)}?set=${encodeURIComponent(setFile)}`);
-      const data = await res.json();
+      const { res, data } = await fetchJson(`/api/questions/${encodeURIComponent(certId)}?set=${encodeURIComponent(setFile)}`);
       if (!res.ok || !data.ok || !data.questions.length) throw new Error(data.error || "No questions found");
       const setMeta = (state.bankIndex?.certs?.[certId]?.sets || []).find((s) => s.setFile === setFile) || {};
       const mins = setMeta.recommendedMinutes || 25;
@@ -709,21 +852,26 @@
 
   async function launchMistakeDrill(certId) {
     try {
-      const res = await fetch(`/api/questions/mistake-pool/${encodeURIComponent(certId)}`);
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error || "Could not load mistake pool");
-      if (!data.questions.length) {
+      let questions = [];
+      if (isCloudMode()) {
+        questions = await buildMistakePoolQuestions(certId);
+      } else {
+        const { res, data } = await fetchJson(`/api/questions/mistake-pool/${encodeURIComponent(certId)}`);
+        if (!res.ok || !data.ok) throw new Error(data.error || "Could not load mistake pool");
+        questions = data.questions || [];
+      }
+      if (!questions.length) {
         showToast("Your mistake, unsure, and flagged pool is empty — nice! Tag tricky guesses with U during exams.", "ok");
         return;
       }
-      const mins = Math.max(10, data.questions.length * 2);
+      const mins = Math.max(10, questions.length * 2);
       startSession({
         certId,
         setId: "mistake_drill",
         setTitle: `Mistake & Weak-Area Drill (${certId})`,
         mode: "study",
         isDrill: true,
-        questions: data.questions,
+        questions,
         durationSeconds: mins * 60,
         remainingSeconds: mins * 60,
       });
@@ -1007,15 +1155,21 @@
     const p = cs.pausedSession;
     if (!p) return;
     try {
-      const url = p.isDrill
-        ? `/api/questions/mistake-pool/${encodeURIComponent(p.certId)}`
-        : `/api/questions/${encodeURIComponent(p.certId)}?set=${encodeURIComponent(p.setId)}`;
-      const res = await fetch(url);
-      const data = await res.json();
-      if (!data.ok || !data.questions.length) throw new Error("Could not restore paused questions");
-      const qmap = new Map(data.questions.map((q) => [q.id, q]));
+      let questions = [];
+      if (p.isDrill && isCloudMode()) {
+        questions = await buildMistakePoolQuestions(p.certId);
+      } else {
+        const url = p.isDrill
+          ? `/api/questions/mistake-pool/${encodeURIComponent(p.certId)}`
+          : `/api/questions/${encodeURIComponent(p.certId)}?set=${encodeURIComponent(p.setId)}`;
+        const { res, data } = await fetchJson(url);
+        if (!res.ok || !data.ok || !data.questions.length) throw new Error("Could not restore paused questions");
+        questions = data.questions;
+      }
+      if (!questions.length) throw new Error("Could not restore paused questions");
+      const qmap = new Map(questions.map((q) => [q.id, q]));
       const restored = (p.questionIds || []).map((id) => qmap.get(id)).filter(Boolean);
-      const finalQs = restored.length ? restored : data.questions;
+      const finalQs = restored.length ? restored : questions;
       cs.pausedSession = null;
       startSession({
         ...p,
@@ -1289,13 +1443,23 @@
     cfg.notifications.recipientEmail = $("setRecipientEmail").value.trim();
     cfg.notifications.gmailSmtpEnabled = $("setGmailSmtp").checked;
 
+    if (isCloudMode()) {
+      try {
+        localStorage.setItem(LS_CONFIG_KEY, JSON.stringify(cfg));
+      } catch (_) {}
+      state.config = cfg;
+      $("settingsModal").classList.add("hidden");
+      renderDashboard();
+      showToast("Settings saved in this browser.", "ok");
+      return;
+    }
+
     try {
-      const res = await fetch("/api/config", {
+      const { res, data } = await fetchJson("/api/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(cfg),
       });
-      const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "Failed to save");
       state.config = data.config;
       $("settingsModal").classList.add("hidden");
@@ -1307,9 +1471,13 @@
   }
 
   async function testNotification() {
+    if (isCloudMode()) {
+      $("notifyTestResult").textContent = "Requires the local Python server (server.py).";
+      return;
+    }
     $("notifyTestResult").textContent = "Sending...";
     try {
-      const res = await fetch("/api/notify/test", {
+      const { data } = await fetchJson("/api/notify/test", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -1318,7 +1486,6 @@
           message: `Active track: ${state.activeCert}. Your local desktop reminder works!`,
         }),
       });
-      const data = await res.json();
       $("notifyTestResult").textContent = data.ok ? "Sent! Check Windows notifications." : `Failed: ${data.stderr || data.stdout}`;
     } catch (err) {
       $("notifyTestResult").textContent = `Error: ${err.message}`;

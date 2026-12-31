@@ -17,3 +17,7 @@ output/last_daily_progress_email.txt
 # OS / editor noise
 .DS_Store
 Thumbs.db
+
+# Cloudflare Workers build output & local state
+dist/
+.wrangler/
